@@ -1,0 +1,20 @@
+---
+import { getProjectInfo } from '@/lib/project-info';
+
+const project = getProjectInfo();
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{project.name}</title>
+  </head>
+  <body>
+    <main>
+      <h1>{project.name}</h1>
+      <p>{project.targetAudience}</p>
+    </main>
+  </body>
+</html>
