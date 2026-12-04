@@ -1,9 +1,8 @@
 import { z } from 'astro/zod';
-
-const PLACEHOLDER_MARKER = '[ISI]';
+import { findPlaceholdersInText } from './placeholder-check';
 
 function hasNoPlaceholder(value: string): boolean {
-  return !value.includes(PLACEHOLDER_MARKER);
+  return findPlaceholdersInText('content', value).length === 0;
 }
 
 export const nonEmptyText = z
@@ -11,7 +10,7 @@ export const nonEmptyText = z
   .trim()
   .min(1, 'Field must not be empty')
   .refine(hasNoPlaceholder, {
-    message: `Content must not contain ${PLACEHOLDER_MARKER} placeholder`,
+    message: 'Content must not contain unreplaced placeholder markers',
   });
 
 export function boundedText(maxLength: number) {
