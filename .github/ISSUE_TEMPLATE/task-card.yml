@@ -1,7 +1,7 @@
 name: Task Card (Vertical Slice)
 description: Tiket implementasi berbasis vertical slice untuk visco-compro (dibuat setelah Hi-Fi disetujui)
 title: '[Task]: '
-labels: ['ready-for-agent']
+labels: ['ready']
 body:
   - type: input
     id: parent
