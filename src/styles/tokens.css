@@ -1,0 +1,144 @@
+/* src/styles/tokens.css — salinan terverifikasi dari docs/design/design-tokens.css (v2.0).
+ * Tailwind CSS 4: diimpor setelah `@import "tailwindcss";` pada global.css.
+ */
+@theme {
+  /* --- Warna merek (terverifikasi dari aset Visco TUP) --- */
+  --color-primary-50: #eef3ff;
+  --color-primary-100: #d9e5ff;
+  --color-primary-300: #77aefd; /* warna asli orbit logo */
+  --color-primary-500: #3874ff;
+  --color-primary-700: #1b4ef5; /* primary CTA (WCAG AA dengan teks putih) */
+  --color-primary-800: #1740cc;
+  --color-primary-900: #1236b0;
+  --color-navy-900: #1135a7; /* warna asli wordmark VISCO */
+  --color-accent-50: #fcf1ff;
+  --color-accent-100: #fae6ff;
+  --color-accent-200: #edb3fd; /* warna asli sparkle & pil logo */
+
+  /* --- Netral (Light mode only) --- */
+  --color-ink-900: #0f172a;
+  --color-ink-600: #475569;
+  --color-ink-500: #64748b;
+  --color-ink-300: #cbd5e1;
+  --color-ink-200: #e2e8f0;
+  --color-ink-100: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f8faff;
+
+  /* --- Semantik --- */
+  --color-success-50: #dcfce7;
+  --color-success-700: #15803d;
+  --color-warning-50: #fef3c7;
+  --color-warning-700: #b45309;
+  --color-danger-50: #fee2e2;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+
+  /* --- Warna tema per Path (aksen & tint lembut; jangan taruh teks putih di atas pastel/orbit) --- */
+  --color-path-uiux: #edb3fd;
+  --color-path-uiux-tint: #fae6ff;
+  --color-path-web: #1b4ef5;
+  --color-path-web-tint: #eef3ff;
+  --color-path-mobile: #3874ff;
+  --color-path-mobile-tint: #dce8ff;
+  --color-path-ai: #1135a7;
+  --color-path-ai-tint: #e8eeff;
+
+  /* --- Tipografi --- */
+  --font-heading:
+    'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --font-body:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-display: 3.25rem;
+  --text-display--line-height: 1.12;
+  --text-h1: 2.5rem;
+  --text-h1--line-height: 1.18;
+  --text-h2: 2rem;
+  --text-h2--line-height: 1.22;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.3;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+
+  /* --- Bentuk & bayangan (hairline-first, hindari shadow tebal generik) --- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05);
+  --shadow-md: 0 8px 24px rgb(17 53 167 / 0.08);
+  --shadow-lg: 0 16px 40px rgb(17 53 167 / 0.12);
+
+  /* --- Breakpoint --- */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+:root {
+  /* Gradasi. Teks putih HANYA di atas gradasi gelap. */
+  --gradient-brand-dark: linear-gradient(135deg, #1135a7 0%, #1b4ef5 100%);
+  --gradient-brand-decor: linear-gradient(
+    135deg,
+    #1b4ef5 0%,
+    #3874ff 55%,
+    #77aefd 100%
+  );
+  --gradient-soft: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+  --focus-ring: 0 0 0 3px #ffffff, 0 0 0 5px #1b4ef5;
+  --border-hairline: rgb(15 23 42 / 0.1);
+  --z-topbar: 40;
+  --z-dialog: 60;
+  --z-toast: 70;
+
+  /* --- Motion tokens (transitions.dev Free scale; tanpa GSAP/Lenis) --- */
+  --duration-stagger: 40ms;
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --duration-slow: 400ms;
+  --duration-very-slow: 500ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: ease-in-out;
+  --ease-out: ease-out;
+  --ease-linear: linear;
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --distance-micro: 4px;
+  --distance-small: 6px;
+  --distance-base: 8px;
+  --distance-medium: 12px;
+  --scale-large: 0.96;
+  --scale-medium: 0.97;
+  --scale-small: 0.98;
+  --scale-tiny: 0.99;
+  --blur-small: 2px;
+  --blur-medium: 3px;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
