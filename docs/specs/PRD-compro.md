@@ -1,180 +1,129 @@
-# PRD — Company Profile Visco (v1.0, siap-agen)
+# PRD & Spesifikasi Teknis — Company Profile Visco (`visco-compro`, v2.0)
 
 | Item | Isi |
 |---|---|
-| Versi | **1.0** — tidak ada keputusan produk atau teknis yang terbuka |
-| Owner | Galang, Kepala Tim Teknikal Visco |
-| Pelaksana | Khotir (fullstack), Galang. Desain: Dzaky |
-| Dokumen wajib dibaca | `STANDAR-KODE.md` (bagian 11), `DESIGN.md`, `BRIEF-STITCH-COMPRO.md`, `TASK-CARDS-COMPRO.md`, `PRD-lms.md` (hanya untuk aturan pendaftaran) |
-| Dokumen LMS | **Terpisah**: `PRD-lms.md`. PRD ini hanya membahas company profile |
-| Versi lama | `arsip/v0.x/PRD-compro.md` |
+| Versi | **2.0** (hasil konsolidasi `/grill-with-docs` + riset 11 website) |
+| Owner | Galang (Kepala Tim Teknikal Visco) |
+| Pelaksana Compro | Galang, Khotir (desain Hi-Fi Figma dikerjakan sebelum pemecahan tiket `/to-tickets`) |
+| Dokumen Pasangan | [GLOSSARY.md](../../GLOSSARY.md) · [DESIGN-COMPRO.md](../design/DESIGN-COMPRO.md) · [BRAND-GUIDELINES.md](../brand/BRAND-GUIDELINES.md) · [CONTENT-STRATEGY.md](../brand/CONTENT-STRATEGY.md) · [STANDAR-KODE.md](./STANDAR-KODE.md) |
+| Dokumen LMS | Terpisah di repo `visco-lms` |
 
-> Agen **tidak boleh** menambah halaman, fitur, atau klaim di luar dokumen ini. Ketidakjelasan dilaporkan sebagai `SPEC-GAP`.
+> Agen tidak boleh menambah fitur, halaman, atau klaim di luar spesifikasi ini. Ketidakjelasan dilaporkan sebagai `SPEC-GAP`.
 
-## 1. Tujuan
-1. Memperkenalkan Visco (Vibecoding Informatics) kepada mahasiswa Prodi Teknik Informatika Telkom University Purwokerto.
-2. Menjelaskan empat path bootcamp dan cara bergabung.
-3. Mengarahkan pengunjung ke LMS lewat tombol **"Masuk LMS"**.
-4. Menjadi kanal kredibilitas komunitas (tim dan kontak).
+---
 
-**Ukuran keberhasilan:** kunjungan unik per bulan, klik "Masuk LMS", Lighthouse (bagian 8), LCP ≤ 2,5 detik di 4G. Target angka ditetapkan pengurus setelah data bulan pertama.
+## 1. Problem Statement
+Mahasiswa Prodi S1 Teknik Informatika Telkom University Purwokerto masih banyak yang awam terhadap literasi dan potensi AI—atau memakai AI secara asal tanpa memahami fondasi desain dan rekayasa perangkat lunak. Saat ini **Visco** belum memiliki situs **Compro** publik yang jelas, terpercaya, dan bebas dari pola desain "AI slop" untuk menjelaskan filosofi belajar, memetakan keempat **Path**, menampilkan **Pengurus** dan **Karya** nyata, serta mengarahkan mahasiswa ke **LMS**.
 
-## 2. Keputusan Final
-| Area | Keputusan |
-|---|---|
-| Teknologi | **Astro 6.x** (halaman publik di-prerender), **Tailwind CSS 4**, TypeScript strict |
-| Hosting | **Cloudflare**, memakai **Workers Static Assets** (penerus Pages untuk proyek baru; verifikasi dokumentasi Cloudflare terbaru). Adapter Cloudflare Astro hanya untuk rute admin CMS |
-| CMS | **Keystatic**, mode **GitHub**; editor memakai akun GitHub dengan hak tulis; perubahan konten masuk **cabang `content/*`** dan digabung lewat PR oleh Galang atau Khotir |
-| Analitik | **Cloudflare Web Analytics** (tanpa cookie pelacak), hanya di produksi |
-| Domain | Domain sendiri atas nama organisasi; nilai disimpan di konfigurasi (`SITE_URL`) |
-| Repo | Satu repo `visco-compro`, terpisah dari LMS |
-| Audiens | Mahasiswa Prodi Teknik Informatika |
-| Bahasa | Indonesia saja; nada "kamu" santai |
-| Visual | Calm Company Fund + elemen ids; terang saja (tanpa dark mode); token di `DESIGN.md` |
-| Halaman | Beranda, **4 halaman path**, kebijakan privasi, 404 |
-| Path | **UI/UX, Web Development, Mobile Development, AI** |
-| Foto tim | Foto asli dengan izin tiap orang |
-| Branding kampus | Tidak ada pedoman; tampilkan bahwa Visco adalah **komunitas mahasiswa**, bukan situs resmi kampus |
-| Konten | Disusun PIC per path (divisi path) dan PIC compro; dikelola lewat CMS |
+## 2. Solution
+Membangun **Compro** statis berkecepatan tinggi (`visco-compro`) menggunakan Astro 6 + Tailwind CSS 4 di Cloudflare Workers Static Assets dengan desain "Modern Builder / Craft Tech", copywriting Bahasa Indonesia *"kamu"* yang lugas, 4 **Path** terstruktur (*Fondasi → Praktik → Akselerasi AI & Karya*), showcase **Karya** opsional, serta kontrol status pendaftaran (`registrationOpen`) agar pengalaman pengunjung tetap utuh baik saat **LMS** sudah siap maupun saat **Batch** sedang tutup.
 
-## 3. Yang Tidak Ada di Compro
-Login, pendaftaran akun, materi, enrollment (itu LMS); blog; galeri/halaman event; formulir yang menyimpan data pengunjung; multi-bahasa; dark mode; **harga, durasi, level, kuota**; testimoni dan angka statistik karangan; kolom komentar; kecuali dinyatakan lain oleh owner di versi berikutnya.
+---
 
-## 4. Struktur Situs
-```
-/                  Beranda (satu halaman panjang, urutan seksi bagian 5)
-/path/ui-ux
-/path/web-development
-/path/mobile-development
-/path/ai
-/kebijakan-privasi
-/404
-/sitemap.xml  /robots.txt
-/keystatic         Admin CMS (server-rendered, hanya untuk editor)
+## 3. User Stories
+
+1. Sebagai calon **Peserta** (mahasiswa Teknik Informatika TUP), saya ingin langsung memahami pendekatan "Fondasi dulu, lalu akselerasi AI" di halaman utama, sehingga saya tahu Visco bukan sekadar tempat copy-paste prompt.
+2. Sebagai calon **Peserta**, saya ingin membandingkan keempat **Path** (`UI/UX`, `Web Development`, `Mobile Development`, `AI`) secara interaktif di beranda dan membaca rincian silabus 3 lapis + hasil akhir + prasyarat di halaman detailnya, sehingga saya bisa memilih **Path** yang tepat.
+3. Sebagai calon **Peserta**, saya ingin melihat alur cara bergabung beserta aturan persetujuan **Batch** dan kebolehan mengikuti lebih dari satu **Path**, sehingga saya tidak bingung saat mendaftar.
+4. Sebagai mahasiswa yang datang dari bio Instagram `@visco.tup` di ponsel (`390px`), saya ingin situs terasa mulus seperti aplikasi mobile (tanpa zoom tak sengaja, tanpa hover nyangkut, tanpa teks terpotong), sehingga nyaman dibaca dalam satu genggaman.
+5. Sebagai pengunjung atau calon mitra, saya ingin melihat **Karya** nyata anggota (jika sudah tersedia) dan daftar **Pengurus** beserta status kejelasan bahwa Visco adalah komunitas mahasiswa (bukan situs resmi institusi kampus), sehingga saya percaya dengan kredibilitas Visco.
+6. Sebagai **Pengurus** atau pengelola konten, saya ingin mengubah data situs, keempat **Path**, daftar **Pengurus**, **Karya**, dan **FAQ** lewat berkas konten tervalidasi skema di `src/content/` melalui GitHub PR, sehingga situs aman tanpa mengelola server CMS atau database.
+7. Sebagai pengunjung yang memperhatikan privasi, saya ingin yakin bahwa Compro tidak memasang formulir pengumpul data maupun cookie pelacak, sehingga saya bisa menjelajah dengan aman.
+
+---
+
+## 4. Struktur Rute & Yang Tidak Ada di Compro
+
+### Rute Situs
+```text
+/                       Beranda (8 seksi: Navbar, Hero, Pendekatan, 4 Path Tabs, Karya [opsional], Cara Gabung, FAQ, CTA + Footer)
+/pengurus               Halaman Pengurus & Mentor dengan filter divisi/Path
+/path/ui-ux             Halaman detail Path UI/UX Design
+/path/web-development   Halaman detail Path Web Development
+/path/mobile-development Halaman detail Path Mobile Development
+/path/ai                Halaman detail Path Applied AI Engineering
+/kebijakan-privasi      Pernyataan privasi statis tanpa formulir
+/404                    Halaman tidak ditemukan yang ramah
+/sitemap.xml            Peta situs publik otomatis
+/robots.txt             Mengizinkan indeks semua halaman publik
 ```
 
-## 5. Seksi Beranda dan Kriteria Penerimaan
-Urutan: Navbar → Hero → Tentang → Path → Cara Bergabung → Tim → FAQ → CTA akhir → Footer. Seluruh teks bersumber dari konten CMS.
+### Out of Scope (Dilarang di `visco-compro`)
+Login/akun, pendaftaran peserta langsung, materi belajar, atau progres modul (itu di `visco-lms`); runtime SSR Keystatic (`/keystatic`); blog; halaman event; formulir kontak/pendaftaran yang menyimpan data pengunjung; multi-bahasa; dark mode; harga, durasi kaku, level angka, kuota; testimoni atau statistik karangan; dan klaim sebagai situs resmi kampus atau memakai SSO kampus.
 
+---
+
+## 5. Kriteria Penerimaan (Acceptance Criteria)
+
+### Navigasi & Footer
 | ID | Kriteria |
 |---|---|
-| AC-CP-NAV-01 | Navbar sticky berisi logo, tautan seksi (Tentang, Bootcamp, Tim, FAQ, Kontak), dan tombol "Masuk LMS" yang mengarah ke `LMS_URL` |
-| AC-CP-NAV-02 | Di layar < 768 px navbar menjadi menu hamburger yang dapat dibuka/tutup dengan keyboard dan menutup saat tautan dipilih |
-| AC-CP-NAV-03 | Tautan seksi menggulir halus (hormati `prefers-reduced-motion`) dan fokus berpindah ke seksi tujuan |
-| AC-CP-NAV-04 | Footer berisi logo, tautan seksi, email kontak, tautan sosial media dari konten, tautan kebijakan privasi, dan teks "Komunitas mahasiswa Telkom University Purwokerto. Bukan situs resmi kampus." |
-| AC-CP-HOME-01 | **Hero:** label pil "Telkom University Purwokerto", judul dengan kata kunci bergradasi biru→lilac, subjudul, dua tombol (Lihat Bootcamp → seksi Path; Masuk LMS → `LMS_URL`), visual V + orbit + sparkle (SVG dekoratif, `aria-hidden`) |
-| AC-CP-HOME-02 | **Tentang:** visi, misi, dan tiga poin nilai (ikon, judul, satu kalimat) dari konten |
-| AC-CP-HOME-03 | **Path:** empat kartu (urut `order`) dengan ilustrasi berlatar warna tema, nama, ringkasan ≤140 karakter, tautan ke halaman path. Tidak menampilkan harga/durasi/level |
-| AC-CP-HOME-04 | **Cara Bergabung:** tiga langkah bernomor: (1) daftar akun LMS (khusus mahasiswa Teknik Informatika), (2) pilih bootcamp dan batch lalu ajukan pendaftaran, (3) setelah disetujui, belajar modul demi modul. Tombol "Masuk LMS" |
-| AC-CP-HOME-05 | Di Cara Bergabung ada catatan aturan: pendaftaran perlu persetujuan; boleh mengikuti lebih dari satu bootcamp; jadwal batch diumumkan di LMS |
-| AC-CP-HOME-06 | **Tim:** kartu per anggota (nama, jabatan, divisi). Foto tampil **hanya** bila `consent=true`; selain itu inisial dalam lingkaran |
-| AC-CP-HOME-07 | **FAQ:** accordion semantik (`button` + region), dapat dibuka/tutup dengan keyboard, satu atau banyak terbuka sekaligus |
-| AC-CP-HOME-08 | **CTA akhir:** blok berlatar gradasi biru `#1B4EF5` ke `#3874FF` dengan teks putih berkontras ≥ 4,5:1 dan tombol "Masuk LMS" |
+| `AC-CP-NAV-01` | Navbar sticky berisi mark logo Visco, tautan navigasi (`Cara Belajar`, `Path`, `Cara Gabung`, `FAQ`, dan halaman `/pengurus`), serta CTA utama (`Masuk LMS` ke `LMS_URL` saat `registrationOpen = true`, atau tautan fallback `@visco.tup`/email saat `false`). |
+| `AC-CP-NAV-02` | Di layar `< 768px`, navbar menjadi menu mobile dengan target sentuh ≥ `44×44 px`, dapat dibuka/tutup dengan keyboard (`Escape`/tombol), dan otomatis menutup saat tautan dipilih. |
+| `AC-CP-NAV-03` | Tautan seksi menggulir halus (mematuhi `prefers-reduced-motion`) dan memindahkan fokus secara aksesibel ke seksi tujuan. |
+| `AC-CP-NAV-04` | Footer menampilkan logo, deskripsi singkat komunitas (*"Komunitas belajar & berkarya mahasiswa S1 Teknik Informatika—dari fondasi engineering hingga akselerasi AI."*), kolom `Navigasi`, `Program Path`, `Komunitas & Legal` (`@visco.tup`, email, `bif-visco.pwt.ac.id`, `/kebijakan-privasi`), baris hak cipta `© 2026 Visco TUP. All rights reserved.`, dan keterangan afiliasi `S1 Teknik Informatika · Telkom University Purwokerto`. |
 
-### Halaman Path
+### Beranda & Halaman Path
 | ID | Kriteria |
 |---|---|
-| AC-CP-PATH-01 | Empat halaman statis dibuat dari koleksi `paths` (slug: `ui-ux`, `web-development`, `mobile-development`, `ai`) |
-| AC-CP-PATH-02 | Setiap halaman memuat: nama, pengantar, daftar "Apa yang dipelajari", "Hasil akhir", "Prasyarat", dan tombol "Masuk LMS" |
-| AC-CP-PATH-03 | Tidak ada harga, durasi, level, atau kuota. Ada catatan "Jadwal batch diumumkan di LMS" |
-| AC-CP-PATH-04 | Slug tidak dikenal menampilkan halaman 404 |
+| `AC-CP-HOME-01` | **Hero:** pil `S1 TEKNIK INFORMATIKA · TELKOM UNIVERSITY PURWOKERTO`, H1 *two-tone* dengan **Minimal & Bold Typography Reveal** (*Texts reveal* CSS tanpa preloader agar LCP langsung tampil), subjudul `≤ 62ch`, dua CTA (`Jelajahi 4 Path` & `Masuk LMS`/fallback), microcopy khusus mahasiswa IF TUP, serta visual SVG V+orbit dekoratif (`aria-hidden="true"`) beranimasi CSS halus. |
+| `AC-CP-HOME-02` | **Pendekatan Belajar:** stepper 3 langkah bernomor (`01 Fondasi`, `02 Praktik Terarah`, `03 Akselerasi AI & Karya`) beserta visi dan misi ringkas dari konten. |
+| `AC-CP-HOME-03` | **Eksplorasi 4 Path:** tab interaktif 4 Path urut `order` (4 tab sejajar desktop, grid `2×2` mobile) dengan pola `role="tablist"`/`tab`/`tabpanel` aksesibel keyboard; menampilkan ringkasan `≤ 140` karakter, 3 lapis kurikulum, hasil akhir, prasyarat ringkas, dan link ke `/path/<slug>`. |
+| `AC-CP-HOME-04` | **Showcase Karya (opsional):** merender kartu **Karya** nyata hanya jika koleksi `projects` memiliki ≥ 1 item valid; bila kosong, seluruh seksi tidak dirender. |
+| `AC-CP-HOME-05` | **Cara Bergabung:** 3 langkah bernomor + catatan aturan (persetujuan pendaftaran, boleh mengikuti lebih dari satu Path, jadwal **Batch** diumumkan di **LMS** dan `@visco.tup`). |
+| `AC-CP-HOME-06` | **FAQ:** accordion semantik (`button` + `aria-expanded` + panel), dapat dioperasikan keyboard, mendukung satu atau banyak terbuka sekaligus. |
+| `AC-CP-HOME-07` | **CTA Akhir:** blok berlatar `--gradient-brand-dark` (`#1135A7` → `#1B4EF5`) dengan teks putih kontras ≥ `4,5:1` dan CTA utama. |
+| `AC-CP-TEAM-01` | **Halaman `/pengurus`:** menampilkan susunan **Pengurus** & **Mentor** berdasarkan peran dan divisi dengan filter kategori (`Semua`, `Inti`, `UI/UX`, `Web Dev`, `Mobile Dev`, `Applied AI`, `Partnership`, `Media Creative`, `Funding`): (1) 3 Lead bidang utama (urutan: Administrasi & Funding, Partnership & Media Creative, Teknikal), (2) Sekretaris & Bendahara, (3) Divisi Teknikal 4 Path (Manager & Staff sebagai perancang kurikulum + Mentor), (4) Divisi Partnership, Media Creative, & Funding (masing-masing Manager & Staff). Ditautkan dari Navbar & Footer. |
+| `AC-CP-TEAM-02` | Kartu pada `/pengurus` tampil ringkas: menampilkan nama, jabatan (`role`), serta divisi/Path (cakupan bidang singkat `scope?` opsional pada kartu Lead tanpa paragraf jobdesk panjang). Foto tampil **hanya** bila `consent = true`; selain itu menampilkan inisial dalam lingkaran berlatar kontras aman. |
+| `AC-CP-PATH-01` | 4 halaman statis dibangun dari koleksi `paths` (`ui-ux`, `web-development`, `mobile-development`, `ai`). Slug tak dikenal menampilkan `/404`. |
+| `AC-CP-PATH-02` | Setiap halaman Path memuat pengantar Path, blok preview **"Yang Akan Kamu Bangun"** tepat di bawah deskripsi (cuplikan mockup/screenshot antarmuka proyek nyata Path tanpa foto stok), rincian 3 lapis (*Fondasi*, *Praktik*, *Akselerasi AI*), *Hasil Akhir*, *Tools yang Dipakai*, *Skill Dasar Minimal*, catatan *"Jadwal Batch diumumkan di LMS"*, dan CTA utama. Tanpa harga, kuota, atau testimoni karangan. |
 
-### Privasi, SEO, kinerja, aksesibilitas, keamanan
+### Privasi, SEO, Performa, Aksesibilitas, Mobile-Native, Keamanan & Konten
 | ID | Kriteria |
 |---|---|
-| AC-CP-PRV-01 | Halaman kebijakan privasi compro menyatakan: situs tidak mengumpulkan data pribadi pengunjung, analitik tanpa cookie pelacak, kontak lewat email. Tidak ada formulir |
-| AC-CP-SEO-01 | Setiap halaman punya `<title>` dan meta description unik, `lang="id"`, tag Open Graph dan Twitter Card |
-| AC-CP-SEO-02 | `sitemap.xml` memuat semua halaman publik; `robots.txt` mengizinkan indeks dan melarang `/keystatic` |
-| AC-CP-SEO-03 | JSON-LD `Organization` di beranda; struktur heading benar (satu `h1` per halaman) |
-| AC-CP-PERF-01 | Anggaran: JS klien ≤ 30 KB gzip pada halaman publik; gambar WebP/AVIF responsif dan lazy-load (kecuali LCP); font di-host sendiri, subset, `font-display: swap` |
-| AC-CP-A11Y-01 | Kontras teks ≥ 4,5:1 (teks besar ≥ 3:1) dengan token `DESIGN.md`; teks putih hanya di atas `#1B4EF5` atau lebih gelap |
-| AC-CP-A11Y-02 | Seluruh fungsi dapat dioperasikan keyboard; fokus terlihat; gambar bermakna punya `alt`; ikon dekoratif `aria-hidden` |
-| AC-CP-A11Y-03 | `prefers-reduced-motion` mematikan animasi dekoratif; target sentuh ≥ 44 px; tidak ada scroll horizontal pada 390/768/1440 px |
-| AC-CP-SEC-01 | Header respons: HSTS, CSP ketat (tanpa `unsafe-inline`; hanya sumber sendiri dan beacon analitik), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors 'none'` |
-| AC-CP-UI-01 | Warna, tipografi, radius, dan bayangan hanya dari token `DESIGN.md`; tanpa dark mode |
-| AC-CP-UI-02 | Heading Montserrat, isi Inter; kata kunci hero bergradasi; motif grid tipis dan orbit hanya dekoratif |
-| AC-CP-UI-03 | Semua teks Bahasa Indonesia nada "kamu"; tidak ada lorem ipsum |
+| `AC-CP-PRV-01` | `/kebijakan-privasi` menyatakan Compro tidak memakai formulir, tidak menyimpan data pribadi, analitik tanpa cookie pelacak, dan kontak hanya lewat email/`@visco.tup`. |
+| `AC-CP-SEO-01` | Setiap halaman punya `<title>` dan `<meta name="description">` unik, `<html lang="id">`, canonical URL dari `SITE_URL`, Open Graph, dan Twitter Card. |
+| `AC-CP-SEO-02` | `sitemap.xml` memuat seluruh rute publik; `robots.txt` mengizinkan indeks halaman publik. |
+| `AC-CP-SEO-03` | JSON-LD `Organization` di beranda; tepat satu `<h1>` per halaman dengan urutan heading valid. |
+| `AC-CP-PERF-01` | JS klien halaman publik `≤ 30 KB` gzip (memakai CSS + vanilla JS ringan, **tanpa** GSAP/ScrollTrigger atau Lenis); gambar memakai `astro:assets` (WebP/AVIF, lazy kecuali LCP); font `Plus Jakarta Sans`, `Inter`, dan `JetBrains Mono` di-host sendiri (subset Latin, `font-display: swap`). |
+| `AC-CP-A11Y-01` | Kontras teks ≥ `4,5:1` (teks besar ≥ `3:1`); teks putih hanya di atas `#1B4EF5`/`#1135A7`/`#0F172A` atau lebih gelap. |
+| `AC-CP-A11Y-02` | Seluruh interaktivitas berjalan lewat keyboard dengan fokus terlihat (`--focus-ring`), tautan "Lompat ke konten", gambar bermakna punya `alt`, ikon dekoratif `aria-hidden="true"`. |
+| `AC-CP-A11Y-03` | Memenuhi baseline `mobile-native`: hero `min-height: 100svh`, `:hover` di `@media (hover: hover) and (pointer: fine)`, `-webkit-tap-highlight-color: transparent`, `touch-action: manipulation`, target sentuh ≥ `44×44 px`, `prefers-reduced-motion` aktif, dan nol horizontal scroll pada `390px`, `768px`, dan `1440px`. |
+| `AC-CP-SEC-01` | Header respons (`public/_headers` untuk Workers Static Assets): HSTS, CSP ketat tanpa `unsafe-inline` untuk script, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors 'none'`. |
+| `AC-CP-UI-01` | Warna, tipografi, radius, bayangan, dan motion tokens (`transitions.dev` CSS `.t-*` tier Free + guard `prefers-reduced-motion`) hanya berasal dari `src/styles/tokens.css` (`design-tokens.css` v2.0); tanpa dark mode; bebas pola AI-slop terlarang di `BRAND-GUIDELINES.md`. |
+| `AC-CP-CNT-01` | Seluruh konten dikelola di `src/content/` dengan validasi skema Zod di `src/content.config.ts` (Astro 6 Content Layer), mencakup `site`, `paths`, `team`, `faq`, dan `projects` (opsional). |
+| `AC-CP-ANL-01` | Beacon Cloudflare Web Analytics hanya dimuat di produksi bila `PUBLIC_ANALYTICS_TOKEN` terisi; pelacakan klik ke LMS memakai parameter URL (`?utm_source=visco-compro`) agar kompatibel dengan CSP ketat tanpa inline script. |
+| `AC-CP-REL-01` | Build produksi gagal bila konten masih mengandung penanda `[ISI]` (`check:placeholders`), bila tautan internal rusak, atau bila `pnpm verify` (format, lint, typecheck, `astro check`, unit test Vitest, `knip`, build, Lighthouse CI) gagal. |
 
-### CMS (Keystatic)
-| ID | Kriteria |
-|---|---|
-| AC-CP-CMS-01 | Admin di `/keystatic` memakai mode GitHub; hanya akun GitHub dengan hak tulis ke repo yang dapat masuk |
-| AC-CP-CMS-02 | Halaman publik tetap **prerender**; hanya rute admin dan API-nya yang server-rendered |
-| AC-CP-CMS-03 | Editor dapat mengubah: pengaturan situs, empat path, anggota tim (termasuk foto dan `consent`), FAQ. Perubahan tersimpan ke cabang `content/*` dan menunggu PR |
-| AC-CP-CMS-04 | Validasi skema konten mencegah penyimpanan yang tidak valid (mis. ringkasan > 140 karakter, slug path tidak dikenal) |
-| AC-CP-CMS-05 | Ada panduan tertulis untuk PIC konten (`docs/panduan-cms.md`) |
+---
 
-### Analitik
-| ID | Kriteria |
-|---|---|
-| AC-CP-ANL-01 | Beacon Cloudflare Web Analytics hanya dimuat di produksi bila `PUBLIC_ANALYTICS_TOKEN` ada; tanpa banner cookie; mencatat kunjungan, halaman, dan klik "Masuk LMS" (lewat parameter tautan atau acara yang didukung layanan) |
+## 6. Model Konten (`src/content/` + `src/content.config.ts`)
 
-### Rilis
-| ID | Kriteria |
-|---|---|
-| AC-CP-REL-01 | Build produksi **gagal** bila konten mengandung penanda `[ISI]` |
-| AC-CP-REL-02 | Lighthouse CI (mobile) memenuhi ambang bagian 8 |
-| AC-CP-REL-03 | Deploy otomatis dari `main` setelah `pnpm verify` hijau; HTTPS aktif di domain sendiri |
-| AC-CP-REL-04 | Semua tautan internal dan tautan "Masuk LMS" valid (cek tautan di CI) |
-| AC-CP-REL-05 | UAT oleh pengurus dan tim tercatat; tidak ada blocker tersisa |
-
-## 6. Model Konten (Keystatic)
-### 6.1 Koleksi dan singleton
-| Nama | Jenis | Field |
+| Koleksi | Jenis | Field Utama & Validasi Zod |
 |---|---|---|
-| `site` | singleton | `heroTitle`, `heroHighlight`, `heroSubtitle`, `aboutVision`, `aboutMission`, `values[3]{title,text}`, `joinSteps[3]{title,text}`, `joinNote`, `contactEmail`, `socials{instagram?,linkedin?,github?}`, `footerNote` |
-| `paths` | koleksi (tepat 4) | `slug` (enum 4 nilai), `name`, `order`, `summary` (≤140), `iconKey`, `themeColor` (`PRIMARY_700/500/300`, `ACCENT_200`), `intro`, `learn[]`, `outputs[]`, `prerequisites[]` |
-| `team` | koleksi | `name`, `role`, `division`, `photo?`, `consent` (boolean), `order` |
-| `faq` | koleksi | `question`, `answer`, `order` |
-`LMS_URL`, `SITE_URL`, dan token analitik adalah **variabel lingkungan**, bukan konten.
+| `site` | JSON/YAML tunggal | `heroBadge`, `heroTitlePrimary`, `heroTitleAccent`, `heroSubtitle`, `heroMicrocopy`, `learningSteps[3]{stepNumber,title,text}`, `aboutVision`, `aboutMission`, `joinSteps[3]{stepNumber,title,text}`, `joinNote`, `registrationOpen` (boolean), `fallbackCtaLabel`, `fallbackCtaUrl`, `contactEmail`, `socials{instagram,linkedin?,github?}`, `footerDisclaimer` |
+| `paths` | 4 entri wajib | `slug` (enum: `ui-ux`, `web-development`, `mobile-development`, `ai`), `name`, `order`, `summary` (≤140 char), `iconKey`, `themeToken`, `intro`, `previewTitle?`, `foundations[]`, `practice[]`, `aiAcceleration[]`, `outputs[]`, `tools[]`, `prerequisites[]` |
+| `projects` | 0..N entri (opsional) | `title`, `pathSlug`, `builders`, `cohortLabel`, `summary` (≤140 char), `demoUrl?`, `repoUrl?`, `verified` (boolean), `order` |
+| `team` | 1..N entri | `name`, `role`, `scope?`, `division` (enum: `lead`, `inti`, `ui-ux`, `web-development`, `mobile-development`, `ai`, `partnership`, `media-creative`, `funding`), `rank` (enum: `lead`, `officer`, `manager`, `staff`), `photo?`, `consent` (boolean), `order` |
+| `faq` | 1..N entri | `question`, `answer`, `order` |
 
-### 6.2 Data awal
-Berkas konten awal berisi **teks placeholder bertanda `[ISI]`** dan struktur lengkap, agar halaman dapat dibangun dan dilihat. Build produksi gagal sampai semua penanda diganti (AC-CP-REL-01). Tema warna awal path: UI/UX `ACCENT_200`, Web Development `PRIMARY_700`, Mobile Development `PRIMARY_500`, AI `PRIMARY_300`.
+Variabel lingkungan (`.env.example`): `SITE_URL` (target produksi: `https://bif-visco.pwt.ac.id`), `LMS_URL`, `PUBLIC_ANALYTICS_TOKEN`, serta rahasia CI Cloudflare (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Tidak ada rahasia OAuth CMS di repo atau produksi.
 
-## 7. Konfigurasi
-| Variabel | Fungsi |
-|---|---|
-| `SITE_URL` | URL kanonik compro |
-| `LMS_URL` | Tujuan tombol "Masuk LMS" |
-| `PUBLIC_ANALYTICS_TOKEN` | Token beacon Cloudflare Web Analytics (hanya produksi) |
-| `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | Akses Keystatic mode GitHub |
-| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | Deploy dari CI (rahasia CI) |
-Nilai nyata tidak boleh masuk repo; sediakan `.env.example`.
+---
 
-## 8. Anggaran Kualitas
-| Metrik (Lighthouse mobile, halaman beranda dan satu halaman path) | Ambang |
-|---|---|
-| Performance | ≥ 90 |
-| Accessibility | ≥ 95 |
-| Best Practices | ≥ 95 |
-| SEO | ≥ 95 |
-| LCP | ≤ 2,5 detik |
-| CLS | ≤ 0,1 |
-| JS klien (gzip) | ≤ 30 KB |
+## 7. Keputusan Arsitektur & Pengujian (Testing Decisions)
 
-## 9. Rilis dan Prasyarat (tindakan, bukan pertanyaan)
-Rilis tunggal setelah semua AC lulus. Prasyarat:
-| Prasyarat | Pemilik |
-|---|---|
-| Domain dibeli, DNS, proyek Cloudflare, akun registrar atas nama organisasi dengan dua pemegang akses | Galang |
-| Aplikasi GitHub untuk Keystatic dibuat; akun editor PIC diundang | Galang, Khotir |
-| Konten final (visi, misi, deskripsi empat path dari divisi path, tim + foto + izin, FAQ, kontak) | PIC compro dan divisi path |
-| Aset logo vektor dan nilai warna asli wordmark | Pengurus Visco |
-| Desain dirapikan (hero, kartu path, halaman path, tim) | Dzaky |
-| URL LMS produksi untuk `LMS_URL` | Galang |
-Perkiraan jadwal: `BACKLOG-COMPRO.md`.
+- **Arsitektur:** Astro 6 statis murni (`output: 'static'`) di Cloudflare Workers Static Assets (lihat [ADR 0001](../adr/0001-static-astro-cloudflare-assets.md)). Halaman (`src/pages/`) memuat data melalui modul murni di `src/lib/` dan meneruskannya lewat props ke komponen presentasi (`src/components/`, ≤ 150 baris).
+- **Pengujian:** Setiap kriteria `AC-CP-*` yang melibatkan logika loader konten, validasi skema, aturan `consent=true`, penyembunyian seksi `projects` kosong, fallback `registrationOpen`, SEO/JSON-LD, dan pengecekan `[ISI]` wajib memiliki unit test di `tests/` atau `src/lib/*.test.ts` (Vitest) dengan nama tes memuat ID `AC-CP-*`. UI dan responsivitas (`390px`/`768px`/`1440px`) diverifikasi lewat build Astro + Lighthouse CI.
 
-## 10. Larangan Tambahan untuk Agen
-- Jangan menambah pustaka UI besar, animasi berat, atau JavaScript klien tanpa pembenaran di PR (anggaran bagian 8).
-- Jangan menulis konten klaim (statistik, testimoni, harga) yang tidak ada di CMS.
-- Jangan menaruh rahasia atau token di repo.
-- Jangan membuat formulir atau menyimpan data pengunjung.
+---
 
-## 11. Aturan Kode Wajib (anti-spageti, untuk manusia dan AI agent)
-Rincian: `STANDAR-KODE.md` (bagian 11 untuk Astro). Ringkasnya:
-- Struktur `pages` (tipis) · `components` (≤ 150 baris, tanpa pengambilan data) · `layouts` · `content` (dari CMS) · `lib` (fungsi murni dengan tes) · `styles` (token).
-- Halaman memuat konten lewat `lib/` dan meneruskan lewat props; komponen tidak mengambil data sendiri.
-- Batas ukuran, TypeScript strict tanpa `any`, tanpa kode dikomentari, tanpa berkas `utils/helpers/common/misc`.
-- Satu kartu = satu PR kecil (≤ 400 baris); gerbang `pnpm verify` (lint, tipe, `astro check`, tes `lib/`, cek placeholder, build, Lighthouse CI) harus hijau.
-- Ambiguitas = berhenti dan tulis `SPEC-GAP`; dependensi baru hanya dengan verifikasi dan alasan.
+## 8. Anggaran Kualitas & Prasyarat Rilis
 
+- **Lighthouse Mobile (Beranda & 1 Halaman Path):** Performance ≥ 90 · Accessibility ≥ 95 · Best Practices ≥ 95 · SEO ≥ 95 · LCP ≤ 2,5 detik · CLS ≤ 0,1 · JS klien ≤ 30 KB gzip.
+- **Prasyarat sebelum rilis publik:**
+  1. Ekspor ulang aset logo V+orbit + wordmark di `Visco TUP/` ke format **SVG** bersih.
+  2. Konfirmasi akses DNS/hosting untuk domain target `https://bif-visco.pwt.ac.id/` dan token Cloudflare CI (`Galang`).
+  3. Desain Hi-Fi baru di Figma disetujui bersama sebelum pemecahan tiket `/to-tickets`.
+  4. Konten final bebas `[ISI]`, penetapan nama jabatan 3 Lead utama, serta daftar `team` + izin foto (`consent`) disahkan.
+  5. Nilai `LMS_URL` produksi atau `registrationOpen = false` terpasang dengan benar.

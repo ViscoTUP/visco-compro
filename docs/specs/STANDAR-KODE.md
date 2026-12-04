@@ -172,16 +172,18 @@ Dihasilkan satu kali dan di-commit; agen tidak boleh mengubah ambang tanpa perse
 - Husky + lint-staged (pre-commit) dan alur CI yang menjalankan `pnpm verify`
 
 ## 11. Compro (Astro)
-Prinsip yang sama berlaku dengan struktur yang disesuaikan:
+Prinsip yang sama berlaku dengan struktur yang disesuaikan untuk Astro 6 statis penuh:
 ```
 src/
-  pages/          # rute tipis
-  components/     # komponen presentasi (≤150 baris), tanpa logika data
-  layouts/
-  content/        # koleksi konten (diatur CMS)
-  lib/            # fungsi murni (format, seo, pemuat konten) dengan tes
-  styles/ (token desain)
+  pages/          # rute tipis (memuat konten lewat lib/, meneruskan ke komponen via props)
+  components/     # komponen presentasi (≤150 baris), tanpa pengambilan data
+  layouts/        # shell HTML, SEO head, baseline mobile-native
+  content/        # koleksi konten statis (dikelola via PR GitHub)
+  content.config.ts # definisi Content Layer Astro 6 + skema validasi Zod
+  lib/            # fungsi murni (pemuat konten, filter consent, seo, validasi) dengan tes Vitest
+  styles/         # token desain (salinan dari docs/design/design-tokens.css)
 ```
 - Komponen tidak mengambil data sendiri; halaman memuat konten lewat `lib/` dan meneruskan sebagai props.
 - Batas ukuran bagian 2 berlaku. Tidak ada JavaScript klien kecuali dibenarkan di PR (anggaran ≤ 30 KB gzip untuk halaman publik).
-- Gerbang CI compro: lint, typecheck, `astro check`, tes `lib/`, cek placeholder konten, build, dan Lighthouse CI (lihat `PRD-compro.md`).
+- Aturan `mobile-native` wajib (`min-height: 100svh` pada hero, `:hover` dalam `@media (hover: hover) and (pointer: fine)`, `touch-action: manipulation`, `-webkit-tap-highlight-color: transparent`, target sentuh ≥ 44 px).
+- Gerbang CI compro: `format:check` (pastikan LF via `.gitattributes` agar lolos lintas OS), `lint`, `typecheck`, `astro check`, tes `lib/` (Vitest menyebut ID AC), `check:unused` (`knip`), cek placeholder `[ISI]`, `build`, dan Lighthouse CI (lihat `PRD-compro.md`).

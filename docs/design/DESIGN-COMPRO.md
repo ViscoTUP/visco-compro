@@ -1,69 +1,73 @@
-# DESIGN.md — Company Profile Visco (v1.0)
+# DESIGN-COMPRO.md — Sistem Desain & Arah Visual Visco (v2.0)
 
-Di repo `visco-compro` berkas ini ditaruh sebagai `docs/spec/DESIGN.md`. Token dari `spec/design-tokens.css` (disalin ke `src/styles/tokens.css`) adalah **sumber tunggal nilai**; token yang sama dipakai LMS. **Tidak ada keputusan desain yang terbuka.** Desainer: Dzaky. Pasangan: `PRD-compro.md`, `BRIEF-STITCH-COMPRO.md`. Versi lama: `arsip/v0.x/DESIGN.md`.
+Sumber tunggal desain antarmuka untuk `visco-compro`. Pasangan wajib: [PRD-compro.md](../specs/PRD-compro.md), [BRAND-GUIDELINES.md](../brand/BRAND-GUIDELINES.md), dan [design-tokens.css](./design-tokens.css) (disalin ke `src/styles/tokens.css` saat implementasi).
 
-## 1. Arah Visual
-Terang, ramah, modern, bernuansa teknologi. Dasar tata letak mengikuti **Calm Company Fund** (latar terang, satu warna biru, aksen pastel, label huruf kapital berjarak lebar, latar grid tipis, kartu bertumpuk dengan offset) dengan **unsur ids** (kata kunci judul bergradasi, seksi kartu bersudut membulat, daftar bergaris pemisah). **Hanya tata letak dan pola komponen yang diambil**; warna, font, dan ilustrasi selalu dari token Visco. Tanpa dark mode.
+---
 
-## 2. Warna dan Kontras
-Pemakaian dan rasio kontras sama dengan `DESIGN-LMS.md` bagian 2 (token identik). Ringkasan aturan untuk compro:
-| Aturan | Isi |
-|---|---|
-| Teks putih | Hanya di atas `primary-700` (6,08), `primary-800` (7,95), `primary-900` (9,63), atau gradasi `--gradient-brand-dark` |
-| Dilarang | Teks putih di atas `primary-500` (4,11, hanya ≥24 px), `primary-300` (2,90), `accent-*` |
-| Teks di atas `accent-100/200` | `ink-900` (15,16 / 12,85) atau `navy-900` (11,46 / 9,72) |
-| Tautan dan aksen | `primary-700` di atas putih/`surface-alt` (6,08 / 5,82) |
-| Gradasi | `--gradient-brand-dark` untuk blok bertulisan putih (hero gelap, CTA); `--gradient-brand-decor` hanya dekorasi tanpa teks putih; `--gradient-keyword` hanya kata kunci judul ≥ 24 px |
-| Warna tema path | Kartu memakai tint (`path-*-tint`) dengan teks `ink-900`; solid hanya aksen/ikon. Path dibedakan juga oleh nama dan ikon |
+## 1. Arah Visual ("Modern Builder / Craft Tech")
 
-## 3. Tipografi
-Montserrat (heading), Inter (isi), tanpa JetBrains Mono kecuali ada kode. Skala: `display` 56 (hanya hero, turun ke 36 di mobile), `h1` 36, `h2` 28, `h3` 22, `body-lg` 18, `body` 16, `small` 14, `caption` 12. **Label pil**: huruf kapital, `letter-spacing: 0.12em`, bobot 600, `caption`/`small`, latar `accent-200`, teks `navy-900`. Font di-host sendiri, subset Latin, `font-display: swap`, maksimal dua keluarga dan empat bobot.
+Terang, bersih, teknis tapi hangat, bebas dari pola template AI generik ("AI slop"). Dirumuskan dari riset 6+ situs referensi aktif:
+- **Kanvas & Grid Arsitektural (`Dub.co` + `Stripe` + `MLH`):** Latar putih bersih (`#FFFFFF`) dan biru sangat lembut (`#F8FAFF`) dengan garis kolom/grid tipis `1px` (`--border-hairline` / `primary-100`) yang memudar di tepi.
+- **Hirarki Hero Two-Tone (`Stripe` + `MLH`):** H1 berpadu dua nada warna (`ink-900` untuk pernyataan inti + `ink-600` atau `primary-700` untuk kelanjutannya) disertai pil kampus, dua CTA jelas, dan visual V+orbit atau cuplikan nyata komunitas (bukan terminal CLI palsu).
+- **Stepper Fondasi-Dulu (`Dicoding` + `Cursor`):** Menyajikan cara belajar Visco sebagai alur 3 langkah terhubung (*Fondasi → Praktik Terarah → Akselerasi AI & Karya*), bukan sekadar 3 kartu ikon abstrak.
+- **Eksplorasi 4 Path Interaktif (`Clerk` + `roadmap.sh`):** 4 tab interaktif (`UI/UX`, `Web Dev`, `Mobile Dev`, `AI`) yang otomatis menyusun diri menjadi grid `2×2` di layar mobile `390px`, menampilkan silabus 3 lapis + hasil akhir + prasyarat + tautan langsung ke `/path/<slug>`.
+- **Bukti Nyata Komunitas (`Hack Club` + `MLH`):** Slot opsional **Karya** anggota dan foto asli **Pengurus** (`consent = true`). Jika belum ada aset nyata, tampilkan inisial atau sembunyikan bagian opsional.
 
-## 4. Grid, Spasi, Bentuk
-- Kontainer 1200 px (padding samping 24; mobile 16). Grid 12 kolom desktop, 4 kolom mobile.
-- Jarak antar seksi 96 px desktop / 64 px mobile; jarak internal kelipatan 4 px.
-- Radius: kartu `md`/`lg`, tombol dan label `pill`. Bayangan `shadow-sm/md`.
-- **Latar grid tipis:** garis `primary-100` 1 px, jarak 48 px, memudar ke tepi (mask gradasi); hanya di hero dan CTA, `aria-hidden`.
-- **Kartu bertumpuk (offset):** kartu `surface` dengan batas 1,5 px `primary-700` dan bayangan solid `--shadow-offset` (8 px, `accent-200`). Dipakai untuk kartu path dan blok "Cara Bergabung"; di mobile offset 4 px.
-- **Orbit:** garis lengkung 1,5 px `primary-300`, ujung bertitik kecil; **sparkle** 4 sudut `accent-200`. Hanya dekoratif.
+Tanpa dark mode di rilis Compro v2.0.
 
-## 5. Komponen
-| Komponen | Spesifikasi |
-|---|---|
-| **Button** | Sama dengan LMS: `primary`, `secondary`, `ghost`; tinggi 52 (lg) untuk CTA hero dan 44 (md) lainnya; pill; fokus `--focus-ring` |
-| **PillLabel** | Seperti bagian 3 |
-| **Navbar** | Sticky, tinggi 72, latar putih 90% dengan blur halus, bayangan tipis saat tergulir; kiri logo, tengah/kanan tautan seksi (`body`, 500), kanan tombol "Masuk LMS" (primary md). Mobile: hamburger 44, panel layar penuh |
-| **Hero** | Pil label, judul `display` dengan kata kunci gradasi, subjudul `body-lg` `ink-600` (maks 56 karakter per baris), dua tombol; sisi kanan: komposisi huruf V besar dengan orbit dan sparkle (SVG); latar `--gradient-soft` + grid tipis |
-| **SectionHeader** | Pil label kecil, `h2`, deskripsi `body` `ink-600`, rata tengah (hero rata kiri) |
-| **ValueCard** (Tentang) | Kartu `surface`, ikon 24 di lingkaran `accent-100`, judul `h3`, satu kalimat |
-| **PathCard** | Kartu offset; area ilustrasi tint path; ikon Lucide; nama `h3`; ringkasan ≤ 140 karakter; tautan "Selengkapnya" (`primary-700`, panah); seluruh kartu dapat diklik |
-| **StepCard** (Cara Bergabung) | Nomor 1-3 dalam lingkaran `primary-700` teks putih, judul, teks; garis penghubung bertitik antar langkah di desktop |
-| **TeamCard** | Foto bulat 96 (atau inisial di atas `accent-100`), nama, jabatan, divisi |
-| **FAQ Accordion** | `button` penuh lebar, ikon plus/minus, panel `body`; batas bawah `ink-200`; satu atau banyak terbuka |
-| **CTA Block** | Latar `--gradient-brand-dark`, radius `lg`, teks putih, tombol putih (`surface` dengan teks `primary-700`) |
-| **Footer** | Latar `ink-900`, teks `ink-100`/`ink-300` (kontras ≥ 4,5), kolom: logo + deskripsi, tautan seksi, kontak, sosial; baris bawah: "Komunitas mahasiswa Telkom University Purwokerto. Bukan situs resmi kampus." |
-| **PathPage layout** | Hero kecil (nama path, ikon, ringkasan), bagian "Apa yang dipelajari" (daftar bercentang), "Hasil akhir", "Prasyarat", catatan "Jadwal batch diumumkan di LMS", CTA "Masuk LMS" |
+---
 
-## 6. Susunan Beranda (urutan tetap)
-Navbar → Hero → Tentang (visi, misi, 3 ValueCard) → Path (4 PathCard, 2×2 di desktop, 1 kolom mobile) → Cara Bergabung (3 StepCard + catatan aturan) → Tim (grid 4 kolom desktop, 2 tablet, 1-2 mobile) → FAQ (lebar 760 px) → CTA Block → Footer.
+## 2. Warna, Tipografi, & Token
 
-## 7. Ikon dan Ilustrasi
-Lucide outline 1,5 px; ilustrasi geometris (V, orbit, sparkle) dalam tint path; tanpa foto stok; foto tim asli (rasio 1:1, WebP/AVIF, `alt` = nama). Logo tidak diubah; jarak aman = tinggi huruf "V".
+Seluruh nilai warna dan skala huruf diambil dari [design-tokens.css](./design-tokens.css) dan dirinci aturan kontrasnya di [BRAND-GUIDELINES.md](../brand/BRAND-GUIDELINES.md):
+- **Heading:** `Plus Jakarta Sans` (bobot 600–700, tracking rapat `-0.015em` s.d. `-0.025em`).
+- **Body & UI:** `Inter` (bobot 400–600, min `16px` untuk isi).
+- **Monospace Tag/Meta:** `JetBrains Mono` (bobot 500–600, untuk nomor langkah `01–03`, label Path, dan status Batch).
+- **Pemuatan font:** Self-hosted subset Latin dengan `font-display: swap`.
+- **Aturan kontras:** Teks putih hanya di atas `primary-700` (`#1B4EF5`), `navy-900` (`#1135A7`), `ink-900` (`#0F172A`), atau `--gradient-brand-dark`. Di atas `accent-200` (`#EDB3FD`) atau tint pastel, wajib memakai teks gelap (`navy-900` / `ink-900`).
+- **Sistem Motion (`transitions.dev`):** Memakai token gerak (`--duration-*`, `--ease-*`, `--blur-*`, `--scale-*`) dan resep CSS `.t-*` tier Free dari `transitions.dev` + vanilla JS minimal hanya untuk toggle state, lengkap dengan guard `prefers-reduced-motion`. **Tidak** memakai GSAP, ScrollTrigger, maupun Lenis agar bundel JS tetap `≤ 30 KB` gzip, LCP cepat, dan scroll mobile tetap native.
 
-## 8. Gerak
-150-250 ms `ease-out`; hover kartu naik 2 px; orbit hero boleh bergerak sangat pelan; semua dimatikan oleh `prefers-reduced-motion`. Tidak ada animasi yang memblokir bacaan atau menambah JS besar (anggaran JS ≤ 30 KB gzip).
+---
 
-## 9. Konten
-Bahasa Indonesia nada "kamu", singkat dan hangat; tombol berupa kata kerja; tanpa klaim yang tidak ada di CMS; tanpa harga, durasi, level, testimoni, atau statistik karangan. Tanpa lorem ipsum (penanda `[ISI]` hanya di data awal dan menggagalkan build produksi).
+## 3. Susunan Beranda (8 Seksi) & Halaman Terpisah
 
-## 10. Aksesibilitas dan Kinerja
-Kontras sesuai bagian 2; fokus terlihat; semua fungsi dapat dioperasikan keyboard; satu `h1` per halaman dan heading berurutan; tautan "lompat ke konten"; gambar bermakna `alt`, dekoratif `aria-hidden`; target ≥ 44 px; tanpa scroll horizontal di 390/768/1440 px. Anggaran Lighthouse ada di `PRD-compro.md` bagian 8.
+Urutan tetap di halaman `/`:
+1. **Navbar (Sticky):** Tinggi `68px–72px`, latar putih transparan (`backdrop-blur`), border bawah `1px` hairline, kiri mark logo V + wordmark `VISCO`, tengah tautan navigasi (`Cara Belajar`, `Path`, `Cara Gabung`, `Pengurus` → `/pengurus`, `FAQ`), kanan tombol primer `Masuk LMS` (atau CTA fallback `@visco.tup`). Di layar `< 768px` menjadi menu mobile penuh (*Panel reveal*) dengan target sentuh ≥ `44px`.
+2. **Hero:** `min-height: 100svh` (atau proporsional agar seluruh H1 + CTA tampil di layar HP `390×844` tanpa kepotong bar browser), **tanpa preloader**; memakai pendekatan **Minimal Hero Reveal + Bold Typography Reveal** (*Texts reveal* cepat ~`300ms` berbasis CSS `transitions.dev` saat load), pil `S1 TEKNIK INFORMATIKA · TELKOM UNIVERSITY PURWOKERTO`, H1 *two-tone*, subjudul `≤ 62ch`, dua tombol CTA, microcopy keanggotaan, dan sisi kanan visual SVG V+orbit dengan gerak orbital CSS halus.
+3. **Pendekatan Belajar (`#cara-belajar`):** Stepper 3 tahap (`01 Fondasi`, `02 Praktik Terarah`, `03 Akselerasi AI & Karya`) + blok ringkas Visi & Misi Visco.
+4. **Eksplorasi 4 Path (`#path`):** Tab switcher 4 Path (desktop 4 tab sejajar, mobile `2×2`) dengan indikator halus *Tabs sliding* dari `transitions.dev`, panel preview aktif berisi **3 lapis materi**, **Hasil akhir**, **Tools & Skill Dasar**, dan link spesifik ke `/path/<slug>`. Tetap berfungsi tanpa JS berat (`< 2 KB` JS, keyboard-accessible `role="tablist"`/`role="tab"`/`role="tabpanel"`).
+5. **Showcase Karya (`#karya`, Opsional):** Grid 2–3 kartu proyek nyata anggota. **Tidak dirender sama sekali bila koleksi `projects` kosong.**
+6. **Cara Bergabung (`#cara-gabung`):** 3 langkah bernomor monospace (`01`, `02`, `03`) + kotak catatan aturan pendaftaran (persetujuan mentor, boleh > 1 Path, info Batch di LMS & `@visco.tup`).
+7. **FAQ (`#faq`):** Accordion semantik (`<button aria-expanded>` + panel menggunakan resep *Accordion expand* `transitions.dev`), dilengkapi eyebrow pill yang konsisten dengan seksi lain, lebar maksimal `760px`, batas bawah `ink-200`, jarak bawah minimal `64px` sebelum blok CTA.
+8. **CTA Akhir & Footer:** Blok kontras `--gradient-brand-dark` + tombol putih teks `primary-700` dengan ruang napas vertikal yang tegas (`paddingBottom: 88px` desktop / `56px` mobile) agar **tidak pernah menempel** ke Footer. Diikuti Footer gelap (`ink-900`) standar industri berisi 4 kolom desktop (`Brand + deskripsi singkat`, `Navigasi`, `Program Path`, `Komunitas & Legal` yang tersusun rapi di mobile menjadi grid `2 kolom` di bawah brand) serta baris bawah terpisah garis `#1E293B`: `© 2026 Visco TUP. All rights reserved.` di kiri dan `S1 Teknik Informatika · Telkom University Purwokerto` di kanan.
 
-## 11. Responsif
-Mobile-first, uji 390 / 768 / 1440 px. Navbar menjadi hamburger < 768 px; grid kartu 2×2 → 1 kolom; offset kartu mengecil; hero menumpuk (teks di atas visual).
+### Halaman Pengurus (`/pengurus`)
+- Header halaman (`← Kembali ke Beranda`, eyebrow `TIM VISCO`, H1 `Pengurus & Mentor Visco`, subjudul lugas tanpa istilah kaku).
+- Filter kategori bergaya pill/tab interaktif: `Semua`, `Inti`, `UI/UX`, `Web Dev`, `Mobile Dev`, `Applied AI`, `Partnership`, `Media Creative`, `Funding`.
+- Tata letak tipografi ringkas tanpa paragraf jobdesk di dalam kartu (peran divisi dijelaskan sekali di subjudul seksi; hindari penumpukan badge/pill):
+  1. **Pengurus Inti:** baris 3 kartu sejajar untuk 3 Lead bidang utama (kiri→kanan: Administrasi & Funding, Partnership & Media Creative, Teknikal; masing-masing cukup 1 baris cakupan bidang dan placeholder jabatan sementara) diikuti 2 kartu sejajar `Sekretaris` & `Bendahara`.
+  2. **Divisi Teknikal (4 Path):** grid `2×2` di desktop (bertumpuk di mobile) untuk `UI/UX Design`, `Web Development`, `Mobile Development`, dan `Applied AI`, menampilkan **Manager** dan **Staff** (tanpa paragraf jobdesk per individu).
+  3. **Divisi Partnership, Media Creative, & Funding:** grid `3 kolom` sejajar di desktop (bertumpuk di mobile) untuk `Divisi Partnership`, `Divisi Media Creative`, dan `Divisi Funding`, masing-masing berisi **Manager** dan **Staff**.
+- Foto WebP/AVIF 1:1 hanya bila `consent = true`; jika tidak, tampilkan inisial di atas tint lembut.
 
-## 12. Serah Terima
-Komponen dan varian lengkap dengan state (default, hover, fokus, aktif, nonaktif), token sebagai variabel, nama komponen konsisten, ilustrasi diekspor sebagai SVG, aset bertautan lisensi jelas; lolos `CHECKLIST-REVIEW-UIUX.md` bagian compro.
+### Halaman Path (`/path/[slug]`)
+- **Header Ringkas:** Breadcrumb kembali ke beranda, badge Path, nama Path, dan ringkasan `≤ 140` karakter.
+- **Blok `"Yang Akan Kamu Bangun"` (Opsi B — Tepat di Bawah Header/Deskripsi):** Menampilkan cuplikan antarmuka proyek nyata yang akan dihasilkan peserta di Path tersebut (mis. kanvas Figma untuk UI/UX, jendela browser web app + API untuk Web Dev, layar aplikasi HP Flutter untuk Mobile Dev, atau antarmuka Q&A dokumen RAG untuk Applied AI — tanpa foto stok). Di masa depan dapat diisi screenshot proyek asli anggota (`consent = true`).
+- Rincian 3 lapis (*Fondasi*, *Praktik*, *Akselerasi AI*) di kolom utama serta kartu samping berisi *Hasil Akhir*, **`Tools yang Dipakai`**, **`Skill Dasar Minimal`** (tanpa kalimat bias), catatan *"Jadwal Batch diumumkan di LMS"*, dan CTA `Masuk LMS` (atau fallback saat pendaftaran belum aktif).
 
-## 13. Larangan
-Dark mode; warna atau font di luar token; teks putih di atas `primary-500`/`primary-300`/`accent`; animasi berat; foto stok; aset atau ilustrasi yang meniru referensi; harga, rating, testimoni; formulir yang menyimpan data.
+---
+
+## 4. Aturan Wajib `mobile-native` (Layar HP 390px)
+
+Mayoritas mahasiswa mengakses situs dari tautan Instagram/WhatsApp di ponsel:
+- **Viewport Hero:** Gunakan `min-height: 100svh` (bukan `100vh` atau `100dvh` untuk hero marketing) agar layout tidak melompat saat address bar muncul/hilang.
+- **Hover Gated:** Bungkus semua efek `:hover` di dalam `@media (hover: hover) and (pointer: fine)` agar state hover kartu/tab tidak nyangkut setelah di-tap di layar sentuh.
+- **Tap Feedback & Delay:** Terapkan `-webkit-tap-highlight-color: transparent` pada `html`, `touch-action: manipulation` pada `button, a, [role="button"], [role="tab"]`, dan berikan feedback `:active` (`transform: scale(0.98)` atau perubahan latar 100–150ms `ease-out`).
+- **Kontrol vs Teks:** Berikan `user-select: none` hanya pada tombol/tab kontrol, **jangan** pada `body` agar pengunjung tetap bisa menyalin email/info FAQ.
+- **Target Sentuh & Safe Area:** Semua tombol, tautan nav mobile, dan tab FAQ minimal `44×44 px`; header sticky dan menu mobile penuh memperhitungkan `env(safe-area-inset-*)` dengan `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />`.
+- **Zero Horizontal Overflow:** Uji pada `390px`, `768px`, dan `1440px`.
+
+---
+
+## 5. Larangan Desain
+Dark mode; warna atau font di luar `design-tokens.css`; teks putih di atas `#EDB3FD`/`#77AEFD`/`#3874FF` ukuran kecil; terminal/CLI palsu; angka statistik atau testimoni karangan; foto stok; formulir input data pengunjung.

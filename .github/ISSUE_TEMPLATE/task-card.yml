@@ -1,0 +1,47 @@
+name: Task Card (Vertical Slice)
+description: Tiket implementasi berbasis vertical slice untuk visco-compro (dibuat setelah Hi-Fi disetujui)
+title: "[Task]: "
+labels: ["ready-for-agent"]
+body:
+  - type: input
+    id: parent
+    attributes:
+      label: Parent / Epic
+      description: Referensi PRD atau Epic terkait (mis. PRD-compro v2.0)
+      placeholder: "PRD-compro v2.0"
+  - type: textarea
+    id: what-to-build
+    attributes:
+      label: What to build
+      description: Perilaku end-to-end dari sisi pengguna yang diselesaikan tiket ini (bukan daftar layer teknis).
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria (AC-CP-*)
+      description: Cantumkan ID AC dari docs/specs/PRD-compro.md beserta kondisi selesai yang dapat diuji.
+      value: |
+        - [ ] AC-CP-...
+        - [ ] Unit test Vitest memuat ID AC lulus di `pnpm verify`
+    validations:
+      required: true
+  - type: textarea
+    id: blocked-by
+    attributes:
+      label: Blocked by
+      description: Nomor Issue yang harus selesai sebelum tiket ini dimulai, atau tulis "None (can start immediately)".
+      value: "None (can start immediately)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Syarat Wajib PR
+      options:
+        - label: Menggunakan istilah baku dari GLOSSARY.md dan token dari design-tokens.css
+          required: true
+        - label: Mematuhi STANDAR-KODE.md dan menyertakan unit test Vitest bertanda ID AC
+          required: true
+        - label: PR <= 400 baris berubah (di luar lockfile/tes) dan pnpm verify hijau
+          required: true
