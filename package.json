@@ -13,11 +13,17 @@
     "check:astro": "astro check",
     "test": "vitest run",
     "check:unused": "knip",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
     "format:check": "prettier --check .",
-    "verify": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run check:astro && pnpm run test && pnpm run check:unused && pnpm run build"
+    "verify": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run check:astro && pnpm run test && pnpm run check:unused && pnpm run build && pnpm run check:placeholders"
   },
   "dependencies": {
-    "astro": "6.4.8"
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/plus-jakarta-sans": "5.3.0",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "6.4.8",
+    "tailwindcss": "4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
