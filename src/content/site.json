@@ -1,0 +1,52 @@
+{
+  "heroBadge": "S1 TEKNIK INFORMATIKA · TELKOM UNIVERSITY PURWOKERTO",
+  "heroTitlePrimary": "Kuasai fondasi engineering.",
+  "heroTitleAccent": "Lalu percepat karyamu dengan AI.",
+  "heroSubtitle": "Visco adalah ruang belajar bareng mahasiswa Teknik Informatika Telkom University Purwokerto untuk membangun UI/UX, web, mobile, dan aplikasi AI secara terstruktur—tanpa asal prompt.",
+  "heroMicrocopy": "Khusus mahasiswa aktif Teknik Informatika Telkom University Purwokerto. Gratis untuk anggota komunitas.",
+  "learningSteps": [
+    {
+      "stepNumber": "01",
+      "title": "Fondasi dulu",
+      "text": "Kamu mulai dari konsep inti—mulai dari tata letak, struktur kode, sampai cara kerja API dan LLM—supaya paham apa yang sedang kamu bangun."
+    },
+    {
+      "stepNumber": "02",
+      "title": "Praktik terarah",
+      "text": "Materi di LMS disusun per modul untuk langsung dipraktikkan, didampingi review dari Mentor di tiap Path."
+    },
+    {
+      "stepNumber": "03",
+      "title": "Akselerasi AI & Karya",
+      "text": "Setelah fondasi beres, kamu pakai AI untuk mempercepat eksplorasi, debugging, dan testing hingga menghasilkan satu Karya nyata."
+    }
+  ],
+  "aboutVision": "Membentuk mahasiswa Teknik Informatika Telkom University Purwokerto yang kritis dan produktif membangun produk digital di era AI.",
+  "aboutMission": "Menyediakan jalur belajar terstruktur, bimbingan sesama mahasiswa, dan ruang berkarya yang mengutamakan pemahaman dasar sebelum otomasi AI.",
+  "joinSteps": [
+    {
+      "stepNumber": "01",
+      "title": "Buat akun di LMS Visco",
+      "text": "Masuk ke halaman LMS dan daftarkan akunmu sebagai mahasiswa aktif Prodi Teknik Informatika Telkom University Purwokerto."
+    },
+    {
+      "stepNumber": "02",
+      "title": "Pilih Path dan ajukan Batch",
+      "text": "Tentukan Path yang ingin kamu ikuti pada periode Batch yang sedang dibuka, lalu ajukan pendaftaran."
+    },
+    {
+      "stepNumber": "03",
+      "title": "Belajar modul demi modul",
+      "text": "Setelah pendaftaran disetujui Pengurus/Mentor, kamu bisa langsung mengakses modul di LMS dan membangun Karya."
+    }
+  ],
+  "joinNote": "Pendaftaran Batch memerlukan persetujuan, kamu boleh mengikuti lebih dari satu Path, dan jadwal pembukaan Batch diumumkan langsung di LMS serta Instagram @visco.tup.",
+  "registrationOpen": false,
+  "fallbackCtaLabel": "Hubungi via @visco.tup",
+  "fallbackCtaUrl": "https://instagram.com/visco.tup",
+  "contactEmail": "kontak@bif-visco.pwt.ac.id",
+  "socials": {
+    "instagram": "https://instagram.com/visco.tup"
+  },
+  "footerDisclaimer": "Komunitas belajar & berkarya mahasiswa S1 Teknik Informatika Telkom University Purwokerto—dari fondasi engineering hingga akselerasi AI (komunitas mahasiswa, bukan situs resmi institusi kampus)."
+}

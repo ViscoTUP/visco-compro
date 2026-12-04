@@ -1,0 +1,37 @@
+{
+  "slug": "ui-ux",
+  "name": "UI/UX Design",
+  "order": 1,
+  "summary": "Rancang antarmuka yang rapi dan mudah dipakai—dari riset dasar, komponen Figma, hingga validasi desain berbantuan AI.",
+  "iconKey": "pen-tool",
+  "themeToken": "path-uiux",
+  "intro": "Pelajari cara merancang antarmuka digital yang rapi, aksesibel, dan siap diimplementasikan—mulai dari wireframe dan sistem desain di Figma hingga audit desain berbantuan AI.",
+  "previewTitle": "Studi Kasus UI/UX & Prototype Interaktif di Figma",
+  "foundations": [
+    "Hirarki visual dan tipografi antarmuka",
+    "Kontras warna aksesibel sesuai standar WCAG",
+    "Penyusunan user flow dan wireframe"
+  ],
+  "practice": [
+    "Figma Auto Layout dan komponen reusable",
+    "Pengaturan token warna dan spasi yang konsisten",
+    "Pembuatan prototype interaktif untuk uji alur pengguna"
+  ],
+  "aiAcceleration": [
+    "Eksplorasi variasi tata letak dan microcopy bersama AI",
+    "Audit hasil desain agar bebas pola generik dan tetap konsisten"
+  ],
+  "outputs": [
+    "1 studi kasus UI/UX lengkap beserta prototype interaktif yang siap diuji ke pengguna"
+  ],
+  "tools": [
+    "Figma (akun Starter gratis di browser atau desktop)",
+    "FigJam",
+    "ChatGPT atau Gemini versi gratis untuk eksplorasi copy"
+  ],
+  "prerequisites": [
+    "Terbiasa mengoperasikan laptop dan browser",
+    "Memahami istilah antarmuka dasar berbahasa Inggris (font, spacing, contrast)",
+    "Tidak perlu bisa menggambar ilustrasi maupun punya portofolio desain sebelumnya"
+  ]
+}

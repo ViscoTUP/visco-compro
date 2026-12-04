@@ -1,0 +1,39 @@
+{
+  "slug": "ai",
+  "name": "Applied AI Engineering",
+  "order": 4,
+  "summary": "Pahami cara kerja AI di balik layar dan integrasikan LLM serta pencarian dokumen (RAG) ke dalam aplikasi nyata yang bisa dipakai.",
+  "iconKey": "cpu",
+  "themeToken": "path-ai",
+  "intro": "Pelajari cara kerja LLM, evaluasi halusinasi, integrasi API dengan Python, dan susun alur RAG tanya-jawab dokumen menggunakan Langflow hingga siap dipakai dalam mini-aplikasi nyata.",
+  "previewTitle": "Mini-Aplikasi RAG Tanya-Jawab Dokumen dengan Python & Langflow",
+  "foundations": [
+    "Cara kerja LLM (token, context window, dan temperatur)",
+    "Penyusunan prompt terstruktur dan konsisten",
+    "Mengenali serta mengevaluasi halusinasi keluaran AI"
+  ],
+  "practice": [
+    "Pemanggilan API model AI dengan Python dan structured output JSON",
+    "Konsep embedding dan pencarian kemiripan teks",
+    "Menyusun alur RAG tanya-jawab dokumen secara visual memakai Langflow terhubung ke Python"
+  ],
+  "aiAcceleration": [
+    "Merakit mini-aplikasi atau asisten AI berbasis web/CLI",
+    "Pengelolaan API key yang aman dan pengujian kualitas output"
+  ],
+  "outputs": [
+    "1 mini-aplikasi Python/Langflow berbasis AI/RAG yang berjalan dengan studi kasus dokumen nyata"
+  ],
+  "tools": [
+    "Python 3.10/3.11+ (venv atau uv)",
+    "Visual Studio Code (VS Code)",
+    "Langflow",
+    "Akses API LLM gratis (Google AI Studio atau Groq)",
+    "Git & GitHub serta Postman atau Bruno"
+  ],
+  "prerequisites": [
+    "Bisa menulis program Python dasar (fungsi, perulangan, pengolahan JSON/dict/list)",
+    "Memahami konsep dasar HTTP request-response",
+    "Tidak perlu latar belakang matematika lanjut atau melatih model ML dari nol"
+  ]
+}

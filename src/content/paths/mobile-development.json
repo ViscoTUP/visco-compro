@@ -1,0 +1,38 @@
+{
+  "slug": "mobile-development",
+  "name": "Mobile Development",
+  "order": 3,
+  "summary": "Buat aplikasi mobile yang nyaman disentuh di HP—dari navigasi, manajemen state, konsumsi API, hingga percepatan slicing UI dengan AI.",
+  "iconKey": "smartphone",
+  "themeToken": "path-mobile",
+  "intro": "Bangun aplikasi mobile lintas platform menggunakan Flutter dengan pemahaman siklus layar, navigasi, manajemen state, dan konsumsi API sebelum mempercepat slicing UI dan refactoring dengan AI.",
+  "previewTitle": "Aplikasi Mobile Flutter yang Berjalan di Perangkat Android",
+  "foundations": [
+    "Siklus layar aplikasi mobile dan prinsip UX layar sentuh",
+    "Navigasi antar-halaman dan tata letak adaptif",
+    "Konsep manajemen state dasar pada aplikasi mobile"
+  ],
+  "practice": [
+    "Membangun aplikasi lintas platform dengan Flutter (Dart)",
+    "Integrasi REST API serta pemodelan respons JSON",
+    "Penyimpanan data lokal pada perangkat"
+  ],
+  "aiAcceleration": [
+    "Mempercepat pembuatan komponen UI dan slicing layar",
+    "Refactoring manajemen state serta pemeriksaan edge-case di perangkat nyata dengan AI"
+  ],
+  "outputs": [
+    "1 aplikasi mobile Flutter fungsional (APK/demo) yang berjalan mulus di ponsel"
+  ],
+  "tools": [
+    "Android Studio",
+    "Flutter SDK",
+    "Git & GitHub",
+    "HP Android fisik (via USB Debugging) atau Android Emulator"
+  ],
+  "prerequisites": [
+    "Paham logika pemrograman dasar dan konsep OOP (class, object, method)",
+    "Memahami struktur data dasar (list dan map)",
+    "Pernah menjalankan minimal satu proyek kode sederhana sebelumnya"
+  ]
+}
