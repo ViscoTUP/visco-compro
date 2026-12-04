@@ -1,0 +1,41 @@
+---
+import '@/styles/global.css';
+import Footer from '@/components/Footer.astro';
+import Navbar from '@/components/Navbar.astro';
+import type { FooterViewModel, HeaderViewModel } from '@/lib/shell-navigation';
+
+interface Props {
+  readonly title: string;
+  readonly description: string;
+  readonly header: HeaderViewModel;
+  readonly footer: FooterViewModel;
+}
+const { title, description, header, footer } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col overflow-x-clip">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-md focus:bg-primary-700 focus:px-4 focus:py-2.5 focus:text-small focus:font-medium focus:text-surface"
+    >
+      Lompat ke konten utama
+    </a>
+    <Navbar header={header} />
+    <main id="main-content" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+    <Footer footer={footer} />
+  </body>
+</html>
