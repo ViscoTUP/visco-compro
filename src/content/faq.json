@@ -1,0 +1,32 @@
+[
+  {
+    "id": "faq-prasyarat-pemula",
+    "question": "Apakah harus sudah jago ngoding atau desain untuk gabung Visco?",
+    "answer": "Tidak harus. Setiap Path dimulai dari materi fondasi. Selama kamu mahasiswa Teknik Informatika Telkom University Purwokerto dan mau belajar konsisten, kamu bisa mulai dari Batch pembuka.",
+    "order": 1
+  },
+  {
+    "id": "faq-beda-chatgpt",
+    "question": "Apa bedanya belajar di Visco dengan langsung pakai ChatGPT atau AI sendiri?",
+    "answer": "Memakai AI tanpa paham dasar sering bikin kamu mentok saat kode error atau desainnya berantakan. Di Visco kamu belajar fondasinya dulu bersama Mentor, baru memakai AI untuk mempercepat proses kerja.",
+    "order": 2
+  },
+  {
+    "id": "faq-multi-path",
+    "question": "Apakah boleh mengikuti lebih dari satu Path?",
+    "answer": "Boleh. Kamu bisa mendaftar lebih dari satu Path selama jadwal Batch-nya masih bisa kamu ikuti dengan baik.",
+    "order": 3
+  },
+  {
+    "id": "faq-non-if",
+    "question": "Bagaimana kalau saya mahasiswa dari prodi selain Teknik Informatika?",
+    "answer": "Untuk saat ini pendaftaran peserta Batch difokuskan bagi mahasiswa Prodi Teknik Informatika Telkom University Purwokerto. Jika kamu ingin berkolaborasi atau bertanya, hubungi kami lewat email atau DM Instagram @visco.tup.",
+    "order": 4
+  },
+  {
+    "id": "faq-jadwal-biaya",
+    "question": "Kapan Batch berikutnya dibuka dan berapa biayanya?",
+    "answer": "Visco adalah komunitas mahasiswa tanpa biaya pendaftaran komersial. Jadwal pembukaan tiap Batch diumumkan melalui LMS dan Instagram @visco.tup.",
+    "order": 5
+  }
+]

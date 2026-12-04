@@ -1,0 +1,37 @@
+{
+  "slug": "web-development",
+  "name": "Web Development",
+  "order": 2,
+  "summary": "Bangun aplikasi web modern yang siap tayang—mulai dari HTML/CSS, TypeScript, integrasi API, hingga workflow coding bersama AI.",
+  "iconKey": "globe",
+  "themeToken": "path-web",
+  "intro": "Kuasai fondasi web modern dari HTML semantik, CSS responsif, dan TypeScript hingga integrasi API, lalu manfaatkan AI coding assistant untuk review diff, debugging, dan penulisan tes.",
+  "previewTitle": "Aplikasi Web Responsif Terintegrasi REST API",
+  "foundations": [
+    "HTML semantik dan CSS/Tailwind responsif",
+    "Logika JavaScript dan TypeScript dasar",
+    "Alur kerja Git serta cara kerja HTTP dan REST API"
+  ],
+  "practice": [
+    "Struktur komponen antarmuka modern yang rapi",
+    "Validasi data, integrasi backend/API, dan penanganan error",
+    "Penulisan unit test dasar untuk alur inti aplikasi"
+  ],
+  "aiAcceleration": [
+    "Memakai AI coding assistant untuk membaca diff dan meninjau perubahan kode",
+    "Debugging terarah dan penyusunan unit test tanpa sekadar copy-paste"
+  ],
+  "outputs": [
+    "1 aplikasi web responsif yang teruji dan sudah terdeploy online"
+  ],
+  "tools": [
+    "Visual Studio Code (VS Code)",
+    "Node.js (LTS)",
+    "Git & akun GitHub gratis",
+    "Browser modern dengan DevTools"
+  ],
+  "prerequisites": [
+    "Paham logika pemrograman dasar (variabel, tipe data, percabangan if/else, perulangan for/while, dan fungsi setara kuliah semester 1)",
+    "Siap menjalankan perintah terminal dasar; HTML/CSS hingga TypeScript dipelajari dari dasar di LMS"
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "lead-administrasi-funding",
+    "name": "Aedil Riski Ansyah",
+    "role": "Lead Bidang Administrasi & Funding",
+    "scope": "Administrasi & Funding",
+    "division": "lead",
+    "rank": "lead",
+    "consent": false,
+    "order": 1
+  },
+  {
+    "id": "lead-partnership-media",
+    "name": "Fatir Gibran",
+    "role": "Lead Bidang Partnership & Media Creative",
+    "scope": "Partnership & Media Creative",
+    "division": "lead",
+    "rank": "lead",
+    "consent": false,
+    "order": 2
+  },
+  {
+    "id": "lead-teknikal",
+    "name": "Marzhendo Galang S.",
+    "role": "Lead Divisi Teknikal",
+    "scope": "Divisi Teknikal",
+    "division": "lead",
+    "rank": "lead",
+    "consent": false,
+    "order": 3
+  }
+]
