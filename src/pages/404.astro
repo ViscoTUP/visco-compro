@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { loadPaths } from '@/lib/paths-content';
+import { buildFooterModel, buildHeaderModel } from '@/lib/shell-navigation';
+import { loadSiteContent } from '@/lib/site-content';
+
+const site = loadSiteContent(await getCollection('site'));
+const paths = loadPaths(await getCollection('paths'));
+const lms = import.meta.env.LMS_URL ?? '';
+---
+
+<BaseLayout
+  title="Halaman Tidak Ditemukan (404) — Visco"
+  description="Halaman yang kamu buka tidak ditemukan. Kembali ke beranda atau jelajahi empat Path belajar di Visco."
+  header={buildHeaderModel(site, lms)}
+  footer={buildFooterModel(site, paths)}
+  canonicalPath="/404"
+  noindex={true}
+>
+  <section class="bg-surface py-20 lg:py-28">
+    <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
+      <p class="section-eyebrow">ERROR 404</p>
+      <h1 class="mt-5 text-[1.875rem] font-bold tracking-[-0.02em] text-ink-900 md:text-h1">
+        Halaman tidak ditemukan
+      </h1>
+      <p class="mx-auto mt-4 max-w-[54ch] text-base text-ink-600 md:text-body-lg">
+        Tautan yang kamu buka tidak tersedia atau sudah dipindahkan. Kembali ke
+        beranda atau lihat keempat Path belajar Visco.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <a href="/" class="btn-primary px-6 text-base">
+          Kembali ke Beranda
+        </a>
+        <a href="/#path" class="btn-secondary px-6 text-base">
+          Jelajahi 4 Path
+        </a>
+      </div>
+      <nav
+        aria-label="Navigasi empat Path Visco"
+        class="mt-10 flex flex-wrap items-center justify-center gap-2 border-t border-ink-200 pt-6"
+      >
+        {paths.map((item) => (
+          <a
+            href={`/path/${item.slug}`}
+            class="nav-link ui-btn rounded-pill border border-ink-200 bg-surface-alt px-3.5 text-small font-medium text-ink-600"
+          >
+            {item.name}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+</BaseLayout>

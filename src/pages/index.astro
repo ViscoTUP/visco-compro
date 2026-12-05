@@ -18,6 +18,7 @@ import {
 import { buildPathExplorerModel } from '@/lib/path-explorer';
 import { loadPaths } from '@/lib/paths-content';
 import { loadVerifiedProjects } from '@/lib/projects-content';
+import { buildOrganizationJsonLd } from '@/lib/seo-metadata';
 import {
   buildFinalCtaModel,
   buildFooterModel,
@@ -39,6 +40,7 @@ const showcase = buildShowcaseModel(projects, paths);
   description={site.heroSubtitle}
   header={buildHeaderModel(site, lms)}
   footer={buildFooterModel(site, paths)}
+  jsonLd={buildOrganizationJsonLd(site, import.meta.env.SITE_URL)}
 >
   <HeroSection hero={buildHeroModel(site, lms)} />
   <LearningApproachSection approach={buildLearningModel(site)} />

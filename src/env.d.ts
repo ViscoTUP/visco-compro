@@ -2,4 +2,5 @@
 
 interface ImportMetaEnv {
   readonly LMS_URL?: string;
+  readonly SITE_URL?: string;
 }
