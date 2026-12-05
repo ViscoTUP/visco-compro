@@ -1,0 +1,116 @@
+---
+import TeamAvatar from '@/components/TeamAvatar.astro';
+import TeamFilterBar from '@/components/TeamFilterBar.astro';
+import TeamGroupCard from '@/components/TeamGroupCard.astro';
+import { extAttrs } from '@/lib/shell-navigation';
+import type { TeamDirectoryModel } from '@/lib/team-directory';
+
+interface Props {
+  readonly directory: TeamDirectoryModel;
+}
+const { directory } = Astro.props;
+const { collaboration } = directory;
+---
+
+<TeamFilterBar />
+<div
+  id="team-directory-panel"
+  role="tabpanel"
+  aria-labelledby="team-tab-all"
+  tabindex="0"
+  class="mt-10 space-y-14"
+>
+  <section data-team-section="inti" aria-labelledby="team-inti-h">
+    <p class="mono-kicker">01 · TIM INTI</p>
+    <h2
+      id="team-inti-h"
+      class="mt-1.5 text-h3 font-bold text-ink-900 md:text-2xl"
+    >
+      Lead &amp; Pengurus Inti
+    </h2>
+    <p class="mt-1.5 max-w-[68ch] text-base text-ink-600">
+      Tiga Lead yang mengoordinasikan bidang Administrasi &amp; Funding,
+      Partnership &amp; Media Creative, dan Teknikal, bersama Sekretaris dan
+      Bendahara.
+    </p>
+    <div class="mt-6 grid gap-6 md:grid-cols-3">
+      {directory.leads.map((lead) => (
+        <article class="flex flex-col justify-between rounded-lg border border-ink-200 bg-surface-alt p-6">
+          <div class="flex items-center gap-3.5">
+            <TeamAvatar
+              name={lead.name}
+              initials={lead.initials}
+              photo={lead.photo}
+              size="md"
+            />
+            <div class="min-w-0">
+              <h3 class="truncate text-base font-bold text-ink-900">
+                {lead.name}
+              </h3>
+              <p class="text-small font-medium text-primary-700">
+                {lead.roleLabel}
+              </p>
+            </div>
+          </div>
+          {lead.scopeLine && (
+            <p class="mt-4 border-t border-ink-200 pt-3.5 text-small text-ink-600">
+              {lead.scopeLine}
+            </p>
+          )}
+        </article>
+      ))}
+    </div>
+    <div class="mt-5 grid gap-6 md:grid-cols-2">
+      {directory.officers.map((officer) => (
+        <article class="flex items-center justify-between gap-3 rounded-lg border border-ink-200 bg-surface p-5">
+          <div class="flex min-w-0 items-center gap-3.5">
+            <TeamAvatar
+              name={officer.name}
+              initials={officer.initials}
+              photo={officer.photo}
+              isPending={officer.isPending}
+            />
+            <p
+              class={`truncate text-base font-semibold ${officer.isPending ? 'text-ink-600' : 'text-ink-900'}`}
+            >
+              {officer.name}
+            </p>
+          </div>
+          <span class="shrink-0 text-small font-medium text-primary-700">
+            {officer.roleLabel}
+          </span>
+        </article>
+      ))}
+    </div>
+  </section>
+  {directory.sections.map((sec) => (
+    <section data-team-section={sec.id} aria-labelledby={`team-${sec.id}-h`}>
+      <p class="mono-kicker">{sec.eyebrow}</p>
+      <h2
+        id={`team-${sec.id}-h`}
+        class="mt-1.5 text-h3 font-bold text-ink-900 md:text-2xl"
+      >
+        {sec.title}
+      </h2>
+      <p class="mt-1.5 max-w-[68ch] text-base text-ink-600">{sec.subtitle}</p>
+      <div class={`mt-6 grid gap-6 ${sec.gridClass}`}>
+        {sec.groups.map((group) => (
+          <TeamGroupCard group={group} />
+        ))}
+      </div>
+    </section>
+  ))}
+  <aside class="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-ink-200 bg-surface-alt p-6">
+    <div>
+      <p class="text-base font-bold text-ink-900">{collaboration.heading}</p>
+      <p class="mt-1 text-small text-ink-600">{collaboration.description}</p>
+    </div>
+    <a
+      href={collaboration.ctaHref}
+      {...extAttrs(true)}
+      class="btn-secondary ui-btn shrink-0 px-5 text-small"
+    >
+      {collaboration.ctaLabel}
+    </a>
+  </aside>
+</div>

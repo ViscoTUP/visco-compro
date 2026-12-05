@@ -1,0 +1,98 @@
+---
+import { TEAM_FILTER_TABS } from '@/lib/team-directory';
+---
+
+<div
+  role="tablist"
+  aria-label="Filter divisi pengurus Visco"
+  data-team-tablist
+  class="relative flex flex-wrap items-center gap-2"
+>
+  <span data-team-indicator aria-hidden="true" />
+  {TEAM_FILTER_TABS.map(([key, label], idx) => (
+    <button
+      id={`team-tab-${key}`}
+      type="button"
+      role="tab"
+      aria-selected={idx === 0 ? 'true' : 'false'}
+      aria-controls="team-directory-panel"
+      tabindex={idx === 0 ? '0' : '-1'}
+      data-team-tab={key}
+      class="team-tab ui-btn"
+    >
+      {label}
+    </button>
+  ))}
+</div>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-team-tablist]');
+  const ind = document.querySelector<HTMLElement>('[data-team-indicator]');
+  const panel = document.getElementById('team-directory-panel');
+  const tabs = [
+    ...document.querySelectorAll<HTMLButtonElement>('[data-team-tab]'),
+  ];
+  const sections = [
+    ...document.querySelectorAll<HTMLElement>('[data-team-section]'),
+  ];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-team-card]')];
+  let cur = tabs[0];
+  const sync = (t = cur) => {
+    if (list && ind && t) {
+      list.dataset.enhanced = 'true';
+      ind.style.cssText = `width:${t.offsetWidth}px;height:${t.offsetHeight}px;transform:translate(${t.offsetLeft}px,${t.offsetTop}px);opacity:1`;
+    }
+  };
+  const select = (tab: HTMLButtonElement, focus = false) => {
+    const key = tab.dataset.teamTab ?? 'all';
+    cur = tab;
+    tabs.forEach((t) => {
+      t.setAttribute('aria-selected', String(t === tab));
+      t.tabIndex = t === tab ? 0 : -1;
+    });
+    panel?.setAttribute('aria-labelledby', tab.id);
+    cards.forEach((c) =>
+      c.toggleAttribute('hidden', key !== 'all' && c.dataset.teamCard !== key),
+    );
+    sections.forEach((s) =>
+      s.toggleAttribute(
+        'hidden',
+        !(
+          key === 'all' ||
+          (s.dataset.teamSection === 'inti' && key === 'inti') ||
+          [...s.querySelectorAll<HTMLElement>('[data-team-card]')].some(
+            (c) => c.dataset.teamCard === key,
+          )
+        ),
+      ),
+    );
+    sync(tab);
+    if (focus) tab.focus();
+  };
+  sync();
+  window.addEventListener('resize', () => sync());
+  list?.addEventListener('click', (e) => {
+    const t = (e.target as Element | null)?.closest<HTMLButtonElement>(
+      '[data-team-tab]',
+    );
+    if (t) select(t);
+  });
+  list?.addEventListener('keydown', (e) => {
+    const t = (e.target as Element | null)?.closest<HTMLButtonElement>(
+      '[data-team-tab]',
+    );
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    const idx =
+      e.key === 'Home'
+        ? 0
+        : e.key === 'End'
+          ? tabs.length - 1
+          : t && step
+            ? (tabs.indexOf(t) + step + tabs.length) % tabs.length
+            : -1;
+    if (idx >= 0 && tabs[idx]) {
+      e.preventDefault();
+      select(tabs[idx], true);
+    }
+  });
+</script>

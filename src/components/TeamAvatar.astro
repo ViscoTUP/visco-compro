@@ -1,0 +1,31 @@
+---
+interface Props {
+  readonly name: string;
+  readonly initials: string;
+  readonly photo: string | undefined;
+  readonly isPending?: boolean;
+  readonly size?: 'sm' | 'md';
+}
+const { name, initials, photo, isPending = false, size = 'sm' } = Astro.props;
+const box = size === 'md' ? 'size-12 text-small' : 'size-10 text-caption';
+const tone = isPending
+  ? 'border-ink-200 bg-ink-100 text-ink-600'
+  : 'border-primary-100 bg-primary-50 text-navy-900';
+---
+
+{photo ? (
+  <img
+    src={photo}
+    alt={`Foto ${name}`}
+    loading="lazy"
+    decoding="async"
+    class={`${box} shrink-0 rounded-full border border-ink-200 object-cover`}
+  />
+) : (
+  <span
+    aria-hidden="true"
+    class={`${box} ${tone} inline-flex shrink-0 items-center justify-center rounded-full border font-mono font-semibold`}
+  >
+    {initials}
+  </span>
+)}
