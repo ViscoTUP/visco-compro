@@ -5,6 +5,7 @@ import FinalCtaSection from '@/components/FinalCtaSection.astro';
 import HeroSection from '@/components/HeroSection.astro';
 import JoinStepsSection from '@/components/JoinStepsSection.astro';
 import LearningApproachSection from '@/components/LearningApproachSection.astro';
+import PathExplorerSection from '@/components/PathExplorerSection.astro';
 import ShowcaseSection from '@/components/ShowcaseSection.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { loadFaqItems } from '@/lib/faq-content';
@@ -14,6 +15,7 @@ import {
   buildLearningModel,
   buildShowcaseModel,
 } from '@/lib/landing-sections';
+import { buildPathExplorerModel } from '@/lib/path-explorer';
 import { loadPaths } from '@/lib/paths-content';
 import { loadVerifiedProjects } from '@/lib/projects-content';
 import {
@@ -40,11 +42,7 @@ const showcase = buildShowcaseModel(projects, paths);
 >
   <HeroSection hero={buildHeroModel(site, lms)} />
   <LearningApproachSection approach={buildLearningModel(site)} />
-  <section id="path" class="border-t border-ink-200 py-10">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-h2 font-bold">Pilih Path</h2>
-    </div>
-  </section>
+  <PathExplorerSection explorer={buildPathExplorerModel(paths)} />
   {showcase && <ShowcaseSection showcase={showcase} />}
   <JoinStepsSection join={buildJoinModel(site)} />
   <FaqSection faq={buildFaqModel(faq)} />

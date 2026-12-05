@@ -52,6 +52,9 @@ a,
   .section-h2 {
     @apply mt-4 text-2xl font-bold tracking-[-0.015em] md:text-h2;
   }
+  .mono-kicker {
+    @apply font-mono text-caption font-semibold tracking-[0.06em] text-primary-700 uppercase;
+  }
   .landing-sec {
     @apply border-t border-ink-200 bg-surface py-16 lg:py-20;
   }
@@ -61,9 +64,24 @@ a,
   .path-badge {
     @apply inline-flex items-center gap-2 rounded-pill px-2.5 py-1 font-mono text-caption font-medium text-navy-900;
   }
+  .path-dot {
+    @apply size-2 rounded-full;
+  }
   .cta-inverse {
     @apply justify-center rounded-md bg-surface px-6 text-base font-semibold text-primary-700;
   }
+  .path-tab {
+    @apply relative z-10 min-h-[48px] justify-center gap-2 rounded-md border border-transparent px-3 text-small font-medium text-ink-600 transition-colors duration-[var(--duration-quick)];
+  }
+  .path-tab[aria-selected='true'] {
+    @apply border-ink-200 bg-surface font-semibold text-ink-900 shadow-sm;
+  }
+}
+[data-enhanced='true'] .path-tab[aria-selected='true'] {
+  @apply border-transparent bg-transparent shadow-none;
+}
+[data-path-indicator] {
+  @apply pointer-events-none absolute top-0 left-0 rounded-md border border-ink-200 bg-surface opacity-0 shadow-sm transition-all duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)];
 }
 .bg-brand-dark {
   background: var(--gradient-brand-dark);
@@ -92,6 +110,9 @@ a,
   }
   .cta-inverse:hover {
     background-color: var(--color-primary-50);
+  }
+  .path-tab[aria-selected='false']:hover {
+    color: var(--color-ink-900);
   }
 }
 @keyframes t-text-reveal {
