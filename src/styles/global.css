@@ -76,12 +76,24 @@ a,
   .path-tab[aria-selected='true'] {
     @apply border-ink-200 bg-surface font-semibold text-ink-900 shadow-sm;
   }
+  .team-tab {
+    @apply relative z-10 rounded-pill border border-ink-200 bg-surface px-4 text-small font-medium text-ink-600 transition-colors duration-[var(--duration-quick)];
+  }
+  .team-tab[aria-selected='true'] {
+    @apply border-primary-700 bg-primary-700 font-semibold text-surface;
+  }
 }
 [data-enhanced='true'] .path-tab[aria-selected='true'] {
   @apply border-transparent bg-transparent shadow-none;
 }
+[data-enhanced='true'] .team-tab[aria-selected='true'] {
+  @apply border-transparent bg-transparent text-surface;
+}
 [data-path-indicator] {
   @apply pointer-events-none absolute top-0 left-0 rounded-md border border-ink-200 bg-surface opacity-0 shadow-sm transition-all duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)];
+}
+[data-team-indicator] {
+  @apply pointer-events-none absolute top-0 left-0 rounded-pill bg-primary-700 opacity-0 transition-all duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)];
 }
 .bg-brand-dark {
   background: var(--gradient-brand-dark);
@@ -111,7 +123,8 @@ a,
   .cta-inverse:hover {
     background-color: var(--color-primary-50);
   }
-  .path-tab[aria-selected='false']:hover {
+  .path-tab[aria-selected='false']:hover,
+  .team-tab[aria-selected='false']:hover {
     color: var(--color-ink-900);
   }
 }

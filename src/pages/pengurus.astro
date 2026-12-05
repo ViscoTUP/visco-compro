@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import TeamDirectorySection from '@/components/TeamDirectorySection.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { loadPaths } from '@/lib/paths-content';
+import { buildFooterModel, buildHeaderModel } from '@/lib/shell-navigation';
+import { loadSiteContent } from '@/lib/site-content';
+import { loadTeamMembers } from '@/lib/team-content';
+import { buildTeamDirectoryModel } from '@/lib/team-directory';
+
+const site = loadSiteContent(await getCollection('site'));
+const paths = loadPaths(await getCollection('paths'));
+const team = loadTeamMembers(await getCollection('team'));
+const lms = import.meta.env.LMS_URL ?? '';
+const directory = buildTeamDirectoryModel(team, site);
+---
+
+<BaseLayout
+  title="Pengurus & Mentor — Visco"
+  description="Susunan Pengurus dan Mentor Visco dari Prodi S1 Teknik Informatika Telkom University Purwokerto."
+  header={buildHeaderModel(site, lms)}
+  footer={buildFooterModel(site, paths)}
+>
+  <section class="border-b border-ink-200 bg-surface-alt py-10 lg:py-14">
+    <div class="landing-wrap">
+      <a href="/" class="nav-link ui-btn text-small font-medium text-ink-600">
+        ← Kembali ke Beranda
+      </a>
+      <div class="mt-3">
+        <p class="section-eyebrow">TIM VISCO</p>
+      </div>
+      <h1 class="mt-4 text-[1.875rem] font-bold tracking-[-0.02em] text-ink-900 md:text-h1">
+        Pengurus &amp; Mentor Visco
+      </h1>
+      <p class="mt-3 max-w-[62ch] text-base text-ink-600 md:text-body-lg">
+        Dijalankan bersama oleh mahasiswa S1 Teknik Informatika Telkom
+        University Purwokerto yang mengelola operasional komunitas, kemitraan,
+        media kreatif, dan kurikulum tiap Path.
+      </p>
+    </div>
+  </section>
+  <section
+    aria-label="Daftar Pengurus Visco"
+    class="bg-surface py-10 pb-16 lg:py-12 lg:pb-20"
+  >
+    <div class="landing-wrap">
+      <TeamDirectorySection directory={directory} />
+    </div>
+  </section>
+</BaseLayout>

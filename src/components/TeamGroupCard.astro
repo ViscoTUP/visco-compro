@@ -1,0 +1,48 @@
+---
+import TeamAvatar from '@/components/TeamAvatar.astro';
+import type { TeamDivisionGroupView } from '@/lib/team-directory';
+
+interface Props {
+  readonly group: TeamDivisionGroupView;
+}
+const { group } = Astro.props;
+---
+
+<article
+  data-team-card={group.division}
+  class="rounded-lg border border-ink-200 bg-surface p-6"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h3 class="inline-flex items-center gap-2.5 text-h3 font-semibold text-ink-900">
+      <span class={`path-dot ${group.dotClass}`} aria-hidden="true" />
+      {group.title}
+    </h3>
+    <span class="font-mono text-caption font-medium tracking-[0.06em] text-ink-600 uppercase">
+      {group.kicker}
+    </span>
+  </div>
+  <div class="mt-4 divide-y divide-ink-200">
+    {group.slots.map((slot) => (
+      <div class="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-0">
+        <div class="flex min-w-0 items-center gap-3">
+          <TeamAvatar
+            name={slot.name}
+            initials={slot.initials}
+            photo={slot.photo}
+            isPending={slot.isPending}
+          />
+          <p
+            class={`truncate text-base font-medium ${slot.isPending ? 'text-ink-600' : 'text-ink-900'}`}
+          >
+            {slot.name}
+          </p>
+        </div>
+        <span
+          class={`shrink-0 text-small font-medium ${slot.roleLabel === 'Manager' ? 'text-primary-700' : 'text-ink-600'}`}
+        >
+          {slot.roleLabel}
+        </span>
+      </div>
+    ))}
+  </div>
+</article>
