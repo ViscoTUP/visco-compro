@@ -39,8 +39,15 @@ export const buildHeroModel = (site: SiteContent, lmsUrl: string) => ({
   exploreCta: { label: 'Jelajahi 4 Path', href: '/#path', external: false },
   secondaryCta: resolvePrimaryCta(site, lmsUrl),
 });
+export const buildFinalCtaModel = (site: SiteContent, lmsUrl: string) => ({
+  heading: 'Siap mulai belajar bareng di Visco?',
+  subtitle:
+    'Lihat detail keempat Path atau langsung buka LMS untuk memantau Batch yang sedang dibuka.',
+  cta: resolvePrimaryCta(site, lmsUrl),
+});
 export const extAttrs = (external: boolean) =>
   external ? { target: '_blank' as const, rel: 'noopener noreferrer' } : {};
 export type HeaderViewModel = ReturnType<typeof buildHeaderModel>;
 export type FooterViewModel = ReturnType<typeof buildFooterModel>;
 export type HeroViewModel = ReturnType<typeof buildHeroModel>;
+export type FinalCtaViewModel = ReturnType<typeof buildFinalCtaModel>;

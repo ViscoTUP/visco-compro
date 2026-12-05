@@ -1,0 +1,64 @@
+---
+import type { ShowcaseModel } from '@/lib/landing-sections';
+import { extAttrs } from '@/lib/shell-navigation';
+
+interface Props {
+  readonly showcase: ShowcaseModel | null;
+}
+const { showcase } = Astro.props;
+---
+
+{showcase && (
+  <section
+    id="karya"
+    aria-labelledby="karya-h"
+    class="landing-sec bg-surface-alt"
+  >
+    <div class="landing-wrap">
+      <p class="section-eyebrow">{showcase.eyebrow}</p>
+      <h2 id="karya-h" class="section-h2">
+        {showcase.heading}
+      </h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {showcase.items.map((item) => (
+          <article class="flex flex-col justify-between rounded-lg border border-ink-200 bg-surface p-6">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class={`path-badge ${item.style[1]}`}>
+                  <span
+                    class={`size-2 rounded-full ${item.style[0]}`}
+                    aria-hidden="true"
+                  />
+                  {item.pathName}
+                </span>
+                <span class="font-mono text-caption text-ink-600">
+                  {item.cohortLabel}
+                </span>
+              </div>
+              <h3 class="mt-4 text-h3 font-semibold">{item.title}</h3>
+              <p class="mt-2 max-w-[62ch] text-base text-ink-600">
+                {item.summary}
+              </p>
+            </div>
+            <div class="mt-5 border-t border-ink-200 pt-4">
+              <p class="text-small font-medium text-ink-600">{item.builders}</p>
+              {item.links.length > 0 && (
+                <div class="mt-2 flex flex-wrap gap-4">
+                  {item.links.map(([label, href]) => (
+                    <a
+                      href={href}
+                      {...extAttrs(true)}
+                      class="ui-btn text-small font-semibold text-primary-700"
+                    >
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

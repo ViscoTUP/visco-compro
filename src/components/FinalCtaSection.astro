@@ -1,0 +1,33 @@
+---
+import { extAttrs, type FinalCtaViewModel } from '@/lib/shell-navigation';
+
+interface Props {
+  readonly cta: FinalCtaViewModel;
+}
+const { cta } = Astro.props;
+---
+
+<section
+  aria-labelledby="cta-h"
+  class="bg-surface pt-14 pb-[56px] lg:pt-16 lg:pb-[88px]"
+>
+  <div class="landing-wrap">
+    <div class="bg-brand-dark rounded-lg px-6 py-12 text-center text-surface shadow-md sm:px-10 lg:py-16">
+      <h2 id="cta-h" class="section-h2 mt-0 text-surface">
+        {cta.heading}
+      </h2>
+      <p class="mx-auto mt-3 max-w-[62ch] text-base text-primary-50">
+        {cta.subtitle}
+      </p>
+      <div class="mt-7 flex justify-center">
+        <a
+          href={cta.cta.href}
+          {...extAttrs(cta.cta.isExternal)}
+          class="ui-btn cta-inverse"
+        >
+          {cta.cta.label}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

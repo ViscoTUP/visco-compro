@@ -1,9 +1,25 @@
 ---
 import { getCollection } from 'astro:content';
+import FaqSection from '@/components/FaqSection.astro';
+import FinalCtaSection from '@/components/FinalCtaSection.astro';
 import HeroSection from '@/components/HeroSection.astro';
+import JoinStepsSection from '@/components/JoinStepsSection.astro';
+import LearningApproachSection from '@/components/LearningApproachSection.astro';
+import PathExplorerSection from '@/components/PathExplorerSection.astro';
+import ShowcaseSection from '@/components/ShowcaseSection.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { loadPaths } from '@/lib/paths-content';
+import { loadFaqItems } from '@/lib/faq-content';
 import {
+  buildFaqModel,
+  buildJoinModel,
+  buildLearningModel,
+  buildShowcaseModel,
+} from '@/lib/landing-sections';
+import { buildPathExplorerModel } from '@/lib/path-explorer';
+import { loadPaths } from '@/lib/paths-content';
+import { loadVerifiedProjects } from '@/lib/projects-content';
+import {
+  buildFinalCtaModel,
   buildFooterModel,
   buildHeaderModel,
   buildHeroModel,
@@ -12,13 +28,10 @@ import { loadSiteContent } from '@/lib/site-content';
 
 const site = loadSiteContent(await getCollection('site'));
 const paths = loadPaths(await getCollection('paths'));
+const projects = loadVerifiedProjects(await getCollection('projects'));
+const faq = loadFaqItems(await getCollection('faq'));
 const lms = import.meta.env.LMS_URL ?? '';
-const anchors = [
-  ['cara-belajar', 'Cara belajar di Visco'],
-  ['path', 'Pilih Path'],
-  ['cara-gabung', 'Cara bergabung'],
-  ['faq', 'FAQ'],
-] as const;
+const showcase = buildShowcaseModel(projects, paths);
 ---
 
 <BaseLayout
@@ -28,11 +41,10 @@ const anchors = [
   footer={buildFooterModel(site, paths)}
 >
   <HeroSection hero={buildHeroModel(site, lms)} />
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    {anchors.map(([id, t]) => (
-      <section id={id} class="border-t border-ink-200 py-10">
-        <h2 class="text-h2 font-bold">{t}</h2>
-      </section>
-    ))}
-  </div>
+  <LearningApproachSection approach={buildLearningModel(site)} />
+  <PathExplorerSection explorer={buildPathExplorerModel(paths)} />
+  {showcase && <ShowcaseSection showcase={showcase} />}
+  <JoinStepsSection join={buildJoinModel(site)} />
+  <FaqSection faq={buildFaqModel(faq)} />
+  <FinalCtaSection cta={buildFinalCtaModel(site, lms)} />
 </BaseLayout>
