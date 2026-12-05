@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import Footer from '@/components/Footer.astro';
 import Navbar from '@/components/Navbar.astro';
+import { buildPageSeoMeta, serializeJsonLd } from '@/lib/seo-metadata';
 import type { FooterViewModel, HeaderViewModel } from '@/lib/shell-navigation';
 
 interface Props {
@@ -9,8 +10,26 @@ interface Props {
   readonly description: string;
   readonly header: HeaderViewModel;
   readonly footer: FooterViewModel;
+  readonly canonicalPath?: string;
+  readonly noindex?: boolean;
+  readonly jsonLd?: Record<string, unknown>;
 }
-const { title, description, header, footer } = Astro.props;
+const {
+  title,
+  description,
+  header,
+  footer,
+  canonicalPath,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+const seo = buildPageSeoMeta({
+  title,
+  description,
+  pathname: canonicalPath ?? Astro.url.pathname,
+  siteUrl: import.meta.env.SITE_URL,
+  noindex,
+});
 ---
 
 <!doctype html>
@@ -21,9 +40,27 @@ const { title, description, header, footer } = Astro.props;
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="description" content={description} />
+    <meta name="description" content={seo.description} />
+    <meta name="robots" content={seo.robots} />
+    <link rel="canonical" href={seo.canonicalUrl} />
+    <meta property="og:type" content={seo.openGraph.type} />
+    <meta property="og:locale" content={seo.openGraph.locale} />
+    <meta property="og:site_name" content={seo.openGraph.siteName} />
+    <meta property="og:title" content={seo.openGraph.title} />
+    <meta property="og:description" content={seo.openGraph.description} />
+    <meta property="og:url" content={seo.openGraph.url} />
+    <meta name="twitter:card" content={seo.twitter.card} />
+    <meta name="twitter:title" content={seo.twitter.title} />
+    <meta name="twitter:description" content={seo.twitter.description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
+    <title>{seo.title}</title>
+    {jsonLd && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={serializeJsonLd(jsonLd)}
+      />
+    )}
   </head>
   <body class="flex min-h-screen flex-col overflow-x-clip">
     <a

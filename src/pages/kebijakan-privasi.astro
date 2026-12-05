@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { loadPaths } from '@/lib/paths-content';
+import {
+  buildFooterModel,
+  buildHeaderModel,
+  extAttrs,
+} from '@/lib/shell-navigation';
+import { loadSiteContent } from '@/lib/site-content';
+
+const site = loadSiteContent(await getCollection('site'));
+const paths = loadPaths(await getCollection('paths'));
+const lms = import.meta.env.LMS_URL ?? '';
+---
+
+<BaseLayout
+  title="Kebijakan Privasi — Visco"
+  description="Kebijakan privasi situs Company Profile Visco (visco-compro): tanpa formulir, tanpa penyimpanan data pribadi, dan analitik tanpa cookie pelacak."
+  header={buildHeaderModel(site, lms)}
+  footer={buildFooterModel(site, paths)}
+>
+  <section class="bg-surface py-12 lg:py-20">
+    <div class="mx-auto max-w-[760px] px-4 sm:px-6 lg:px-8">
+      <p class="section-eyebrow">KEBIJAKAN PRIVASI</p>
+      <h1 class="mt-4 text-[1.875rem] font-bold tracking-[-0.02em] text-ink-900 md:text-h1">
+        Kebijakan Privasi Compro Visco
+      </h1>
+      <p class="mt-4 max-w-[65ch] text-base text-ink-600 md:text-body-lg">
+        Situs Company Profile Visco (visco-compro) dirancang sebagai situs
+        informasi statis. Kami tidak mengumpulkan, menyimpan, atau memproses
+        data pribadi pengunjung.
+      </p>
+      <div class="mt-8 space-y-5">
+        <article class="rounded-lg border border-ink-200 bg-surface-alt p-6">
+          <h2 class="text-h3 font-semibold text-ink-900">
+            1. Tanpa Formulir &amp; Tanpa Pengumpulan Data Pribadi
+          </h2>
+          <p class="mt-2 max-w-[65ch] text-base text-ink-600">
+            Situs ini tidak menyediakan formulir pendaftaran, kolom komentar,
+            atau sistem login. Pendaftaran akun dan pengajuan Batch dikelola
+            terpisah di aplikasi LMS Visco.
+          </p>
+        </article>
+        <article class="rounded-lg border border-ink-200 bg-surface-alt p-6">
+          <h2 class="text-h3 font-semibold text-ink-900">
+            2. Analitik Tanpa Cookie Pelacak
+          </h2>
+          <p class="mt-2 max-w-[65ch] text-base text-ink-600">
+            Statistik kunjungan hanya memakai Cloudflare Web Analytics saat
+            diaktifkan di produksi tanpa memasang cookie pelacak atau melacak
+            identitas pribadi lintas situs.
+          </p>
+        </article>
+        <article class="rounded-lg border border-ink-200 bg-surface-alt p-6">
+          <h2 class="text-h3 font-semibold text-ink-900">
+            3. Kontak &amp; Pertanyaan
+          </h2>
+          <p class="mt-2 max-w-[65ch] text-base text-ink-600">
+            Jika kamu memiliki pertanyaan mengenai komunitas atau kebijakan
+            privasi ini, hubungi Pengurus melalui{' '}
+            <a
+              href={`mailto:${site.contactEmail}`}
+              class="font-medium text-primary-700 underline underline-offset-2"
+            >
+              {site.contactEmail}
+            </a>{' '}
+            atau DM Instagram{' '}
+            <a
+              href={site.socials.instagram}
+              {...extAttrs(true)}
+              class="font-medium text-primary-700 underline underline-offset-2"
+            >
+              @visco.tup
+            </a>
+            .
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
