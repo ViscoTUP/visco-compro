@@ -20,7 +20,6 @@
   h2,
   h3 {
     font-family: var(--font-heading);
-    color: var(--color-ink-900);
   }
 
   :focus-visible {
@@ -34,4 +33,50 @@ a,
 [role='button'],
 [role='tab'] {
   touch-action: manipulation;
+}
+@layer components {
+  .ui-btn,
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center select-none transition active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply justify-center rounded-md bg-primary-700 font-semibold text-surface;
+  }
+  .btn-secondary {
+    @apply justify-center rounded-md border border-ink-300 bg-surface font-semibold text-ink-900;
+  }
+}
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--color-primary-100) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-primary-100) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--color-primary-800);
+  }
+  .btn-secondary:hover {
+    @apply border-primary-700 bg-primary-50 text-primary-700;
+  }
+  .nav-link:hover {
+    color: var(--color-primary-700);
+  }
+  .footer-link:hover {
+    color: var(--color-surface);
+  }
+}
+@keyframes t-text-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-base));
+    filter: blur(var(--blur-small));
+  }
+}
+.t-text-reveal {
+  animation: t-text-reveal var(--duration-medium) var(--ease-smooth-out) both;
+}
+.t-panel-reveal {
+  @apply pointer-events-none invisible -translate-y-[var(--distance-base)] opacity-0 transition-all duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] data-[open=true]:pointer-events-auto data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100;
 }

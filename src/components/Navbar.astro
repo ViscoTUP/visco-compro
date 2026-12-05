@@ -1,0 +1,118 @@
+---
+import { extAttrs, type HeaderViewModel } from '@/lib/shell-navigation';
+
+interface Props {
+  readonly header: HeaderViewModel;
+}
+const { header } = Astro.props;
+const icon = (d: string) =>
+  `<svg class="size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+---
+
+<header class="sticky top-0 z-[var(--z-topbar)] border-b border-ink-200 bg-surface/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+  <div class="mx-auto flex min-h-[68px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <a href={header.brandHref} class="ui-btn" aria-label="Beranda Visco">
+      <img src="/brand/visco-wordmark.svg" alt="Visco" class="h-8 w-auto" />
+    </a>
+    <nav
+      aria-label="Navigasi utama"
+      class="hidden items-center gap-6 text-small font-medium text-ink-600 md:flex"
+    >
+      {header.navLinks.map((l) => (
+        <a href={l.href} class="nav-link ui-btn">
+          {l.label}
+        </a>
+      ))}
+    </nav>
+    <a
+      href={header.primaryCta.href}
+      {...extAttrs(header.primaryCta.isExternal)}
+      class="btn-primary hidden px-4 text-small md:inline-flex"
+    >
+      {header.primaryCta.label}
+    </a>
+    <button
+      id="nav-toggle"
+      type="button"
+      class="ui-btn min-w-[44px] justify-center rounded-md border border-ink-200 md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      aria-label="Buka menu"
+      set:html={icon('M4 7h16M4 12h16M4 17h16')}
+    />
+  </div>
+  <div
+    id="mobile-nav-drawer"
+    data-open="false"
+    aria-hidden="true"
+    inert
+    class="t-panel-reveal fixed inset-x-0 top-[calc(68px+env(safe-area-inset-top))] bottom-0 z-[var(--z-dialog)] flex flex-col justify-between border-t border-ink-200 bg-surface px-4 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:hidden"
+  >
+    <div class="flex flex-col gap-1">
+      <div class="mb-1 flex items-center justify-between">
+        <span class="font-mono text-caption text-ink-500 uppercase">Menu</span>
+        <button
+          id="nav-close"
+          type="button"
+          class="ui-btn min-w-[44px] justify-center rounded-md border border-ink-200"
+          aria-label="Tutup menu"
+          set:html={icon('M18 6 6 18M6 6l12 12')}
+        />
+      </div>
+      {header.navLinks.map((l) => (
+        <a
+          href={l.href}
+          data-drawer-link
+          class="nav-link ui-btn rounded-md px-3 text-base font-medium"
+        >
+          {l.label}
+        </a>
+      ))}
+    </div>
+    <a
+      href={header.primaryCta.href}
+      {...extAttrs(header.primaryCta.isExternal)}
+      data-drawer-link
+      class="btn-primary w-full px-5 text-base"
+    >
+      {header.primaryCta.label}
+    </a>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const isOpen = () => drawer?.dataset.open === 'true';
+  const setOpen = (open: boolean, ref = false): void => {
+    if (!toggle || !drawer) return;
+    drawer.dataset.open = String(open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    toggle.setAttribute('aria-expanded', String(open));
+    drawer.toggleAttribute('inert', !open);
+    if (open) document.getElementById('nav-close')?.focus();
+    else if (ref) toggle.focus();
+  };
+  const onLink = (a: HTMLAnchorElement, e: Event): void => {
+    if (a.hasAttribute('data-drawer-link')) setOpen(false);
+    if (!a.hash || a.pathname !== location.pathname) return;
+    const el = document.getElementById(a.hash.slice(1));
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView();
+    if (el.tabIndex < 0) el.tabIndex = -1;
+    el.focus({ preventScroll: true });
+    history.replaceState(null, '', a.hash);
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) setOpen(false, true);
+  });
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    if (t.closest('#nav-toggle')) return setOpen(!isOpen());
+    if (t.closest('#nav-close')) return setOpen(false, true);
+    const a = t.closest<HTMLAnchorElement>('a[href]');
+    if (a) onLink(a, e);
+  });
+</script>

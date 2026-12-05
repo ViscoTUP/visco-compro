@@ -1,25 +1,38 @@
 ---
-import '@/styles/global.css';
-import { getProjectInfo } from '@/lib/project-info';
+import { getCollection } from 'astro:content';
+import HeroSection from '@/components/HeroSection.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { loadPaths } from '@/lib/paths-content';
+import {
+  buildFooterModel,
+  buildHeaderModel,
+  buildHeroModel,
+} from '@/lib/shell-navigation';
+import { loadSiteContent } from '@/lib/site-content';
 
-const project = getProjectInfo();
+const site = loadSiteContent(await getCollection('site'));
+const paths = loadPaths(await getCollection('paths'));
+const lms = import.meta.env.LMS_URL ?? '';
+const anchors = [
+  ['cara-belajar', 'Cara belajar di Visco'],
+  ['path', 'Pilih Path'],
+  ['cara-gabung', 'Cara bergabung'],
+  ['faq', 'FAQ'],
+] as const;
 ---
 
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Visco TUP</title>
-  </head>
-  <body>
-    <main>
-      <h1>{project.name}</h1>
-      <p>{project.targetAudience}</p>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  title="Visco — Komunitas Belajar & Berkarya Mahasiswa Informatika TUP"
+  description={site.heroSubtitle}
+  header={buildHeaderModel(site, lms)}
+  footer={buildFooterModel(site, paths)}
+>
+  <HeroSection hero={buildHeroModel(site, lms)} />
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    {anchors.map(([id, t]) => (
+      <section id={id} class="border-t border-ink-200 py-10">
+        <h2 class="text-h2 font-bold">{t}</h2>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
