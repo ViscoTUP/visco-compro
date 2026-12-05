@@ -1,0 +1,42 @@
+---
+import type { LearningModel } from '@/lib/landing-sections';
+
+interface Props {
+  readonly approach: LearningModel;
+}
+const { approach } = Astro.props;
+---
+
+<section id="cara-belajar" aria-labelledby="learning-h" class="landing-sec">
+  <div class="landing-wrap">
+    <p class="section-eyebrow">{approach.eyebrow}</p>
+    <h2 id="learning-h" class="section-h2 max-w-[28ch]">
+      {approach.heading}
+    </h2>
+    <div class="relative mt-10 grid gap-6 md:grid-cols-3 md:gap-8">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute top-11 right-16 left-16 hidden h-px bg-primary-100 md:block"
+      />
+      {approach.steps.map((s) => (
+        <article class="relative rounded-lg border border-ink-200 bg-surface p-6">
+          <span class="inline-flex h-10 min-w-10 items-center justify-center rounded-md border border-primary-300/70 bg-primary-50 px-3 font-mono text-small font-semibold text-primary-700">
+            {s.stepNumber}
+          </span>
+          <h3 class="mt-4 text-h3 font-semibold">{s.title}</h3>
+          <p class="mt-2 max-w-[62ch] text-base text-ink-600">{s.text}</p>
+        </article>
+      ))}
+    </div>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {approach.statements.map(([label, text]) => (
+        <div class="rounded-lg border border-ink-200 bg-surface-alt p-6">
+          <h3 class="font-mono text-caption font-semibold tracking-[0.06em] text-primary-700 uppercase">
+            {label}
+          </h3>
+          <p class="mt-2 max-w-[62ch] text-base text-ink-900">{text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
