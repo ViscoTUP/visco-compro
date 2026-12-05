@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import Footer from '@/components/Footer.astro';
 import Navbar from '@/components/Navbar.astro';
+import { resolveAnalyticsBeacon } from '@/lib/release-hardening';
 import { buildPageSeoMeta, serializeJsonLd } from '@/lib/seo-metadata';
 import type { FooterViewModel, HeaderViewModel } from '@/lib/shell-navigation';
 
@@ -30,6 +31,10 @@ const seo = buildPageSeoMeta({
   siteUrl: import.meta.env.SITE_URL,
   noindex,
 });
+const analytics = resolveAnalyticsBeacon(
+  import.meta.env.PROD,
+  import.meta.env.PUBLIC_ANALYTICS_TOKEN,
+);
 ---
 
 <!doctype html>
@@ -60,6 +65,9 @@ const seo = buildPageSeoMeta({
         type="application/ld+json"
         set:html={serializeJsonLd(jsonLd)}
       />
+    )}
+    {analytics && (
+      <script defer src={analytics.src} data-cf-beacon={analytics.configJson} />
     )}
   </head>
   <body class="flex min-h-screen flex-col overflow-x-clip">
