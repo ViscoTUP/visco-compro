@@ -12,14 +12,14 @@ const { cta } = Astro.props;
   class="bg-surface pt-14 pb-[56px] lg:pt-16 lg:pb-[88px]"
 >
   <div class="landing-wrap">
-    <div class="bg-brand-dark rounded-lg px-6 py-12 text-center text-surface shadow-md sm:px-10 lg:py-16">
+    <div class="bg-brand-dark rounded-xl px-6 py-12 text-center text-surface shadow-md sm:px-10 lg:py-16">
       <h2 id="cta-h" class="section-h2 mt-0 text-surface">
         {cta.heading}
       </h2>
       <p class="mx-auto mt-3 max-w-[62ch] text-base text-primary-50">
         {cta.subtitle}
       </p>
-      <div class="mt-7 flex justify-center">
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-4">
         <a
           href={cta.cta.href}
           {...extAttrs(cta.cta.isExternal)}
@@ -27,6 +27,15 @@ const { cta } = Astro.props;
         >
           {cta.cta.label}
         </a>
+        {cta.lmsCta && (
+          <a
+            href={cta.lmsCta.href}
+            {...extAttrs(cta.lmsCta.isExternal)}
+            class="ui-btn rounded-md border border-surface/35 px-5 text-base font-semibold text-surface transition hover:bg-surface/10"
+          >
+            {cta.lmsCta.label}
+          </a>
+        )}
       </div>
     </div>
   </div>

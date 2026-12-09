@@ -29,7 +29,7 @@ describe('Landing sections: approach, optional showcase, join steps, FAQ, and fi
   it('AC-CP-HOME-02: builds 3-step learning approach stepper and vision/mission from site content', () => {
     const approach = buildLearningModel(site);
 
-    expect(approach.eyebrow).toBe('PENDEKATAN BELAJAR');
+    expect(approach.eyebrow).toBe('01 · PENDEKATAN BELAJAR');
     expect(approach.steps).toHaveLength(3);
     expect(approach.steps.map((step) => step.stepNumber)).toEqual([
       '01',
@@ -116,17 +116,46 @@ describe('Landing sections: approach, optional showcase, join steps, FAQ, and fi
     expect(showcaseSource).toContain('showcase && (');
   });
 
-  it('AC-CP-HOME-05: builds 3 join steps and approval/multi-path/LMS callout note', () => {
-    const join = buildJoinModel(site);
+  it('AC-CP-HOME-05: builds join steps, requirements checklist, and Google Form member CTA', () => {
+    const joinNoShowcase = buildJoinModel(
+      {
+        ...site,
+        memberRecruitmentOpen: true,
+        memberFormUrl: 'https://forms.gle/visco-oprec-2026',
+        registrationOpen: true,
+      },
+      'https://lms.visco.id',
+      false,
+    );
+    expect(joinNoShowcase.eyebrow).toBe('03 · CARA GABUNG');
 
-    expect(join.eyebrow).toBe('CARA GABUNG');
+    const faqNoShowcase = buildFaqModel(faq, false);
+    expect(faqNoShowcase.eyebrow).toBe('04 · FAQ');
+
+    const join = buildJoinModel(
+      {
+        ...site,
+        memberRecruitmentOpen: true,
+        memberFormUrl: 'https://forms.gle/visco-oprec-2026',
+        registrationOpen: true,
+      },
+      'https://lms.visco.id',
+    );
+
+    expect(join.eyebrow).toBe('04 · CARA GABUNG');
     expect(join.steps).toHaveLength(3);
     expect(join.steps.map((step) => step.stepNumber)).toEqual([
       '01',
       '02',
       '03',
     ]);
-    expect(join.note).toContain('persetujuan');
+    expect(join.requirements).toHaveLength(3);
+    expect(join.memberCta).toEqual({
+      label: site.memberFormLabel,
+      href: 'https://forms.gle/visco-oprec-2026',
+      isExternal: true,
+    });
+    expect(join.lmsCta?.label).toBe('Masuk LMS');
     expect(join.note).toContain('lebih dari satu Path');
     expect(join.note).toContain('LMS');
     expect(join.note).toContain('@visco.tup');
@@ -157,22 +186,33 @@ describe('Landing sections: approach, optional showcase, join steps, FAQ, and fi
     expect(css).toContain('scaleY(-1)');
   });
 
-  it('AC-CP-HOME-07: switches final CTA by registrationOpen and enforces dark brand gradient and spacing above footer', () => {
+  it('AC-CP-HOME-07: switches final CTA by memberRecruitmentOpen, keeps optional LMS link, and enforces spacing above footer', () => {
     const closed = buildFinalCtaModel(
-      { ...site, registrationOpen: false },
+      { ...site, memberRecruitmentOpen: false, registrationOpen: false },
       'https://lms.visco.id',
     );
     expect(closed.cta).toEqual({
-      label: site.fallbackCtaLabel,
+      label: site.memberClosedLabel,
       href: site.fallbackCtaUrl,
       isExternal: true,
     });
+    expect(closed.lmsCta).toBeNull();
 
     const open = buildFinalCtaModel(
-      { ...site, registrationOpen: true },
+      {
+        ...site,
+        memberRecruitmentOpen: true,
+        memberFormUrl: 'https://forms.gle/visco-oprec-2026',
+        registrationOpen: true,
+      },
       'https://lms.visco.id/batch',
     );
     expect(open.cta).toEqual({
+      label: site.memberFormLabel,
+      href: 'https://forms.gle/visco-oprec-2026',
+      isExternal: true,
+    });
+    expect(open.lmsCta).toEqual({
       label: 'Masuk LMS',
       href: 'https://lms.visco.id/batch?utm_source=visco-compro',
       isExternal: true,

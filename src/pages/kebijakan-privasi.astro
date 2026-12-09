@@ -34,12 +34,13 @@ const lms = import.meta.env.LMS_URL ?? '';
       <div class="mt-8 space-y-5">
         <article class="rounded-lg border border-ink-200 bg-surface-alt p-6">
           <h2 class="text-h3 font-semibold text-ink-900">
-            1. Tanpa Formulir &amp; Tanpa Pengumpulan Data Pribadi
+            1. Tanpa Formulir Internal di Compro
           </h2>
           <p class="mt-2 max-w-[65ch] text-base text-ink-600">
-            Situs ini tidak menyediakan formulir pendaftaran, kolom komentar,
-            atau sistem login. Pendaftaran akun dan pengajuan Batch dikelola
-            terpisah di aplikasi LMS Visco.
+            Situs ini tidak memasang formulir penyimpanan data, kolom komentar,
+            atau sistem login langsung. Saat masa rekrutmen dibuka, tombol
+            Daftar Anggota menautkan ke Google Form eksternal resmi Visco,
+            sedangkan pendaftaran Batch dikelola terpisah di aplikasi LMS Visco.
           </p>
         </article>
         <article class="rounded-lg border border-ink-200 bg-surface-alt p-6">
@@ -71,9 +72,9 @@ const lms = import.meta.env.LMS_URL ?? '';
               {...extAttrs(true)}
               class="font-medium text-primary-700 underline underline-offset-2"
             >
-              @visco.tup
+              {'@visco.tup'}
             </a>
-            .
+            {'.'}
           </p>
         </article>
       </div>

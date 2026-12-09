@@ -69,7 +69,7 @@ describe('Release hardening: security headers, analytics, UTM, and CI budgets', 
     expect(existingUtmCta.href).toBe('https://lms.visco.id/?utm_source=custom');
   });
 
-  it('AC-CP-PERF-01 & AC-CP-REL-01: enforces Lighthouse CI thresholds, Wrangler 404 static config, and zero GSAP/Lenis deps', () => {
+  it('AC-CP-PERF-01 & AC-CP-REL-01: enforces Lighthouse CI thresholds, Wrangler 404 static config, and pinned GSAP without Lenis', () => {
     const lhci = JSON.parse(readText('lighthouserc.json')) as {
       ci: {
         collect: { staticDistDir: string; url: string[] };
@@ -110,7 +110,7 @@ describe('Release hardening: security headers, analytics, UTM, and CI budgets', 
       devDependencies?: Record<string, string>;
     };
     const deps = { ...pkg.dependencies, ...pkg.devDependencies };
-    expect(deps['gsap']).toBeUndefined();
+    expect(deps['gsap']).toBe('3.15.1');
     expect(deps['lenis']).toBeUndefined();
   });
 });

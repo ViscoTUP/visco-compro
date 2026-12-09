@@ -21,7 +21,7 @@ Periode atau angkatan pelaksanaan belajar terstruktur untuk sebuah **Path** yang
 _Avoid_: Cohort, Gelombang, Semester
 
 **Anggota**:
-Mahasiswa aktif Prodi Teknik Informatika Telkom University Purwokerto yang tergabung dalam komunitas **Visco**.
+Mahasiswa aktif Prodi Teknik Informatika Telkom University Purwokerto yang tergabung dalam komunitas **Visco** (baik lewat rekrutmen terbuka **Daftar Anggota** via Google Form resmi eksternal maupun pendataan Pengurus).
 _Avoid_: User, Member umum, Mahasiswa lintas prodi
 
 **Peserta**:
@@ -41,8 +41,8 @@ Proyek nyata hasil belajar **Peserta** atau **Anggota** yang sudah terverifikasi
 _Avoid_: Demo Day fiktif, Portofolio dummy, Testimoni karangan
 
 **Compro**:
-Situs statis profil publik **Visco** (`visco-compro`) yang memperkenalkan komunitas, menjelaskan keempat **Path**, menampilkan **Karya** dan **Pengurus**, serta mengarahkan **Anggota** ke **LMS**.
-_Avoid_: Web app dinamis, Portal pendaftaran
+Situs statis profil publik **Visco** (`visco-compro`) yang memperkenalkan komunitas, menjelaskan keempat **Path**, menampilkan **Karya** dan **Pengurus**, menautkan Google Form rekrutmen **Anggota** (saat dibuka), serta mengarahkan **Anggota** ke **LMS**.
+_Avoid_: Web app dinamis, Portal pendaftaran internal
 
 **LMS**:
 Aplikasi belajar terpisah (`visco-lms`) tempat **Anggota** mendaftarkan diri ke **Batch**, mengakses modul, dan mengumpulkan tugas.

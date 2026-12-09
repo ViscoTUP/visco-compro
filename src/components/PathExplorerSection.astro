@@ -1,15 +1,19 @@
 ---
+import PathLightPreview from '@/components/PathLightPreview.astro';
 import type { PathExplorerModel } from '@/lib/path-explorer';
+import { extAttrs } from '@/lib/shell-navigation';
+import type { PrimaryCta } from '@/lib/site-content';
 
 interface Props {
   readonly explorer: PathExplorerModel;
+  readonly lmsCta?: PrimaryCta | null;
 }
-const { explorer } = Astro.props;
+const { explorer, lmsCta = null } = Astro.props;
 ---
 
 <section id="path" aria-labelledby="path-h" class="landing-sec bg-surface-alt">
   <div class="landing-wrap">
-    <p class="section-eyebrow">EMPAT JALUR PEMINATAN</p>
+    <p class="section-eyebrow-mono">02 · EMPAT JALUR PEMINATAN</p>
     <h2 id="path-h" class="section-h2">
       Pilih Path yang ingin kamu dalami
     </h2>
@@ -49,10 +53,10 @@ const { explorer } = Astro.props;
         aria-labelledby={`tab-${item.slug}`}
         tabindex="0"
         hidden={idx !== 0}
-        class="mt-4 rounded-lg border border-ink-200 bg-surface p-6 lg:p-8"
+        class="mt-4 rounded-xl border border-ink-200 bg-surface p-6 lg:p-8"
       >
-        <div class="flex flex-wrap items-start justify-between gap-4">
-          <div>
+        <div class="grid items-start gap-6 lg:grid-cols-12">
+          <div class="lg:col-span-7">
             <span class={`path-badge ${item.tintClass}`}>
               <span class={`path-dot ${item.dot}`} aria-hidden="true" />
               {item.name}
@@ -60,35 +64,35 @@ const { explorer } = Astro.props;
             <p class="mt-3 max-w-[62ch] text-base text-ink-900">
               {item.summary}
             </p>
+            <div class="mt-5 divide-y divide-ink-200 border-y border-ink-200">
+              {item.layers.map(([step, label, points]) => (
+                <div class="py-3">
+                  <p class="mono-kicker">{`${step} · ${label}`}</p>
+                  <p class="mt-1 text-small text-ink-600">
+                    {points.join(' · ')}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={item.detailHref}
+                class="btn-primary ui-btn px-4 text-small"
+              >
+                Lihat detail {item.name} →
+              </a>
+              {lmsCta && (
+                <a
+                  href={lmsCta.href}
+                  {...extAttrs(lmsCta.isExternal)}
+                  class="btn-secondary ui-btn px-4 text-small"
+                >
+                  {lmsCta.label}
+                </a>
+              )}
+            </div>
           </div>
-          <a
-            href={item.detailHref}
-            class="btn-primary ui-btn shrink-0 px-4 text-small"
-          >
-            Lihat detail Path {item.name} →
-          </a>
-        </div>
-        <div class="mt-6 grid gap-4 md:grid-cols-3">
-          {item.layers.map(([step, label, points]) => (
-            <div class="rounded-md border border-ink-200 bg-surface-alt p-4">
-              <p class="mono-kicker">{`${step} · ${label}`}</p>
-              <ul class="mt-2 space-y-1.5 text-small text-ink-600">
-                {points.map((pt) => (
-                  <li>• {pt}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <div class="mt-6 grid gap-4 border-t border-ink-200 pt-5 text-small md:grid-cols-3">
-          {item.lists.map(([label, pts], i) => (
-            <div>
-              <p class="mono-kicker text-ink-900">{label}</p>
-              <p class="mt-1 text-ink-600">
-                {i === 2 ? pts[0] : pts.join(', ')}
-              </p>
-            </div>
-          ))}
+          <PathLightPreview item={item} />
         </div>
       </div>
     ))}

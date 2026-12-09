@@ -6,11 +6,11 @@ Sumber tunggal desain antarmuka untuk `visco-compro`. Pasangan wajib: [PRD-compr
 
 ## 1. Arah Visual ("Modern Builder / Craft Tech")
 
-Terang, bersih, teknis tapi hangat, bebas dari pola template AI generik ("AI slop"). Dirumuskan dari riset 6+ situs referensi aktif:
-- **Kanvas & Grid Arsitektural (`Dub.co` + `Stripe` + `MLH`):** Latar putih bersih (`#FFFFFF`) dan biru sangat lembut (`#F8FAFF`) dengan garis kolom/grid tipis `1px` (`--border-hairline` / `primary-100`) yang memudar di tepi.
-- **Hirarki Hero Two-Tone (`Stripe` + `MLH`):** H1 berpadu dua nada warna (`ink-900` untuk pernyataan inti + `ink-600` atau `primary-700` untuk kelanjutannya) disertai pil kampus, dua CTA jelas, dan visual V+orbit atau cuplikan nyata komunitas (bukan terminal CLI palsu).
-- **Stepper Fondasi-Dulu (`Dicoding` + `Cursor`):** Menyajikan cara belajar Visco sebagai alur 3 langkah terhubung (*Fondasi → Praktik Terarah → Akselerasi AI & Karya*), bukan sekadar 3 kartu ikon abstrak.
-- **Eksplorasi 4 Path Interaktif (`Clerk` + `roadmap.sh`):** 4 tab interaktif (`UI/UX`, `Web Dev`, `Mobile Dev`, `AI`) yang otomatis menyusun diri menjadi grid `2×2` di layar mobile `390px`, menampilkan silabus 3 lapis + hasil akhir + prasyarat + tautan langsung ke `/path/<slug>`.
+Dirumuskan ulang dalam **Opsi C Hybrid (Anti-Slop)** berdasarkan inspeksi langsung situs referensi aktif & katalog `DESIGN.md`:
+- **Kanvas & Grid Blueprint (`Tailwind CSS` + `Stripe`):** Latar putih bersih (`#FFFFFF`) dan tint lembut (`#F8FAFF`) dibingkai garis kolom `1px` edge-to-edge dan arsiran margin desktop super tipis. Label seksi memakai tipografi mono terstruktur (`01 · PENDEKATAN BELAJAR`) agar tidak penuh pengulangan pil ungu/lilac.
+- **Tactile Campus Hero (`Cal.com` + `Expo`):** Headline terpusat dengan token UI inline nyata (chip `4 Path`, status rekrutmen live, & avatar inisial Pengurus) + jalur cepat 4 Path horizontal di bagian bawah Hero—menggantikan ilustrasi lingkaran berputar generik.
+- **Pinned Storytelling Tanpa Kartu Kembar (`Expo` + `Cal.com` + GSAP):** `#cara-belajar` memakai pola *Pinned Chapters* 2 kolom (*Fondasi → Praktik → Akselerasi AI*) dan `#cara-gabung` memakai daftar bernomor + kartu prasyarat & tombol `Daftar Anggota` terhubung Google Form eksternal.
+- **Eksplorasi 4 Path Interaktif (`Astro.build` + `Clerk`):** 4 tab interaktif (`2×2` mobile) lengkap dengan *Light Card Preview* dan link opsional `Masuk LMS`.
 - **Bukti Nyata Komunitas (`Hack Club` + `MLH`):** Slot opsional **Karya** anggota dan foto asli **Pengurus** (`consent = true`). Jika belum ada aset nyata, tampilkan inisial atau sembunyikan bagian opsional.
 
 Tanpa dark mode di rilis Compro v2.0.
@@ -25,19 +25,19 @@ Seluruh nilai warna dan skala huruf diambil dari [design-tokens.css](./design-to
 - **Monospace Tag/Meta:** `JetBrains Mono` (bobot 500–600, untuk nomor langkah `01–03`, label Path, dan status Batch).
 - **Pemuatan font:** Self-hosted subset Latin dengan `font-display: swap`.
 - **Aturan kontras:** Teks putih hanya di atas `primary-700` (`#1B4EF5`), `navy-900` (`#1135A7`), `ink-900` (`#0F172A`), atau `--gradient-brand-dark`. Di atas `accent-200` (`#EDB3FD`) atau tint pastel, wajib memakai teks gelap (`navy-900` / `ink-900`).
-- **Sistem Motion (`transitions.dev`):** Memakai token gerak (`--duration-*`, `--ease-*`, `--blur-*`, `--scale-*`) dan resep CSS `.t-*` tier Free dari `transitions.dev` + vanilla JS minimal hanya untuk toggle state, lengkap dengan guard `prefers-reduced-motion`. **Tidak** memakai GSAP, ScrollTrigger, maupun Lenis agar bundel JS tetap `≤ 30 KB` gzip, LCP cepat, dan scroll mobile tetap native.
+- **Sistem Motion (`GSAP + ScrollTrigger` selektif & CSS):** Memakai token gerak dari `design-tokens.css` untuk transisi UI CSS (`.t-panel-reveal`, `.t-accordion-panel`), ditambah `gsap` + `ScrollTrigger` yang dimuat dinamis khusus desktop (`≥ 1024px`) dengan `gsap.matchMedia()` & guard `prefers-reduced-motion` untuk animasi Hero entrance & *Pinned Chapters* `#cara-belajar`. Tanpa Lenis/scroll-jacking; scroll mobile tetap 100% native (`≤ 55 KB` total built JS gzip).
 
 ---
 
 ## 3. Susunan Beranda (8 Seksi) & Halaman Terpisah
 
 Urutan tetap di halaman `/`:
-1. **Navbar (Sticky):** Tinggi `68px–72px`, latar putih transparan (`backdrop-blur`), border bawah `1px` hairline, kiri mark logo V + wordmark `VISCO`, tengah tautan navigasi (`Cara Belajar`, `Path`, `Cara Gabung`, `Pengurus` → `/pengurus`, `FAQ`), kanan tombol primer `Masuk LMS` (atau CTA fallback `@visco.tup`). Di layar `< 768px` menjadi menu mobile penuh (*Panel reveal*) dengan target sentuh ≥ `44px`.
-2. **Hero:** `min-height: 100svh` (atau proporsional agar seluruh H1 + CTA tampil di layar HP `390×844` tanpa kepotong bar browser), **tanpa preloader**; memakai pendekatan **Minimal Hero Reveal + Bold Typography Reveal** (*Texts reveal* cepat ~`300ms` berbasis CSS `transitions.dev` saat load), pil `S1 TEKNIK INFORMATIKA · TELKOM UNIVERSITY PURWOKERTO`, H1 *two-tone*, subjudul `≤ 62ch`, dua tombol CTA, microcopy keanggotaan, dan sisi kanan visual SVG V+orbit dengan gerak orbital CSS halus.
-3. **Pendekatan Belajar (`#cara-belajar`):** Stepper 3 tahap (`01 Fondasi`, `02 Praktik Terarah`, `03 Akselerasi AI & Karya`) + blok ringkas Visi & Misi Visco.
-4. **Eksplorasi 4 Path (`#path`):** Tab switcher 4 Path (desktop 4 tab sejajar, mobile `2×2`) dengan indikator halus *Tabs sliding* dari `transitions.dev`, panel preview aktif berisi **3 lapis materi**, **Hasil akhir**, **Tools & Skill Dasar**, dan link spesifik ke `/path/<slug>`. Tetap berfungsi tanpa JS berat (`< 2 KB` JS, keyboard-accessible `role="tablist"`/`role="tab"`/`role="tabpanel"`).
+1. **Navbar (Sticky):** Tinggi `68px–72px`, latar putih transparan (`backdrop-blur`), border bawah `1px` hairline, kiri mark logo V + wordmark `VISCO`, tengah tautan navigasi (`Cara Belajar`, `Path`, `Cara Gabung`, `Pengurus` → `/pengurus`, `FAQ`), kanan avatar inisial Pengurus (`desktop`) + tombol primer `Daftar Anggota` (atau `"Pantau Oprec @visco.tup"` saat tutup). Di layar `< 768px` menjadi menu mobile penuh (*Panel reveal*) dengan target sentuh ≥ `44px`.
+2. **Hero:** `min-height: 100svh`, **tanpa preloader**; H1 terpusat bergaya *Tactile Campus Builder* dengan token UI inline (`4 Path`, status oprec/inisial), subjudul `≤ 62ch`, dua tombol CTA (`Daftar Anggota`/fallback + `Jelajahi 4 Path`), serta jalur cepat 4 Path horizontal berbatas `1px` di bagian bawah.
+3. **Pendekatan Belajar (`#cara-belajar`):** Pola *Pinned Chapters* 2 kolom (kiri: narasi `01 Fondasi`, `02 Praktik Terarah`, `03 Akselerasi AI & Karya` + Visi & Misi; kanan: kartu stage ter-*pin* di desktop via GSAP `ScrollTrigger` tanpa mengulang grid 3 kartu).
+4. **Eksplorasi 4 Path (`#path`):** Tab switcher 4 Path (desktop 4 tab sejajar, mobile `2×2`) lengkap dengan *Light Card Preview*, 3 lapis materi, *Hasil akhir*, *Tools & Skill Dasar*, link ke `/path/<slug>`, serta tautan `Masuk LMS` bila `registrationOpen = true`.
 5. **Showcase Karya (`#karya`, Opsional):** Grid 2–3 kartu proyek nyata anggota. **Tidak dirender sama sekali bila koleksi `projects` kosong.**
-6. **Cara Bergabung (`#cara-gabung`):** 3 langkah bernomor monospace (`01`, `02`, `03`) + kotak catatan aturan pendaftaran (persetujuan mentor, boleh > 1 Path, info Batch di LMS & `@visco.tup`).
+6. **Cara Bergabung (`#cara-gabung`):** Daftar langkah bernomor dengan garis tipis `1px` di kiri + kartu prasyarat ringkas & tombol `Daftar Anggota` (Google Form eksternal saat dibuka / `@visco.tup`) + link opsional `Masuk LMS` di kanan.
 7. **FAQ (`#faq`):** Accordion semantik (`<button aria-expanded>` + panel menggunakan resep *Accordion expand* `transitions.dev`), dilengkapi eyebrow pill yang konsisten dengan seksi lain, lebar maksimal `760px`, batas bawah `ink-200`, jarak bawah minimal `64px` sebelum blok CTA.
 8. **CTA Akhir & Footer:** Blok kontras `--gradient-brand-dark` + tombol putih teks `primary-700` dengan ruang napas vertikal yang tegas (`paddingBottom: 88px` desktop / `56px` mobile) agar **tidak pernah menempel** ke Footer. Diikuti Footer gelap (`ink-900`) standar industri berisi 4 kolom desktop (`Brand + deskripsi singkat`, `Navigasi`, `Program Path`, `Komunitas & Legal` yang tersusun rapi di mobile menjadi grid `2 kolom` di bawah brand) serta baris bawah terpisah garis `#1E293B`: `© 2026 Visco TUP. All rights reserved.` di kiri dan `S1 Teknik Informatika · Telkom University Purwokerto` di kanan.
 

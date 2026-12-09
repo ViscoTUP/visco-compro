@@ -1,5 +1,10 @@
 import type { PathEntry } from '@/lib/paths-content';
-import { resolvePrimaryCta, type SiteContent } from '@/lib/site-content';
+import {
+  resolveMemberJoinCta,
+  resolvePrimaryCta,
+  type SiteContent,
+} from '@/lib/site-content';
+import type { PublicTeamMember } from '@/lib/team-content';
 
 type LinkSpec = readonly [string, string, boolean?];
 const toLinks = (items: readonly LinkSpec[]) =>
@@ -11,10 +16,17 @@ const NAV_LINKS = toLinks([
   ['Pengurus', '/pengurus'],
   ['FAQ', '/#faq'],
 ]);
-export const buildHeaderModel = (site: SiteContent, lmsUrl: string) => ({
+export const buildHeaderModel = (
+  site: SiteContent,
+  _lmsUrl: string,
+  team: readonly PublicTeamMember[] = [],
+) => ({
   brandHref: '/',
   navLinks: NAV_LINKS,
-  primaryCta: resolvePrimaryCta(site, lmsUrl),
+  primaryCta: resolveMemberJoinCta(site),
+  memberBadges: team
+    .slice(0, 3)
+    .map((m) => ({ initials: m.initials, name: m.name })),
 });
 export const buildFooterModel = (s: SiteContent, p: readonly PathEntry[]) => ({
   blurb:
@@ -30,20 +42,43 @@ export const buildFooterModel = (s: SiteContent, p: readonly PathEntry[]) => ({
   copyright: '© 2026 Visco TUP. All rights reserved.',
   affiliation: 'S1 Teknik Informatika · Telkom University Purwokerto',
 });
-export const buildHeroModel = (site: SiteContent, lmsUrl: string) => ({
+export const buildHeroModel = (
+  site: SiteContent,
+  _lmsUrl: string,
+  paths: readonly PathEntry[] = [],
+  team: readonly PublicTeamMember[] = [],
+) => ({
   badge: site.heroBadge,
   titlePrimary: site.heroTitlePrimary,
   titleAccent: site.heroTitleAccent,
   subtitle: site.heroSubtitle,
   microcopy: site.heroMicrocopy,
+  primaryCta: resolveMemberJoinCta(site),
   exploreCta: { label: 'Jelajahi 4 Path', href: '/#path', external: false },
-  secondaryCta: resolvePrimaryCta(site, lmsUrl),
+  statusChip: {
+    open: site.memberRecruitmentOpen,
+    label: site.memberRecruitmentOpen
+      ? 'Oprec Anggota Dibuka'
+      : 'Pantau Oprec @visco.tup',
+  },
+  leadInitials: team.slice(0, 3).map((m) => m.initials),
+  pathQuickLinks: paths.map((p, idx) => ({
+    num: String(idx + 1).padStart(2, '0'),
+    slug: p.slug,
+    name: p.name,
+    summary: p.summary,
+    href: `/path/${p.slug}`,
+  })),
 });
 export const buildFinalCtaModel = (site: SiteContent, lmsUrl: string) => ({
-  heading: 'Siap mulai belajar bareng di Visco?',
+  heading: 'Siap bangun karya bareng di Visco?',
   subtitle:
-    'Lihat detail keempat Path atau langsung buka LMS untuk memantau Batch yang sedang dibuka.',
-  cta: resolvePrimaryCta(site, lmsUrl),
+    'Mulai dari mendaftar sebagai anggota lewat jalur resmi komunitas, lalu pilih Path yang ingin kamu dalami saat Batch dibuka.',
+  cta: resolveMemberJoinCta(site),
+  lmsCta:
+    site.registrationOpen && lmsUrl.trim().length > 0
+      ? resolvePrimaryCta(site, lmsUrl)
+      : null,
 });
 export const extAttrs = (external: boolean) =>
   external ? { target: '_blank' as const, rel: 'noopener noreferrer' } : {};

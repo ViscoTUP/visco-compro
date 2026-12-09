@@ -10,6 +10,7 @@ import {
 } from '@/lib/paths-content';
 import {
   loadSiteContent,
+  resolveMemberJoinCta,
   resolvePrimaryCta,
   siteSchema,
 } from '@/lib/site-content';
@@ -57,11 +58,40 @@ describe('Content schemas and pure loaders: site & paths', () => {
       }),
     ).toThrow();
 
+    expect(() =>
+      siteSchema.parse({
+        ...rawSite,
+        memberRecruitmentOpen: true,
+        memberFormUrl: undefined,
+      }),
+    ).toThrow();
+
     expect(() => loadSiteContent([])).toThrow();
   });
 
-  it('AC-CP-NAV-01 & AC-CP-ANL-01: resolves LMS CTA with utm_source when open and fallback CTA when closed', () => {
+  it('AC-CP-NAV-01 & AC-CP-ANL-01: resolves member recruitment CTA separately from LMS Batch CTA', () => {
     const site = loadSiteContent(readJsonFile('site.json'));
+
+    const closedMember = resolveMemberJoinCta({
+      ...site,
+      memberRecruitmentOpen: false,
+    });
+    expect(closedMember).toEqual({
+      label: site.memberClosedLabel,
+      href: site.fallbackCtaUrl,
+      isExternal: true,
+    });
+
+    const openMember = resolveMemberJoinCta({
+      ...site,
+      memberRecruitmentOpen: true,
+      memberFormUrl: 'https://forms.gle/visco-oprec-test',
+    });
+    expect(openMember).toEqual({
+      label: site.memberFormLabel,
+      href: 'https://forms.gle/visco-oprec-test',
+      isExternal: true,
+    });
 
     const closedCta = resolvePrimaryCta(site, 'https://lms.visco.id');
     expect(closedCta).toEqual({

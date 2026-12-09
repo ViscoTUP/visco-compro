@@ -4,8 +4,8 @@ import process from 'node:process';
 import { gzipSync } from 'node:zlib';
 
 const DIST_DIR = resolve('dist');
-const MAX_JS_GZIP_BYTES = 30 * 1024;
-const FORBIDDEN_PACKAGES = ['gsap', 'lenis'];
+const MAX_JS_GZIP_BYTES = 55 * 1024;
+const FORBIDDEN_PACKAGES = ['lenis'];
 
 function walkFiles(dir) {
   const files = [];

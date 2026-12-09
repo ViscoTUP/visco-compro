@@ -40,7 +40,10 @@
       "text": "Setelah pendaftaran disetujui Pengurus/Mentor, kamu bisa langsung mengakses modul di LMS dan membangun Karya."
     }
   ],
-  "joinNote": "Pendaftaran Batch memerlukan persetujuan, kamu boleh mengikuti lebih dari satu Path, dan jadwal pembukaan Batch diumumkan langsung di LMS serta Instagram @visco.tup.",
+  "joinNote": "Pendaftaran Anggota dilakukan lewat Google Form resmi saat masa oprec dibuka. Setelah bergabung, kamu boleh mengikuti lebih dari satu Path pada periode Batch di LMS serta memantau jadwal terbaru di @visco.tup.",
+  "memberRecruitmentOpen": false,
+  "memberFormLabel": "Daftar Anggota",
+  "memberClosedLabel": "Pantau Oprec @visco.tup",
   "registrationOpen": false,
   "fallbackCtaLabel": "Hubungi via @visco.tup",
   "fallbackCtaUrl": "https://instagram.com/visco.tup",
