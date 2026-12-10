@@ -48,6 +48,7 @@ content:
     label: Pengurus & Mentor
     type: file
     path: src/content/team.json
+    list: true
     format: json
     fields:
       - name: id
@@ -97,6 +98,7 @@ content:
     label: Showcase Karya
     type: file
     path: src/content/projects.json
+    list: true
     format: json
     fields:
       - name: id
@@ -136,6 +138,7 @@ content:
     label: FAQ
     type: file
     path: src/content/faq.json
+    list: true
     format: json
     fields:
       - name: id
@@ -155,6 +158,7 @@ content:
     label: Tupoksi Divisi Pengurus
     type: file
     path: src/content/divisions.json
+    list: true
     format: json
     fields:
       - name: id
