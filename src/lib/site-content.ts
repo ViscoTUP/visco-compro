@@ -18,6 +18,9 @@ const socialLinksSchema = z.object({
   github: webUrlSchema.optional(),
 });
 
+export const RECRUITMENT_MODES = ['closed', 'peserta', 'pengurus'] as const;
+export type RecruitmentMode = (typeof RECRUITMENT_MODES)[number];
+
 export const siteSchema = z
   .object({
     heroBadge: nonEmptyText,
@@ -30,6 +33,7 @@ export const siteSchema = z
     aboutMission: nonEmptyText,
     joinSteps: z.tuple([stepItemSchema, stepItemSchema, stepItemSchema]),
     joinNote: nonEmptyText,
+    recruitmentMode: z.enum(RECRUITMENT_MODES).default('closed'),
     memberRecruitmentOpen: z.boolean(),
     memberFormLabel: nonEmptyText,
     memberClosedLabel: nonEmptyText,

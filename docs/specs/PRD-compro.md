@@ -42,14 +42,15 @@ Membangun **Compro** statis berkecepatan tinggi (`visco-compro`) menggunakan Ast
 /path/web-development   Halaman detail Path Web Development
 /path/mobile-development Halaman detail Path Mobile Development
 /path/ai                Halaman detail Path Applied AI Engineering
-/kebijakan-privasi      Pernyataan privasi statis tanpa formulir
+/kebijakan-privasi      Pernyataan privasi statis dan penjelasan pemrosesan data /daftar
+/daftar                 Halaman pendaftaran Anggota/Peserta & Pengurus (dual-mode: closed | peserta | pengurus)
 /404                    Halaman tidak ditemukan yang ramah
 /sitemap.xml            Peta situs publik otomatis
 /robots.txt             Mengizinkan indeks semua halaman publik
 ```
 
 ### Out of Scope (Dilarang di `visco-compro`)
-Login/akun, pendaftaran peserta langsung, materi belajar, atau progres modul (itu di `visco-lms`); runtime SSR Keystatic (`/keystatic`); blog; halaman event; formulir kontak/pendaftaran yang menyimpan data pengunjung; multi-bahasa; dark mode; harga, durasi kaku, level angka, kuota; testimoni atau statistik karangan; dan klaim sebagai situs resmi kampus atau memakai SSO kampus.
+Login/akun, materi belajar, atau progres modul (itu di `visco-lms`); runtime SSR Keystatic (`/keystatic`); blog; halaman event; penyimpanan database atau cookie pelacak pengunjung di Compro (hanya halaman `/daftar` yang meneruskan kiriman pendaftaran ke Google Drive & Google Sheets privat Pengurus lewat Worker `POST /api/daftar` + Turnstile); multi-bahasa; dark mode; harga, durasi kaku, level angka, kuota; testimoni atau statistik karangan; dan klaim sebagai situs resmi kampus atau memakai SSO kampus.
 
 ---
 
@@ -81,7 +82,9 @@ Login/akun, pendaftaran peserta langsung, materi belajar, atau progres modul (it
 ### Privasi, SEO, Performa, Aksesibilitas, Mobile-Native, Keamanan & Konten
 | ID | Kriteria |
 |---|---|
-| `AC-CP-PRV-01` | `/kebijakan-privasi` menyatakan Compro adalah situs statis tanpa formulir internal/database pengunjung; pendaftaran **Anggota** diarahkan ke Google Form eksternal resmi Visco dan pengajuan **Batch** dikelola terpisah di **LMS**, analitik tanpa cookie pelacak, serta kontak melalui email/`@visco.tup`. |
+| `AC-CP-PRV-01` | `/kebijakan-privasi` menyatakan Compro tidak menyimpan data di database internal maupun cookie pelacak; hanya halaman `/daftar` yang meneruskan data pendaftaran resmi (identitas, berkas KTM, bukti follow IG, dan CV Pengurus) melalui Cloudflare Worker + Turnstile ke Google Drive & Google Sheets privat Pengurus Visco. |
+| `AC-CP-REG-01` | `/daftar` menyesuaikan form berdasarkan `recruitmentMode` (`closed \| peserta \| pengurus`), memvalidasi email `@student.telkomuniversity.ac.id`, NIM `8–15` digit, Angkatan `2022–2026`, foto KTM + screenshot follow `@visco.tup` (`JPG/PNG/WebP`, `≤ 2 MB`), serta khusus mode `pengurus` mewajibkan Divisi, Motivasi (`≤ 300` huruf), CV (`PDF`, `≤ 2 MB`, nama `cv_<nama lengkap>.pdf`), dan Portofolio opsional. |
+| `AC-CP-REG-02` | Pengiriman `/daftar` melewati seam `RegistrationGateway` ke `POST /api/daftar` + verifikasi Turnstile, menolak duplikat NIM/email, mengunggah berkas ke Google Drive privat, dan menulis baris berstatus `Pending` ke tab `Pendaftar Peserta` atau `Pendaftar Pengurus` tanpa mengalihkan pelamar ke Google Sheets. |
 | `AC-CP-SEO-01` | Setiap halaman punya `<title>` dan `<meta name="description">` unik, `<html lang="id">`, canonical URL dari `SITE_URL`, Open Graph, dan Twitter Card. |
 | `AC-CP-SEO-02` | `sitemap.xml` memuat seluruh rute publik; `robots.txt` mengizinkan indeks halaman publik. |
 | `AC-CP-SEO-03` | JSON-LD `Organization` di beranda; tepat satu `<h1>` per halaman dengan urutan heading valid. |
@@ -101,7 +104,7 @@ Login/akun, pendaftaran peserta langsung, materi belajar, atau progres modul (it
 
 | Koleksi | Jenis | Field Utama & Validasi Zod |
 |---|---|---|
-| `site` | JSON/YAML tunggal | `heroBadge`, `heroTitlePrimary`, `heroTitleAccent`, `heroSubtitle`, `heroMicrocopy`, `learningSteps[3]{stepNumber,title,text}`, `aboutVision`, `aboutMission`, `joinSteps[3]{stepNumber,title,text}`, `joinNote`, `memberRecruitmentOpen` (boolean), `memberFormLabel`, `memberClosedLabel`, `memberFormUrl?`, `registrationOpen` (boolean), `fallbackCtaLabel`, `fallbackCtaUrl`, `contactEmail`, `socials{instagram,linkedin?,github?}`, `footerDisclaimer` |
+| `site` | JSON/YAML tunggal | `heroBadge`, `heroTitlePrimary`, `heroTitleAccent`, `heroSubtitle`, `heroMicrocopy`, `learningSteps[3]{stepNumber,title,text}`, `aboutVision`, `aboutMission`, `joinSteps[3]{stepNumber,title,text}`, `joinNote`, `recruitmentMode` (`closed\|peserta\|pengurus`), `memberRecruitmentOpen` (boolean), `memberFormLabel`, `memberClosedLabel`, `memberFormUrl?`, `registrationOpen` (boolean), `fallbackCtaLabel`, `fallbackCtaUrl`, `contactEmail`, `socials{instagram,linkedin?,github?}`, `footerDisclaimer` |
 | `paths` | 4 entri wajib | `slug` (enum: `ui-ux`, `web-development`, `mobile-development`, `ai`), `name`, `order`, `summary` (≤140 char), `iconKey`, `themeToken`, `intro`, `previewTitle?`, `foundations[]`, `practice[]`, `aiAcceleration[]`, `outputs[]`, `tools[]`, `prerequisites[]` |
 | `projects` | 0..N entri (opsional) | `title`, `pathSlug`, `builders`, `cohortLabel`, `summary` (≤140 char), `demoUrl?`, `repoUrl?`, `verified` (boolean), `order` |
 | `team` | 1..N entri | `name`, `role`, `scope?`, `division` (enum: `lead`, `inti`, `ui-ux`, `web-development`, `mobile-development`, `ai`, `partnership`, `media-creative`, `funding`), `rank` (enum: `lead`, `officer`, `manager`, `staff`), `photo?`, `consent` (boolean), `order` |

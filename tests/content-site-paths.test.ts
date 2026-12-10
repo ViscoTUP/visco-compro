@@ -10,6 +10,7 @@ import {
 } from '@/lib/paths-content';
 import {
   loadSiteContent,
+  RECRUITMENT_MODES,
   resolveMemberJoinCta,
   resolvePrimaryCta,
   siteSchema,
@@ -28,6 +29,7 @@ describe('Content schemas and pure loaders: site & paths', () => {
     const site = loadSiteContent([{ id: 'site', data: rawSite }]);
 
     expect(site.heroBadge).toContain('TELKOM UNIVERSITY PURWOKERTO');
+    expect(RECRUITMENT_MODES).toEqual(['closed', 'peserta', 'pengurus']);
     expect(site.learningSteps).toHaveLength(3);
     expect(site.joinSteps).toHaveLength(3);
   });

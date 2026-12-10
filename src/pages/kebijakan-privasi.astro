@@ -34,13 +34,19 @@ const lms = import.meta.env.LMS_URL ?? '';
       <div class="mt-8 space-y-5">
         <article class="rounded-lg border border-ink-200 bg-surface-alt p-6">
           <h2 class="text-h3 font-semibold text-ink-900">
-            1. Tanpa Formulir Internal di Compro
+            1. Pemrosesan Data Pendaftaran di `/daftar`
           </h2>
           <p class="mt-2 max-w-[65ch] text-base text-ink-600">
-            Situs ini tidak memasang formulir penyimpanan data, kolom komentar,
-            atau sistem login langsung. Saat masa rekrutmen dibuka, tombol
-            Daftar Anggota menautkan ke Google Form eksternal resmi Visco,
-            sedangkan pendaftaran Batch dikelola terpisah di aplikasi LMS Visco.
+            Situs ini tidak memiliki kolom komentar, cookie pelacak, maupun
+            database pengguna internal. Hanya halaman <code>/daftar</code> (saat
+            rekrutmen dibuka) yang memproses data pendaftaran—meliputi Nama,
+            NIM, Angkatan, Email <code>@student.telkomuniversity.ac.id</code>,
+            username Instagram, foto KTM, bukti follow <code>@visco.tup</code>,
+            serta CV/portofolio untuk pelamar Pengurus—melalui Cloudflare
+            Turnstile langsung ke folder Google Drive &amp; Google Sheets privat
+            Pengurus Visco untuk keperluan verifikasi (<code>Pending</code>,{' '}
+            <code>Valid</code>, atau <code>Ditolak/Archive</code>). Pendaftaran
+            Batch belajar dikelola terpisah di LMS Visco.
           </p>
         </article>
         <article class="rounded-lg border border-ink-200 bg-surface-alt p-6">
