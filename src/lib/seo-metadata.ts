@@ -78,6 +78,7 @@ export function getPublicRoutes(
 ): readonly string[] {
   return [
     '/',
+    '/daftar',
     '/pengurus',
     '/kebijakan-privasi',
     ...paths.map((item) => `/path/${item.slug}`),

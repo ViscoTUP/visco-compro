@@ -132,6 +132,29 @@ describe('App shell navigation, 2026 footer, and 100svh hero view models', () =>
       href: 'https://forms.gle/visco-oprec-2026',
       isExternal: true,
     });
+
+    const pengurusHero = buildHeroModel(
+      { ...site, recruitmentMode: 'pengurus' },
+      'https://lms.visco.id/masuk',
+      paths,
+    );
+    expect(pengurusHero.primaryCta).toEqual({
+      label: 'Daftar Pengurus',
+      href: '/daftar',
+      isExternal: false,
+    });
+    expect(pengurusHero.statusChip).toEqual({
+      open: true,
+      label: 'Oprec Pengurus Dibuka',
+    });
+
+    const pagesYml = readFileSync(
+      resolve(process.cwd(), '.pages.yml'),
+      'utf-8',
+    );
+    expect(pagesYml).toContain('recruitmentMode');
+    expect(pagesYml).toContain('peserta');
+    expect(pagesYml).toContain('pengurus');
   });
 
   it('AC-CP-A11Y-03 & AC-CP-UI-01: enforces 100svh hero, hover media guard, and transitions.dev reveal CSS', () => {

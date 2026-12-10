@@ -91,7 +91,9 @@ export const buildJoinModel = (
     'Fokus 1 Path saat Bootcamp, akses materi > 1 Path di LMS',
   ] as const,
   memberCta: resolveMemberJoinCta(site),
-  memberRecruitmentOpen: site.memberRecruitmentOpen,
+  memberRecruitmentOpen:
+    site.recruitmentMode !== 'closed' || site.memberRecruitmentOpen,
+  recruitmentMode: site.recruitmentMode,
   lmsCta:
     site.registrationOpen && lmsUrl.trim().length > 0
       ? resolvePrimaryCta(site, lmsUrl)

@@ -1,0 +1,152 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: site
+    label: Pengaturan Situs & Pendaftaran
+    type: file
+    path: src/content/site.json
+    fields:
+      - name: recruitmentMode
+        label: Mode Formulir Pendaftaran (/daftar)
+        type: select
+        options:
+          values:
+            - value: closed
+              label: Tutup Pendaftaran
+            - value: peserta
+              label: Pendaftaran Anggota / Peserta Bootcamp
+            - value: pengurus
+              label: Pendaftaran Pengurus Visco
+      - name: memberFormLabel
+        label: Teks Tombol Pendaftaran Anggota
+        type: string
+      - name: memberClosedLabel
+        label: Teks Tombol Saat Pendaftaran Tutup
+        type: string
+      - name: registrationOpen
+        label: Pendaftaran Batch LMS Dibuka
+        type: boolean
+      - name: heroTitlePrimary
+        label: Judul Hero Utama
+        type: string
+      - name: heroTitleAccent
+        label: Judul Hero Aksen Biru
+        type: string
+      - name: heroSubtitle
+        label: Subjudul Hero
+        type: text
+      - name: heroMicrocopy
+        label: Catatan Kecil di Bawah CTA Hero
+        type: string
+      - name: joinNote
+        label: Catatan Cara Gabung
+        type: text
+
+  - name: team
+    label: Pengurus & Mentor
+    type: file
+    path: src/content/team.json
+    format: json
+    fields:
+      - name: id
+        label: ID Anggota
+        type: string
+      - name: name
+        label: Nama Lengkap
+        type: string
+      - name: role
+        label: Jabatan di Visco
+        type: string
+      - name: scope
+        label: Cakupan Bidang (opsional)
+        type: string
+      - name: division
+        label: Divisi / Path
+        type: select
+        options:
+          values:
+            [
+              lead,
+              inti,
+              ui-ux,
+              web-development,
+              mobile-development,
+              ai,
+              partnership,
+              media-creative,
+              funding,
+            ]
+      - name: rank
+        label: Peran
+        type: select
+        options:
+          values: [lead, officer, manager, staff]
+      - name: photo
+        label: Foto Profil
+        type: image
+      - name: consent
+        label: Anggota mengizinkan fotonya ditampilkan di website
+        type: boolean
+      - name: order
+        label: Urutan Tampil
+        type: number
+
+  - name: projects
+    label: Showcase Karya
+    type: file
+    path: src/content/projects.json
+    format: json
+    fields:
+      - name: id
+        label: ID Karya
+        type: string
+      - name: title
+        label: Judul Karya
+        type: string
+      - name: pathSlug
+        label: Jalur Peminatan (Path)
+        type: select
+        options:
+          values: [ui-ux, web-development, mobile-development, ai]
+      - name: builders
+        label: Nama Pembuat
+        type: string
+      - name: cohortLabel
+        label: Angkatan / Batch
+        type: string
+      - name: summary
+        label: Ringkasan Singkat (maks 140 huruf)
+        type: text
+      - name: demoUrl
+        label: Tautan Demo (opsional)
+        type: string
+      - name: repoUrl
+        label: Tautan Repositori (opsional)
+        type: string
+      - name: verified
+        label: Tampilkan di Halaman Utama
+        type: boolean
+      - name: order
+        label: Urutan Tampil
+        type: number
+
+  - name: faq
+    label: FAQ
+    type: file
+    path: src/content/faq.json
+    format: json
+    fields:
+      - name: id
+        label: ID Pertanyaan
+        type: string
+      - name: question
+        label: Pertanyaan
+        type: string
+      - name: answer
+        label: Jawaban
+        type: text
+      - name: order
+        label: Urutan Tampil
+        type: number

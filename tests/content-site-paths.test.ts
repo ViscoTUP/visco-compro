@@ -84,8 +84,29 @@ describe('Content schemas and pure loaders: site & paths', () => {
       isExternal: true,
     });
 
+    const pesertaCta = resolveMemberJoinCta({
+      ...site,
+      recruitmentMode: 'peserta',
+    });
+    expect(pesertaCta).toEqual({
+      label: site.memberFormLabel,
+      href: '/daftar',
+      isExternal: false,
+    });
+
+    const pengurusCta = resolveMemberJoinCta({
+      ...site,
+      recruitmentMode: 'pengurus',
+    });
+    expect(pengurusCta).toEqual({
+      label: 'Daftar Pengurus',
+      href: '/daftar',
+      isExternal: false,
+    });
+
     const openMember = resolveMemberJoinCta({
       ...site,
+      recruitmentMode: 'closed',
       memberRecruitmentOpen: true,
       memberFormUrl: 'https://forms.gle/visco-oprec-test',
     });

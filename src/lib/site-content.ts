@@ -106,6 +106,20 @@ export function resolvePrimaryCta(
 }
 
 export function resolveMemberJoinCta(site: SiteContent): PrimaryCta {
+  if (site.recruitmentMode === 'peserta') {
+    return {
+      label: site.memberFormLabel,
+      href: '/daftar',
+      isExternal: false,
+    };
+  }
+  if (site.recruitmentMode === 'pengurus') {
+    return {
+      label: 'Daftar Pengurus',
+      href: '/daftar',
+      isExternal: false,
+    };
+  }
   if (site.memberRecruitmentOpen && site.memberFormUrl) {
     return {
       label: site.memberFormLabel,

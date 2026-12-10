@@ -71,9 +71,11 @@ const { join } = Astro.props;
             {join.memberCta.label}
           </a>
           <p class="text-caption text-ink-500">
-            {join.memberRecruitmentOpen
-              ? 'Pendaftaran anggota dibuka melalui Google Form resmi Visco.'
-              : 'Saat periode oprec tutup, jadwal pembukaan berikutnya diumumkan di @visco.tup.'}
+            {join.recruitmentMode === 'pengurus'
+              ? 'Pendaftaran Pengurus dibuka lewat halaman /daftar (lengkapi KTM, bukti follow IG, dan CV).'
+              : join.memberRecruitmentOpen
+                ? 'Pendaftaran anggota dibuka lewat halaman /daftar resmi Visco.'
+                : 'Saat periode oprec tutup, jadwal pembukaan berikutnya diumumkan di @visco.tup.'}
           </p>
           {join.lmsCta && (
             <a

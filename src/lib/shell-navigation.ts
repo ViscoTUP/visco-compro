@@ -56,10 +56,13 @@ export const buildHeroModel = (
   primaryCta: resolveMemberJoinCta(site),
   exploreCta: { label: 'Jelajahi 4 Path', href: '/#path', external: false },
   statusChip: {
-    open: site.memberRecruitmentOpen,
-    label: site.memberRecruitmentOpen
-      ? 'Oprec Anggota Dibuka'
-      : 'Pantau Oprec @visco.tup',
+    open: site.recruitmentMode !== 'closed' || site.memberRecruitmentOpen,
+    label:
+      site.recruitmentMode === 'pengurus'
+        ? 'Oprec Pengurus Dibuka'
+        : site.recruitmentMode === 'peserta' || site.memberRecruitmentOpen
+          ? 'Oprec Anggota Dibuka'
+          : site.memberClosedLabel,
   },
   leadInitials: team.slice(0, 3).map((m) => m.initials),
   pathQuickLinks: paths.map((p, idx) => ({
