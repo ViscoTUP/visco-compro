@@ -25,23 +25,7 @@ const icon = (d: string) =>
           </a>
         ))}
       </nav>
-      <div class="hidden items-center gap-3 md:flex">
-        {header.memberBadges.length > 0 && (
-          <a
-            href="/pengurus"
-            aria-label="Lihat tim pengurus Visco"
-            class="hidden -space-x-2 lg:flex"
-          >
-            {header.memberBadges.map((m) => (
-              <span
-                title={m.name}
-                class="inline-flex size-8 items-center justify-center rounded-full border-2 border-surface bg-primary-50 font-mono text-[11px] font-semibold text-navy-900"
-              >
-                {m.initials}
-              </span>
-            ))}
-          </a>
-        )}
+      <div class="hidden items-center md:flex">
         <a
           href={header.primaryCta.href}
           {...extAttrs(header.primaryCta.isExternal)}

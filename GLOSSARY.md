@@ -16,9 +16,9 @@ _Avoid_: Prompting tanpa ngoding, auto-coding instan
 Salah satu dari empat jalur peminatan tetap yang tersedia di **Visco**: `UI/UX Design`, `Web Development`, `Mobile Development`, dan `AI` (Applied AI Engineering).
 _Avoid_: Track, Bootcamp (sebagai sinonim jalur), Kelas, Jurusan
 
-**Batch**:
-Periode atau angkatan pelaksanaan belajar terstruktur untuk sebuah **Path** yang pendaftarannya dibuka dan diumumkan melalui **LMS**.
-_Avoid_: Cohort, Gelombang, Semester
+**Batch / Bootcamp**:
+Periode atau angkatan pelaksanaan belajar terstruktur; setiap **Peserta** mengikuti maksimal **1 Path** aktif pada satu periode **Bootcamp**, sementara akses materi lebih dari satu **Path** tetap terbuka di **LMS**.
+_Avoid_: Gelombang, Semester, Kelas berbayar
 
 **Anggota**:
 Mahasiswa aktif Prodi Teknik Informatika Telkom University Purwokerto yang tergabung dalam komunitas **Visco** (baik lewat rekrutmen terbuka **Daftar Anggota** via Google Form resmi eksternal maupun pendataan Pengurus).

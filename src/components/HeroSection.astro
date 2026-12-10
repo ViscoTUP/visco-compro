@@ -21,10 +21,9 @@ const { hero } = Astro.props;
       class="blueprint-hatch pointer-events-none absolute inset-y-0 -right-8 hidden w-8 border-r border-ink-200 xl:block"
     />
     <div class="mx-auto w-full max-w-4xl text-center">
-      <p class="section-eyebrow">{hero.badge}</p>
       <h1
         id="hero-heading"
-        class="t-text-reveal mt-6 text-[2.125rem] font-bold tracking-[-0.025em] text-ink-900 md:text-display"
+        class="t-text-reveal text-[2.125rem] font-bold tracking-[-0.025em] text-ink-900 md:text-display"
       >
         <span>{hero.titlePrimary}</span>
         <span class="hero-inline-chip mx-1.5" aria-hidden="true">

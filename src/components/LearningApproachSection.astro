@@ -43,14 +43,6 @@ const { approach } = Astro.props;
             </button>
           </div>
         ))}
-        <div class="grid gap-5 py-6 sm:grid-cols-2">
-          {approach.statements.map(([label, text]) => (
-            <div>
-              <p class="mono-kicker">{label}</p>
-              <p class="mt-1.5 text-small text-ink-600">{text}</p>
-            </div>
-          ))}
-        </div>
       </div>
       <div class="lg:sticky lg:top-24 lg:col-span-6">
         <div

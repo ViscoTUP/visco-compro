@@ -88,7 +88,7 @@ export const buildJoinModel = (
   requirements: [
     'Mahasiswa aktif S1 Teknik Informatika TUP',
     'Gratis tanpa biaya keanggotaan',
-    'Terbuka untuk pemula — boleh ikut > 1 Path',
+    'Fokus 1 Path saat Bootcamp, akses materi > 1 Path di LMS',
   ] as const,
   memberCta: resolveMemberJoinCta(site),
   memberRecruitmentOpen: site.memberRecruitmentOpen,
