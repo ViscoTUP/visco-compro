@@ -16,7 +16,7 @@ content:
             - value: closed
               label: Tutup Pendaftaran
             - value: peserta
-              label: Pendaftaran Anggota / Peserta Bootcamp
+              label: Pendaftaran Anggota
             - value: pengurus
               label: Pendaftaran Pengurus Visco
       - name: memberFormLabel
@@ -48,6 +48,7 @@ content:
     label: Pengurus & Mentor
     type: file
     path: src/content/team.json
+    list: true
     format: json
     fields:
       - name: id
@@ -97,6 +98,7 @@ content:
     label: Showcase Karya
     type: file
     path: src/content/projects.json
+    list: true
     format: json
     fields:
       - name: id
@@ -136,6 +138,7 @@ content:
     label: FAQ
     type: file
     path: src/content/faq.json
+    list: true
     format: json
     fields:
       - name: id
@@ -147,6 +150,53 @@ content:
       - name: answer
         label: Jawaban
         type: text
+      - name: order
+        label: Urutan Tampil
+        type: number
+
+  - name: divisions
+    label: Tupoksi Divisi Pengurus
+    type: file
+    path: src/content/divisions.json
+    list: true
+    format: json
+    fields:
+      - name: id
+        label: ID Divisi
+        type: string
+      - name: slug
+        label: Slug Divisi
+        type: select
+        options:
+          values:
+            [
+              ui-ux,
+              web-development,
+              mobile-development,
+              ai,
+              partnership,
+              media-creative,
+              funding,
+              administrasi,
+            ]
+      - name: name
+        label: Nama Divisi
+        type: string
+      - name: summary
+        label: Ringkasan Divisi (maks 160 huruf)
+        type: text
+      - name: tupoksi
+        label: Daftar Tupoksi Utama
+        type: string
+        list: true
+      - name: criteria
+        label: Kriteria yang Cocok
+        type: string
+        list: true
+      - name: outputs
+        label: Output Kerja Divisi
+        type: string
+        list: true
       - name: order
         label: Urutan Tampil
         type: number

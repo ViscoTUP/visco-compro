@@ -25,7 +25,7 @@ const submitLabel =
           Pendaftaran sedang ditutup
         </h1>
         <p class="mx-auto mt-3 max-w-[54ch] text-base text-ink-600">
-          Periode rekrutmen Anggota/Peserta maupun Pengurus belum dibuka. Pantau
+          Periode rekrutmen Anggota maupun Pengurus belum dibuka. Pantau
           pengumuman jadwal pembukaan berikutnya lewat Instagram resmi Visco.
         </p>
         <div class="mt-7 flex flex-wrap justify-center gap-3">
@@ -45,9 +45,7 @@ const submitLabel =
       <div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
         <div class="space-y-4 lg:col-span-5">
           <p class="section-eyebrow-mono">
-            {mode === 'pengurus'
-              ? 'OPREC PENGURUS VISCO'
-              : 'REKRUTMEN ANGGOTA & PESERTA'}
+            {mode === 'pengurus' ? 'OPREC PENGURUS VISCO' : 'REKRUTMEN ANGGOTA'}
           </p>
           <h1 class="text-[1.875rem] font-bold tracking-[-0.02em] text-ink-900 md:text-h1">
             {mode === 'pengurus'

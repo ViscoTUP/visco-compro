@@ -1,0 +1,170 @@
+[
+  {
+    "id": "div-ui-ux",
+    "slug": "ui-ux",
+    "name": "Divisi UI/UX Design",
+    "category": "teknikal",
+    "summary": "Merancang kurikulum desain antarmuka, membimbing peserta Path UI/UX, serta menjaga konsistensi visual produk Visco.",
+    "tupoksi": [
+      "Menyusun modul belajar Path UI/UX dari riset pengguna hingga design system dan prototipe Figma.",
+      "Mendampingi peserta saat sesi praktik, memberi ulasan desain yang konstruktif, dan memvalidasi karya akhir.",
+      "Berkolaborasi dengan divisi Web/Mobile untuk memastikan handoff komponen dan token desain berjalan rapi."
+    ],
+    "criteria": [
+      "Mahasiswa aktif S1 Teknik Informatika TUP dengan minat kuat di riset dan desain produk digital.",
+      "Terbiasa menggunakan Figma dasar dan terbuka menerima serta memberi masukan desain secara objektif."
+    ],
+    "outputs": [
+      "Silabus & tantangan praktik Path UI/UX per Batch",
+      "Standar komponen dan review karya peserta"
+    ],
+    "order": 1
+  },
+  {
+    "id": "div-web",
+    "slug": "web-development",
+    "name": "Divisi Web Development",
+    "category": "teknikal",
+    "summary": "Mengampu kurikulum rekayasa web modern, membimbing peserta membangun aplikasi web teruji, dan mendukung ekosistem situs Visco.",
+    "tupoksi": [
+      "Menyusun silabus HTML/CSS modern, TypeScript, integrasi REST API, serta alur review kode berbasis AI.",
+      "Membimbing peserta Bootcamp dan melakukan code review agar kode rapi, aman, dan bebas bug dasar.",
+      "Menjaga kualitas teknis proyek showcase dan situs komunitas bersama Lead Teknikal."
+    ],
+    "criteria": [
+      "Memahami dasar HTML, CSS, JavaScript/TypeScript, dan alur kerja Git.",
+      "Senang menjelaskan konsep teknis dengan bahasa sederhana kepada sesama mahasiswa."
+    ],
+    "outputs": [
+      "Modul praktik & proyek web peserta ter-deploy",
+      "Ulasan pull request dan pendampingan teknis"
+    ],
+    "order": 2
+  },
+  {
+    "id": "div-mobile",
+    "slug": "mobile-development",
+    "name": "Divisi Mobile Development",
+    "category": "teknikal",
+    "summary": "Mengembangkan materi pemrograman aplikasi mobile lintas platform serta mendampingi peserta merilis aplikasi HP yang responsif.",
+    "tupoksi": [
+      "Merancang modul pembelajaran UI mobile, state management, dan konsumsi API untuk aplikasi Flutter.",
+      "Membantu peserta menyelesaikan kendala layout, debugging perangkat, hingga pengujian alur layar sentuh.",
+      "Meninjau kelayakan karya akhir peserta sebelum dipublikasikan ke showcase."
+    ],
+    "criteria": [
+      "Memiliki dasar pemrograman berorientasi objek dan ketertarikan pada pengembangan aplikasi Android/iOS.",
+      "Teliti terhadap kenyamanan antarmuka mobile dan pengalaman pengguna."
+    ],
+    "outputs": [
+      "Kurikulum & starter proyek Path Mobile Development",
+      "Pendampingan rilis aplikasi karya peserta"
+    ],
+    "order": 3
+  },
+  {
+    "id": "div-ai",
+    "slug": "ai",
+    "name": "Divisi Applied AI Engineering",
+    "category": "teknikal",
+    "summary": "Memimpin kurikulum AI terapan dari Python dan integrasi LLM hingga workflow RAG serta evaluasi output AI.",
+    "tupoksi": [
+      "Menyusun materi dasar Python, cara kerja LLM, prompt engineering terstruktur, dan alur RAG dokumen.",
+      "Membimbing peserta menguji akurasi jawaban model AI agar tidak asal memakai prompt tanpa paham konteks.",
+      "Menyelaraskan standar etika penggunaan AI di seluruh kegiatan belajar Visco."
+    ],
+    "criteria": [
+      "Memahami dasar Python atau integrasi API serta antusias mengeksplorasi aplikasi AI nyata.",
+      "Kritis terhadap hasil keluaran model AI dan mau belajar teknik evaluasi dasar."
+    ],
+    "outputs": [
+      "Modul praktik Python & workflow AI terapan",
+      "Karya asisten/aplikasi AI terverifikasi dari peserta"
+    ],
+    "order": 4
+  },
+  {
+    "id": "div-partnership",
+    "slug": "partnership",
+    "name": "Divisi Partnership",
+    "category": "operasional",
+    "summary": "Membangun relasi eksternal, kolaborasi acara bersama himpunan/komunitas kampus lain, dan komunikasi mitra industri.",
+    "tupoksi": [
+      "Menjalin komunikasi dengan komunitas teknologi, praktisi alumni, dan organisasi kemahasiswaan di TUP maupun luar kampus.",
+      "Mengurus surat menyurat kerja sama, undangan pemateri tamu, serta koordinasi kolaborasi kegiatan.",
+      "Menjaga database kontak mitra agar hubungan kolaborasi berlanjut antar periode."
+    ],
+    "criteria": [
+      "Komunikatif, rapi dalam menyusun pesan profesional, dan percaya diri bernegosiasi.",
+      "Bertanggung jawab menindaklanjuti komitmen dengan pihak eksternal."
+    ],
+    "outputs": [
+      "Kolaborasi sesi sharing atau pemateri eksternal",
+      "Jaringan mitra komunitas dan alumni"
+    ],
+    "order": 5
+  },
+  {
+    "id": "div-media",
+    "slug": "media-creative",
+    "name": "Divisi Media Creative",
+    "category": "operasional",
+    "summary": "Mengelola identitas visual, konten edukasi Instagram @visco.tup, serta dokumentasi seluruh aktivitas komunitas.",
+    "tupoksi": [
+      "Merancang materi publikasi grafis untuk informasi oprec, pengumuman Batch, dan showcase karya peserta.",
+      "Mengelola jadwal unggahan, copywriting caption, serta interaksi awal di akun Instagram @visco.tup.",
+      "Mendokumentasikan kegiatan diskusi, workshop, maupun sharing session komunitas."
+    ],
+    "criteria": [
+      "Peka terhadap estetika visual, rapi menggunakan Figma/Canva/alat desain atau editing video.",
+      "Konsisten menjaga gaya komunikasi Visco yang hangat dan bebas jargon berlebihan."
+    ],
+    "outputs": [
+      "Kalender konten dan aset publikasi @visco.tup",
+      "Arsip dokumentasi visual kegiatan Visco"
+    ],
+    "order": 6
+  },
+  {
+    "id": "div-funding",
+    "slug": "funding",
+    "name": "Divisi Funding",
+    "category": "operasional",
+    "summary": "Merancang inisiatif pendanaan mandiri yang etis dan transparan untuk menopang kebutuhan operasional serta kegiatan Visco.",
+    "tupoksi": [
+      "Menyusun rencana penggalangan dana komunitas seperti merchandise, danusan terkurasi, atau dukungan sponsor acara.",
+      "Berkoordinasi dengan Bendahara dalam mencatat arus kas masuk, modal, dan laporan pertanggungjawaban program dana.",
+      "Mengevaluasi efektivitas program pendanaan agar tidak membebani anggota secara wajib."
+    ],
+    "criteria": [
+      "Kreatif melihat peluang pendanaan mahasiswa, jujur, dan teliti dalam pencatatan transaksi.",
+      "Mampu bekerja sama erat dengan divisi Partnership dan Administrasi."
+    ],
+    "outputs": [
+      "Program pendanaan mandiri komunitas per periode",
+      "Laporan realisasi dana yang transparan ke Pengurus Inti"
+    ],
+    "order": 7
+  },
+  {
+    "id": "div-administrasi",
+    "slug": "administrasi",
+    "name": "Bidang Administrasi",
+    "category": "administrasi",
+    "summary": "Mengelola kesekretariatan, pencatatan anggota aktif, notulensi rapat, dan tata kelola keuangan internal Visco.",
+    "tupoksi": [
+      "Mengelola arsip surat menyurat, notulensi rapat pengurus, serta presensi kegiatan komunitas.",
+      "Memverifikasi data pendaftar di Google Sheets bersama tim terkait dan menjaga kerapian daftar anggota aktif.",
+      "Mencatat pemasukan dan pengeluaran kas organisasi secara berkala dan transparan."
+    ],
+    "criteria": [
+      "Teliti, terorganisir dalam pengelolaan dokumen dan Google Sheets, serta menjaga kerahasiaan data anggota.",
+      "Konsisten menindaklanjuti jadwal rapat dan administrasi program."
+    ],
+    "outputs": [
+      "Notulensi rapat dan rekap data anggota terverifikasi",
+      "Laporan kas dan arsip administrasi organisasi"
+    ],
+    "order": 8
+  }
+]

@@ -1,5 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
+import { divisionSchema } from '@/lib/divisions-content';
 import { faqItemSchema } from '@/lib/faq-content';
 import { pathSchema } from '@/lib/paths-content';
 import { projectSchema } from '@/lib/projects-content';
@@ -31,4 +32,9 @@ const faq = defineCollection({
   schema: faqItemSchema,
 });
 
-export const collections = { site, paths, team, projects, faq };
+const divisions = defineCollection({
+  loader: file('src/content/divisions.json'),
+  schema: divisionSchema,
+});
+
+export const collections = { site, paths, team, projects, faq, divisions };
