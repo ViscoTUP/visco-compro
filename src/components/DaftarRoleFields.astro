@@ -1,0 +1,116 @@
+---
+import type { PathEntry } from '@/lib/paths-content';
+import { APPLICANT_DIVISIONS } from '@/lib/registration';
+import type { RecruitmentMode } from '@/lib/site-content';
+
+interface Props {
+  readonly mode: Exclude<RecruitmentMode, 'closed'>;
+  readonly paths: readonly PathEntry[];
+}
+const { mode, paths } = Astro.props;
+const inputCls =
+  'mt-1.5 w-full min-h-[44px] rounded-md border border-ink-300 bg-surface px-3.5 py-2 text-base text-ink-900 placeholder:text-ink-500';
+const errCls = 'mt-1 text-small font-medium text-danger-700';
+const divisionLabel: Record<(typeof APPLICANT_DIVISIONS)[number], string> = {
+  'ui-ux': 'Teknikal · UI/UX Design',
+  'web-development': 'Teknikal · Web Development',
+  'mobile-development': 'Teknikal · Mobile Development',
+  ai: 'Teknikal · Applied AI',
+  partnership: 'Divisi Partnership',
+  'media-creative': 'Divisi Media Creative',
+  funding: 'Divisi Funding',
+  administrasi: 'Administrasi (Sekretaris / Bendahara)',
+};
+---
+
+{mode === 'peserta' ? (
+  <div>
+    <label
+      for="preferredPath"
+      class="block text-small font-semibold text-ink-900"
+    >
+      Minat Awal Path Bootcamp (pilih 1)
+    </label>
+    <select id="preferredPath" name="preferredPath" required class={inputCls}>
+      <option value="">Pilih satu Path</option>
+      {paths.map((p) => (
+        <option value={p.slug}>{p.name}</option>
+      ))}
+    </select>
+    <p class="mt-1 text-caption text-ink-500">
+      Di Bootcamp kamu fokus 1 Path aktif; materi Path lain tetap bisa diakses
+      di LMS.
+    </p>
+    <p data-field-error="preferredPath" hidden class={errCls}></p>
+  </div>
+) : (
+  <div class="space-y-4">
+    <div>
+      <label for="division" class="block text-small font-semibold text-ink-900">
+        Divisi yang Dilamar
+      </label>
+      <select id="division" name="division" required class={inputCls}>
+        <option value="">Pilih divisi</option>
+        {APPLICANT_DIVISIONS.map((d) => (
+          <option value={d}>{divisionLabel[d]}</option>
+        ))}
+      </select>
+      <p data-field-error="division" hidden class={errCls}></p>
+    </div>
+    <div>
+      <label
+        for="motivation"
+        class="block text-small font-semibold text-ink-900"
+      >
+        Motivasi Singkat (maks 300 huruf)
+      </label>
+      <textarea
+        id="motivation"
+        name="motivation"
+        rows={3}
+        maxlength={300}
+        required
+        placeholder="Ceritakan alasan ingin bergabung sebagai Pengurus Visco..."
+        class={inputCls}
+      ></textarea>
+      <p data-field-error="motivation" hidden class={errCls}></p>
+    </div>
+    <div>
+      <label for="cvFile" class="block text-small font-semibold text-ink-900">
+        Upload CV (PDF, maks 2 MB)
+      </label>
+      <input
+        id="cvFile"
+        name="cvFile"
+        type="file"
+        accept="application/pdf"
+        required
+        class="mt-1.5 block w-full text-small text-ink-600 file:mr-3 file:min-h-[44px] file:rounded-md file:border file:border-ink-300 file:bg-surface-alt file:px-3 file:text-small file:font-semibold file:text-ink-900"
+      />
+      <p class="mt-1 text-caption text-ink-600">
+        Wajib rename file menjadi{' '}
+        <code class="font-mono font-semibold text-navy-900">
+          cv_nama lengkap.pdf
+        </code>{' '}
+        sebelum diunggah.
+      </p>
+      <p data-field-error="cvFile" hidden class={errCls}></p>
+    </div>
+    <div>
+      <label
+        for="portfolioUrl"
+        class="block text-small font-semibold text-ink-900"
+      >
+        Link Portofolio / LinkedIn (Opsional)
+      </label>
+      <input
+        id="portfolioUrl"
+        name="portfolioUrl"
+        type="url"
+        placeholder="https://github.com/username"
+        class={inputCls}
+      />
+      <p data-field-error="portfolioUrl" hidden class={errCls}></p>
+    </div>
+  </div>
+)}

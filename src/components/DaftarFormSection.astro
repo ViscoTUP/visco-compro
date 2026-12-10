@@ -1,0 +1,142 @@
+---
+import DaftarIdentityFields from '@/components/DaftarIdentityFields.astro';
+import DaftarRoleFields from '@/components/DaftarRoleFields.astro';
+import type { PathEntry } from '@/lib/paths-content';
+import { extAttrs } from '@/lib/shell-navigation';
+import type { RecruitmentMode } from '@/lib/site-content';
+
+interface Props {
+  readonly mode: RecruitmentMode;
+  readonly paths: readonly PathEntry[];
+  readonly instagramUrl: string;
+  readonly turnstileSiteKey: string;
+}
+const { mode, paths, instagramUrl, turnstileSiteKey } = Astro.props;
+const submitLabel =
+  mode === 'pengurus' ? 'Kirim Lamaran Pengurus' : 'Kirim Pendaftaran Anggota';
+---
+
+<section class="bg-surface-alt py-12 lg:py-16" data-daftar-root>
+  <div class="landing-wrap">
+    {mode === 'closed' ? (
+      <div class="mx-auto max-w-2xl rounded-xl border border-ink-200 bg-surface p-8 text-center">
+        <p class="section-eyebrow-mono">PENDAFTARAN VISCO</p>
+        <h1 class="mt-3 text-[1.875rem] font-bold tracking-[-0.02em] text-ink-900 md:text-h1">
+          Pendaftaran sedang ditutup
+        </h1>
+        <p class="mx-auto mt-3 max-w-[54ch] text-base text-ink-600">
+          Periode rekrutmen Anggota/Peserta maupun Pengurus belum dibuka. Pantau
+          pengumuman jadwal pembukaan berikutnya lewat Instagram resmi Visco.
+        </p>
+        <div class="mt-7 flex flex-wrap justify-center gap-3">
+          <a
+            href={instagramUrl}
+            {...extAttrs(true)}
+            class="btn-primary ui-btn px-5 text-base"
+          >
+            Pantau Oprec @visco.tup
+          </a>
+          <a href="/" class="btn-secondary ui-btn px-5 text-base">
+            Kembali ke Beranda
+          </a>
+        </div>
+      </div>
+    ) : (
+      <div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+        <div class="space-y-4 lg:col-span-5">
+          <p class="section-eyebrow-mono">
+            {mode === 'pengurus'
+              ? 'OPREC PENGURUS VISCO'
+              : 'REKRUTMEN ANGGOTA & PESERTA'}
+          </p>
+          <h1 class="text-[1.875rem] font-bold tracking-[-0.02em] text-ink-900 md:text-h1">
+            {mode === 'pengurus'
+              ? 'Daftar Pengurus Visco'
+              : 'Daftar Anggota Visco'}
+          </h1>
+          <p class="max-w-[54ch] text-base text-ink-600">
+            Isi identitas mahasiswa Telkom University Purwokerto dan unggah
+            bukti yang diminta. Data dikirim aman ke Pengurus untuk proses
+            verifikasi.
+          </p>
+          <ul class="space-y-2 rounded-lg border border-ink-200 bg-surface p-5 text-small text-ink-600">
+            <li>
+              • Email wajib domain{' '}
+              <code class="font-mono text-navy-900">
+                @student.telkomuniversity.ac.id
+              </code>
+            </li>
+            <li>
+              • Foto KTM &amp; screenshot follow{' '}
+              <code class="font-mono text-navy-900">@visco.tup</code>{' '}
+              (JPG/PNG/WebP, maks 2 MB)
+            </li>
+            {mode === 'pengurus' && (
+              <li>
+                • CV wajib PDF (maks 2 MB) dengan nama file{' '}
+                <code class="font-mono text-navy-900">cv_nama lengkap.pdf</code>
+              </li>
+            )}
+          </ul>
+        </div>
+        <div class="rounded-xl border border-ink-200 bg-surface p-6 sm:p-8 lg:col-span-7">
+          <form data-daftar-form class="space-y-5" novalidate>
+            <input type="hidden" name="mode" value={mode} />
+            <DaftarIdentityFields />
+            <DaftarRoleFields mode={mode} paths={paths} />
+            {turnstileSiteKey && (
+              <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
+            )}
+            <p
+              data-form-error
+              hidden
+              role="alert"
+              class="rounded-md border border-danger-600/40 bg-danger-50 px-4 py-3 text-small font-medium text-danger-700"
+            ></p>
+            <button
+              type="submit"
+              data-submit-btn
+              data-default-label={submitLabel}
+              class="btn-primary ui-btn w-full px-5 text-base"
+            >
+              {submitLabel}
+            </button>
+          </form>
+          <div data-daftar-success hidden class="space-y-4 text-center">
+            <span class="inline-flex rounded-pill bg-success-50 px-3 py-1 font-mono text-caption font-semibold text-success-700">
+              TERKIRIM · STATUS PENDING
+            </span>
+            <h2 class="text-h2 font-bold text-ink-900">
+              Pendaftaran berhasil dikirim
+            </h2>
+            <p class="mx-auto max-w-[50ch] text-base text-ink-600">
+              Data kamu tercatat pada <strong data-receipt-tab></strong> dengan
+              kode referensi{' '}
+              <code
+                data-receipt-ref
+                class="font-mono font-semibold text-navy-900"
+              ></code>
+              . Pengurus akan memverifikasi KTM dan bukti follow-mu.
+            </p>
+            <div class="pt-2">
+              <a
+                href={instagramUrl}
+                {...extAttrs(true)}
+                class="btn-primary ui-btn px-5 text-base"
+              >
+                Pantau Info di @visco.tup
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  import { mountDaftarForm } from '@/lib/registration-client';
+
+  const root = document.querySelector<HTMLElement>('[data-daftar-root]');
+  if (root) mountDaftarForm(root);
+</script>
