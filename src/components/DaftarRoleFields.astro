@@ -55,6 +55,16 @@ const divisionLabel: Record<(typeof APPLICANT_DIVISIONS)[number], string> = {
           <option value={d}>{divisionLabel[d]}</option>
         ))}
       </select>
+      <p class="mt-1 text-caption text-ink-500">
+        Ingin tahu tanggung jawab tiap divisi?{' '}
+        <a
+          href="/pengurus"
+          class="font-medium text-primary-700 underline underline-offset-2"
+        >
+          Lihat tupoksi divisi
+        </a>
+        .
+      </p>
       <p data-field-error="division" hidden class={errCls}></p>
     </div>
     <div>

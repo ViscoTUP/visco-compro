@@ -1,3 +1,4 @@
+import type { DivisionEntry } from '@/lib/divisions-content';
 import type { PathEntry } from '@/lib/paths-content';
 import type { SiteContent } from '@/lib/site-content';
 
@@ -75,6 +76,7 @@ export function serializeJsonLd(payload: Record<string, unknown>): string {
 
 export function getPublicRoutes(
   paths: readonly PathEntry[],
+  divisions: readonly DivisionEntry[] = [],
 ): readonly string[] {
   return [
     '/',
@@ -82,6 +84,7 @@ export function getPublicRoutes(
     '/pengurus',
     '/kebijakan-privasi',
     ...paths.map((item) => `/path/${item.slug}`),
+    ...divisions.map((item) => `/divisi/${item.slug}`),
   ];
 }
 
@@ -95,8 +98,9 @@ function escapeXml(value: string): string {
 export function buildSitemapXml(
   paths: readonly PathEntry[],
   siteUrl?: string,
+  divisions: readonly DivisionEntry[] = [],
 ): string {
-  const urls = getPublicRoutes(paths)
+  const urls = getPublicRoutes(paths, divisions)
     .map(
       (route) =>
         `  <url><loc>${escapeXml(buildCanonicalUrl(route, siteUrl))}</loc></url>`,
