@@ -1,9 +1,11 @@
 {
   "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
   "name": "visco-compro",
+  "main": "./src/worker/daftar-worker.ts",
   "compatibility_date": "2026-12-05",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
   },
