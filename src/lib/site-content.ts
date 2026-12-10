@@ -18,24 +18,42 @@ const socialLinksSchema = z.object({
   github: webUrlSchema.optional(),
 });
 
-export const siteSchema = z.object({
-  heroBadge: nonEmptyText,
-  heroTitlePrimary: nonEmptyText,
-  heroTitleAccent: nonEmptyText,
-  heroSubtitle: nonEmptyText,
-  heroMicrocopy: nonEmptyText,
-  learningSteps: z.tuple([stepItemSchema, stepItemSchema, stepItemSchema]),
-  aboutVision: nonEmptyText,
-  aboutMission: nonEmptyText,
-  joinSteps: z.tuple([stepItemSchema, stepItemSchema, stepItemSchema]),
-  joinNote: nonEmptyText,
-  registrationOpen: z.boolean(),
-  fallbackCtaLabel: nonEmptyText,
-  fallbackCtaUrl: ctaLinkSchema,
-  contactEmail: z.email('Must be a valid email address'),
-  socials: socialLinksSchema,
-  footerDisclaimer: nonEmptyText,
-});
+export const RECRUITMENT_MODES = ['closed', 'peserta', 'pengurus'] as const;
+export type RecruitmentMode = (typeof RECRUITMENT_MODES)[number];
+
+export const siteSchema = z
+  .object({
+    heroBadge: nonEmptyText,
+    heroTitlePrimary: nonEmptyText,
+    heroTitleAccent: nonEmptyText,
+    heroSubtitle: nonEmptyText,
+    heroMicrocopy: nonEmptyText,
+    learningSteps: z.tuple([stepItemSchema, stepItemSchema, stepItemSchema]),
+    aboutVision: nonEmptyText,
+    aboutMission: nonEmptyText,
+    joinSteps: z.tuple([stepItemSchema, stepItemSchema, stepItemSchema]),
+    joinNote: nonEmptyText,
+    recruitmentMode: z.enum(RECRUITMENT_MODES).default('closed'),
+    memberRecruitmentOpen: z.boolean(),
+    memberFormLabel: nonEmptyText,
+    memberClosedLabel: nonEmptyText,
+    memberFormUrl: webUrlSchema.optional(),
+    registrationOpen: z.boolean(),
+    fallbackCtaLabel: nonEmptyText,
+    fallbackCtaUrl: ctaLinkSchema,
+    contactEmail: z.email('Must be a valid email address'),
+    socials: socialLinksSchema,
+    footerDisclaimer: nonEmptyText,
+  })
+  .superRefine((data, ctx) => {
+    if (data.memberRecruitmentOpen && !data.memberFormUrl) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['memberFormUrl'],
+        message: 'memberFormUrl wajib diisi saat memberRecruitmentOpen = true',
+      });
+    }
+  });
 
 export type SiteContent = z.infer<typeof siteSchema>;
 
@@ -82,6 +100,36 @@ export function resolvePrimaryCta(
 
   return {
     label: site.fallbackCtaLabel,
+    href: site.fallbackCtaUrl,
+    isExternal: !site.fallbackCtaUrl.startsWith('mailto:'),
+  };
+}
+
+export function resolveMemberJoinCta(site: SiteContent): PrimaryCta {
+  if (site.recruitmentMode === 'peserta') {
+    return {
+      label: site.memberFormLabel,
+      href: '/daftar',
+      isExternal: false,
+    };
+  }
+  if (site.recruitmentMode === 'pengurus') {
+    return {
+      label: 'Daftar Pengurus',
+      href: '/daftar',
+      isExternal: false,
+    };
+  }
+  if (site.memberRecruitmentOpen && site.memberFormUrl) {
+    return {
+      label: site.memberFormLabel,
+      href: site.memberFormUrl,
+      isExternal: true,
+    };
+  }
+
+  return {
+    label: site.memberClosedLabel,
     href: site.fallbackCtaUrl,
     isExternal: !site.fallbackCtaUrl.startsWith('mailto:'),
   };

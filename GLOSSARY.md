@@ -16,12 +16,12 @@ _Avoid_: Prompting tanpa ngoding, auto-coding instan
 Salah satu dari empat jalur peminatan tetap yang tersedia di **Visco**: `UI/UX Design`, `Web Development`, `Mobile Development`, dan `AI` (Applied AI Engineering).
 _Avoid_: Track, Bootcamp (sebagai sinonim jalur), Kelas, Jurusan
 
-**Batch**:
-Periode atau angkatan pelaksanaan belajar terstruktur untuk sebuah **Path** yang pendaftarannya dibuka dan diumumkan melalui **LMS**.
-_Avoid_: Cohort, Gelombang, Semester
+**Batch / Bootcamp**:
+Periode atau angkatan pelaksanaan belajar terstruktur; setiap **Peserta** mengikuti maksimal **1 Path** aktif pada satu periode **Bootcamp**, sementara akses materi lebih dari satu **Path** tetap terbuka di **LMS**.
+_Avoid_: Gelombang, Semester, Kelas berbayar
 
 **Anggota**:
-Mahasiswa aktif Prodi Teknik Informatika Telkom University Purwokerto yang tergabung dalam komunitas **Visco**.
+Mahasiswa aktif Prodi Teknik Informatika Telkom University Purwokerto yang tergabung dalam komunitas **Visco** (baik lewat rekrutmen terbuka **Daftar Anggota** via Google Form resmi eksternal maupun pendataan Pengurus).
 _Avoid_: User, Member umum, Mahasiswa lintas prodi
 
 **Peserta**:
@@ -41,8 +41,8 @@ Proyek nyata hasil belajar **Peserta** atau **Anggota** yang sudah terverifikasi
 _Avoid_: Demo Day fiktif, Portofolio dummy, Testimoni karangan
 
 **Compro**:
-Situs statis profil publik **Visco** (`visco-compro`) yang memperkenalkan komunitas, menjelaskan keempat **Path**, menampilkan **Karya** dan **Pengurus**, serta mengarahkan **Anggota** ke **LMS**.
-_Avoid_: Web app dinamis, Portal pendaftaran
+Situs statis profil publik **Visco** (`visco-compro`) yang memperkenalkan komunitas, menjelaskan keempat **Path**, menampilkan **Karya** dan **Pengurus**, menautkan Google Form rekrutmen **Anggota** (saat dibuka), serta mengarahkan **Anggota** ke **LMS**.
+_Avoid_: Web app dinamis, Portal pendaftaran internal
 
 **LMS**:
 Aplikasi belajar terpisah (`visco-lms`) tempat **Anggota** mendaftarkan diri ke **Batch**, mengakses modul, dan mengumpulkan tugas.

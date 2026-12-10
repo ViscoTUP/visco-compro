@@ -9,44 +9,48 @@ const icon = (d: string) =>
   `<svg class="size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 ---
 
-<header class="sticky top-0 z-[var(--z-topbar)] border-b border-ink-200 bg-surface/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-  <div class="mx-auto flex min-h-[68px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-    <a href={header.brandHref} class="ui-btn" aria-label="Beranda Visco">
-      <img src="/brand/visco-wordmark.svg" alt="Visco" class="h-8 w-auto" />
-    </a>
-    <nav
-      aria-label="Navigasi utama"
-      class="hidden items-center gap-6 text-small font-medium text-ink-600 md:flex"
-    >
-      {header.navLinks.map((l) => (
-        <a href={l.href} class="nav-link ui-btn">
-          {l.label}
+<header class="sticky top-0 z-[var(--z-topbar)]">
+  <div class="border-b border-ink-200 bg-surface/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+    <div class="mx-auto flex min-h-[68px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <a href={header.brandHref} class="ui-btn" aria-label="Beranda Visco">
+        <img src="/brand/visco-wordmark.svg" alt="Visco" class="h-8 w-auto" />
+      </a>
+      <nav
+        aria-label="Navigasi utama"
+        class="hidden items-center gap-6 text-small font-medium text-ink-600 md:flex"
+      >
+        {header.navLinks.map((l) => (
+          <a href={l.href} class="nav-link ui-btn">
+            {l.label}
+          </a>
+        ))}
+      </nav>
+      <div class="hidden items-center md:flex">
+        <a
+          href={header.primaryCta.href}
+          {...extAttrs(header.primaryCta.isExternal)}
+          class="btn-primary px-4 text-small"
+        >
+          {header.primaryCta.label}
         </a>
-      ))}
-    </nav>
-    <a
-      href={header.primaryCta.href}
-      {...extAttrs(header.primaryCta.isExternal)}
-      class="btn-primary hidden px-4 text-small md:inline-flex"
-    >
-      {header.primaryCta.label}
-    </a>
-    <button
-      id="nav-toggle"
-      type="button"
-      class="ui-btn min-w-[44px] justify-center rounded-md border border-ink-200 md:hidden"
-      aria-expanded="false"
-      aria-controls="mobile-nav-drawer"
-      aria-label="Buka menu"
-      set:html={icon('M4 7h16M4 12h16M4 17h16')}
-    />
+      </div>
+      <button
+        id="nav-toggle"
+        type="button"
+        class="ui-btn min-w-[44px] justify-center rounded-md border border-ink-200 md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Buka menu"
+        set:html={icon('M4 7h16M4 12h16M4 17h16')}
+      />
+    </div>
   </div>
   <div
     id="mobile-nav-drawer"
     data-open="false"
     aria-hidden="true"
     inert
-    class="t-panel-reveal fixed inset-x-0 top-[calc(68px+env(safe-area-inset-top))] bottom-0 z-[var(--z-dialog)] flex flex-col justify-between border-t border-ink-200 bg-surface px-4 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:hidden"
+    class="t-panel-reveal fixed inset-x-0 top-[calc(68px+env(safe-area-inset-top))] bottom-0 z-[var(--z-dialog)] flex flex-col justify-between overflow-y-auto border-t border-ink-200 bg-surface px-4 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:hidden"
   >
     <div class="flex flex-col gap-1">
       <div class="mb-1 flex items-center justify-between">

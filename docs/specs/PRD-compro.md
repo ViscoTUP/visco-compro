@@ -42,14 +42,15 @@ Membangun **Compro** statis berkecepatan tinggi (`visco-compro`) menggunakan Ast
 /path/web-development   Halaman detail Path Web Development
 /path/mobile-development Halaman detail Path Mobile Development
 /path/ai                Halaman detail Path Applied AI Engineering
-/kebijakan-privasi      Pernyataan privasi statis tanpa formulir
+/kebijakan-privasi      Pernyataan privasi statis dan penjelasan pemrosesan data /daftar
+/daftar                 Halaman pendaftaran Anggota/Peserta & Pengurus (dual-mode: closed | peserta | pengurus)
 /404                    Halaman tidak ditemukan yang ramah
 /sitemap.xml            Peta situs publik otomatis
 /robots.txt             Mengizinkan indeks semua halaman publik
 ```
 
 ### Out of Scope (Dilarang di `visco-compro`)
-Login/akun, pendaftaran peserta langsung, materi belajar, atau progres modul (itu di `visco-lms`); runtime SSR Keystatic (`/keystatic`); blog; halaman event; formulir kontak/pendaftaran yang menyimpan data pengunjung; multi-bahasa; dark mode; harga, durasi kaku, level angka, kuota; testimoni atau statistik karangan; dan klaim sebagai situs resmi kampus atau memakai SSO kampus.
+Login/akun, materi belajar, atau progres modul (itu di `visco-lms`); runtime SSR Keystatic (`/keystatic`); blog; halaman event; penyimpanan database atau cookie pelacak pengunjung di Compro (hanya halaman `/daftar` yang meneruskan kiriman pendaftaran ke Google Drive & Google Sheets privat Pengurus lewat Worker `POST /api/daftar` + Turnstile); multi-bahasa; dark mode; harga, durasi kaku, level angka, kuota; testimoni atau statistik karangan; dan klaim sebagai situs resmi kampus atau memakai SSO kampus.
 
 ---
 
@@ -58,7 +59,7 @@ Login/akun, pendaftaran peserta langsung, materi belajar, atau progres modul (it
 ### Navigasi & Footer
 | ID | Kriteria |
 |---|---|
-| `AC-CP-NAV-01` | Navbar sticky berisi mark logo Visco, tautan navigasi (`Cara Belajar`, `Path`, `Cara Gabung`, `FAQ`, dan halaman `/pengurus`), serta CTA utama (`Masuk LMS` ke `LMS_URL` saat `registrationOpen = true`, atau tautan fallback `@visco.tup`/email saat `false`). |
+| `AC-CP-NAV-01` | Navbar sticky berisi mark logo Visco, tautan navigasi (`Cara Belajar`, `Path`, `Cara Gabung`, `FAQ`, dan `/pengurus`), avatar inisial ringkas Pengurus di desktop, serta tombol utama `Daftar Anggota` (menuju Google Form resmi saat `memberRecruitmentOpen = true`, atau `"Pantau Oprec @visco.tup"` saat `false`). Tautan `Masuk LMS` (`LMS_URL` + UTM saat `registrationOpen = true`) tersedia di seksi `#path`, `#cara-gabung`, dan `/path/<slug>`. |
 | `AC-CP-NAV-02` | Di layar `< 768px`, navbar menjadi menu mobile dengan target sentuh ≥ `44×44 px`, dapat dibuka/tutup dengan keyboard (`Escape`/tombol), dan otomatis menutup saat tautan dipilih. |
 | `AC-CP-NAV-03` | Tautan seksi menggulir halus (mematuhi `prefers-reduced-motion`) dan memindahkan fokus secara aksesibel ke seksi tujuan. |
 | `AC-CP-NAV-04` | Footer menampilkan logo, deskripsi singkat komunitas (*"Komunitas belajar & berkarya mahasiswa S1 Teknik Informatika—dari fondasi engineering hingga akselerasi AI."*), kolom `Navigasi`, `Program Path`, `Komunitas & Legal` (`@visco.tup`, email, `bif-visco.pwt.ac.id`, `/kebijakan-privasi`), baris hak cipta `© 2026 Visco TUP. All rights reserved.`, dan keterangan afiliasi `S1 Teknik Informatika · Telkom University Purwokerto`. |
@@ -66,11 +67,11 @@ Login/akun, pendaftaran peserta langsung, materi belajar, atau progres modul (it
 ### Beranda & Halaman Path
 | ID | Kriteria |
 |---|---|
-| `AC-CP-HOME-01` | **Hero:** pil `S1 TEKNIK INFORMATIKA · TELKOM UNIVERSITY PURWOKERTO`, H1 *two-tone* dengan **Minimal & Bold Typography Reveal** (*Texts reveal* CSS tanpa preloader agar LCP langsung tampil), subjudul `≤ 62ch`, dua CTA (`Jelajahi 4 Path` & `Masuk LMS`/fallback), microcopy khusus mahasiswa IF TUP, serta visual SVG V+orbit dekoratif (`aria-hidden="true"`) beranimasi CSS halus. |
-| `AC-CP-HOME-02` | **Pendekatan Belajar:** stepper 3 langkah bernomor (`01 Fondasi`, `02 Praktik Terarah`, `03 Akselerasi AI & Karya`) beserta visi dan misi ringkas dari konten. |
+| `AC-CP-HOME-01` | **Hero:** pil `S1 TEKNIK INFORMATIKA · TELKOM UNIVERSITY PURWOKERTO`, H1 *two-tone* terpusat bergaya *Tactile Campus Builder* dengan token inline UI asli (chip `4 Path` & status oprec/inisial Pengurus tanpa foto stok/statistik palsu), subjudul `≤ 62ch`, dua CTA (`Daftar Anggota`/fallback & `Jelajahi 4 Path`), strip 4 Path blueprint, serta animasi masuk GSAP selektif bebas preloader agar LCP langsung tampil. |
+| `AC-CP-HOME-02` | **Pendekatan Belajar:** tata letak *Pinned Chapters* 2 kolom (kiri: narasi 3 tahap `01 Fondasi dulu`, `02 Praktik terarah`, `03 Akselerasi AI & Karya` + visi & misi; kanan: pratinjau stage UI sinkron ter-*pin* di desktop via GSAP `ScrollTrigger`, dan list statis rapi di mobile / `prefers-reduced-motion`). |
 | `AC-CP-HOME-03` | **Eksplorasi 4 Path:** tab interaktif 4 Path urut `order` (4 tab sejajar desktop, grid `2×2` mobile) dengan pola `role="tablist"`/`tab`/`tabpanel` aksesibel keyboard; menampilkan ringkasan `≤ 140` karakter, 3 lapis kurikulum, hasil akhir, prasyarat ringkas, dan link ke `/path/<slug>`. |
 | `AC-CP-HOME-04` | **Showcase Karya (opsional):** merender kartu **Karya** nyata hanya jika koleksi `projects` memiliki ≥ 1 item valid; bila kosong, seluruh seksi tidak dirender. |
-| `AC-CP-HOME-05` | **Cara Bergabung:** 3 langkah bernomor + catatan aturan (persetujuan pendaftaran, boleh mengikuti lebih dari satu Path, jadwal **Batch** diumumkan di **LMS** dan `@visco.tup`). |
+| `AC-CP-HOME-05` | **Cara Bergabung:** daftar bernomor 3 langkah dengan pemisah garis tipis + kartu prasyarat ringkas (khusus mahasiswa aktif S1 Teknik Informatika TUP, gratis, boleh > 1 Path) berisi tombol `Daftar Anggota` (Google Form saat dibuka / fallback `@visco.tup`) serta tautan opsional `Masuk LMS` ketika `registrationOpen = true`. |
 | `AC-CP-HOME-06` | **FAQ:** accordion semantik (`button` + `aria-expanded` + panel), dapat dioperasikan keyboard, mendukung satu atau banyak terbuka sekaligus. |
 | `AC-CP-HOME-07` | **CTA Akhir:** blok berlatar `--gradient-brand-dark` (`#1135A7` → `#1B4EF5`) dengan teks putih kontras ≥ `4,5:1` dan CTA utama. |
 | `AC-CP-TEAM-01` | **Halaman `/pengurus`:** menampilkan susunan **Pengurus** & **Mentor** berdasarkan peran dan divisi dengan filter kategori (`Semua`, `Inti`, `UI/UX`, `Web Dev`, `Mobile Dev`, `Applied AI`, `Partnership`, `Media Creative`, `Funding`): (1) 3 Lead bidang utama (urutan: Administrasi & Funding, Partnership & Media Creative, Teknikal), (2) Sekretaris & Bendahara, (3) Divisi Teknikal 4 Path (Manager & Staff sebagai perancang kurikulum + Mentor), (4) Divisi Partnership, Media Creative, & Funding (masing-masing Manager & Staff). Ditautkan dari Navbar & Footer. |
@@ -81,11 +82,13 @@ Login/akun, pendaftaran peserta langsung, materi belajar, atau progres modul (it
 ### Privasi, SEO, Performa, Aksesibilitas, Mobile-Native, Keamanan & Konten
 | ID | Kriteria |
 |---|---|
-| `AC-CP-PRV-01` | `/kebijakan-privasi` menyatakan Compro tidak memakai formulir, tidak menyimpan data pribadi, analitik tanpa cookie pelacak, dan kontak hanya lewat email/`@visco.tup`. |
+| `AC-CP-PRV-01` | `/kebijakan-privasi` menyatakan Compro tidak menyimpan data di database internal maupun cookie pelacak; hanya halaman `/daftar` yang meneruskan data pendaftaran resmi (identitas, berkas KTM, bukti follow IG, dan CV Pengurus) melalui Cloudflare Worker + Turnstile ke Google Drive & Google Sheets privat Pengurus Visco. |
+| `AC-CP-REG-01` | `/daftar` menyesuaikan form berdasarkan `recruitmentMode` (`closed \| peserta \| pengurus`), memvalidasi email `@student.telkomuniversity.ac.id`, NIM `8–15` digit, Angkatan `2022–2026`, foto KTM + screenshot follow `@visco.tup` (`JPG/PNG/WebP`, `≤ 2 MB`), serta khusus mode `pengurus` mewajibkan Divisi, Motivasi (`≤ 300` huruf), CV (`PDF`, `≤ 2 MB`, nama `cv_<nama lengkap>.pdf`), dan Portofolio opsional. |
+| `AC-CP-REG-02` | Pengiriman `/daftar` melewati seam `RegistrationGateway` ke `POST /api/daftar` + verifikasi Turnstile, menolak duplikat NIM/email, mengunggah berkas ke Google Drive privat, dan menulis baris berstatus `Pending` ke tab `Pendaftar Peserta` atau `Pendaftar Pengurus` tanpa mengalihkan pelamar ke Google Sheets. |
 | `AC-CP-SEO-01` | Setiap halaman punya `<title>` dan `<meta name="description">` unik, `<html lang="id">`, canonical URL dari `SITE_URL`, Open Graph, dan Twitter Card. |
 | `AC-CP-SEO-02` | `sitemap.xml` memuat seluruh rute publik; `robots.txt` mengizinkan indeks halaman publik. |
 | `AC-CP-SEO-03` | JSON-LD `Organization` di beranda; tepat satu `<h1>` per halaman dengan urutan heading valid. |
-| `AC-CP-PERF-01` | JS klien halaman publik `≤ 30 KB` gzip (memakai CSS + vanilla JS ringan, **tanpa** GSAP/ScrollTrigger atau Lenis); gambar memakai `astro:assets` (WebP/AVIF, lazy kecuali LCP); font `Plus Jakarta Sans`, `Inter`, dan `JetBrains Mono` di-host sendiri (subset Latin, `font-display: swap`). |
+| `AC-CP-PERF-01` | Total JS klien `≤ 55 KB` gzip dengan pemuatan dinamis GSAP + `ScrollTrigger` hanya di desktop (`≥ 1024px`) dan guard `prefers-reduced-motion` (tanpa Lenis); gambar memakai `astro:assets` (WebP/AVIF, lazy kecuali LCP); font `Plus Jakarta Sans`, `Inter`, dan `JetBrains Mono` di-host sendiri (subset Latin, `font-display: swap`). |
 | `AC-CP-A11Y-01` | Kontras teks ≥ `4,5:1` (teks besar ≥ `3:1`); teks putih hanya di atas `#1B4EF5`/`#1135A7`/`#0F172A` atau lebih gelap. |
 | `AC-CP-A11Y-02` | Seluruh interaktivitas berjalan lewat keyboard dengan fokus terlihat (`--focus-ring`), tautan "Lompat ke konten", gambar bermakna punya `alt`, ikon dekoratif `aria-hidden="true"`. |
 | `AC-CP-A11Y-03` | Memenuhi baseline `mobile-native`: hero `min-height: 100svh`, `:hover` di `@media (hover: hover) and (pointer: fine)`, `-webkit-tap-highlight-color: transparent`, `touch-action: manipulation`, target sentuh ≥ `44×44 px`, `prefers-reduced-motion` aktif, dan nol horizontal scroll pada `390px`, `768px`, dan `1440px`. |
@@ -101,7 +104,7 @@ Login/akun, pendaftaran peserta langsung, materi belajar, atau progres modul (it
 
 | Koleksi | Jenis | Field Utama & Validasi Zod |
 |---|---|---|
-| `site` | JSON/YAML tunggal | `heroBadge`, `heroTitlePrimary`, `heroTitleAccent`, `heroSubtitle`, `heroMicrocopy`, `learningSteps[3]{stepNumber,title,text}`, `aboutVision`, `aboutMission`, `joinSteps[3]{stepNumber,title,text}`, `joinNote`, `registrationOpen` (boolean), `fallbackCtaLabel`, `fallbackCtaUrl`, `contactEmail`, `socials{instagram,linkedin?,github?}`, `footerDisclaimer` |
+| `site` | JSON/YAML tunggal | `heroBadge`, `heroTitlePrimary`, `heroTitleAccent`, `heroSubtitle`, `heroMicrocopy`, `learningSteps[3]{stepNumber,title,text}`, `aboutVision`, `aboutMission`, `joinSteps[3]{stepNumber,title,text}`, `joinNote`, `recruitmentMode` (`closed\|peserta\|pengurus`), `memberRecruitmentOpen` (boolean), `memberFormLabel`, `memberClosedLabel`, `memberFormUrl?`, `registrationOpen` (boolean), `fallbackCtaLabel`, `fallbackCtaUrl`, `contactEmail`, `socials{instagram,linkedin?,github?}`, `footerDisclaimer` |
 | `paths` | 4 entri wajib | `slug` (enum: `ui-ux`, `web-development`, `mobile-development`, `ai`), `name`, `order`, `summary` (≤140 char), `iconKey`, `themeToken`, `intro`, `previewTitle?`, `foundations[]`, `practice[]`, `aiAcceleration[]`, `outputs[]`, `tools[]`, `prerequisites[]` |
 | `projects` | 0..N entri (opsional) | `title`, `pathSlug`, `builders`, `cohortLabel`, `summary` (≤140 char), `demoUrl?`, `repoUrl?`, `verified` (boolean), `order` |
 | `team` | 1..N entri | `name`, `role`, `scope?`, `division` (enum: `lead`, `inti`, `ui-ux`, `web-development`, `mobile-development`, `ai`, `partnership`, `media-creative`, `funding`), `rank` (enum: `lead`, `officer`, `manager`, `staff`), `photo?`, `consent` (boolean), `order` |
@@ -120,7 +123,7 @@ Variabel lingkungan (`.env.example`): `SITE_URL` (target produksi: `https://bif-
 
 ## 8. Anggaran Kualitas & Prasyarat Rilis
 
-- **Lighthouse Mobile (Beranda & 1 Halaman Path):** Performance ≥ 90 · Accessibility ≥ 95 · Best Practices ≥ 95 · SEO ≥ 95 · LCP ≤ 2,5 detik · CLS ≤ 0,1 · JS klien ≤ 30 KB gzip.
+- **Lighthouse Mobile (Beranda & 1 Halaman Path):** Performance ≥ 90 · Accessibility ≥ 95 · Best Practices ≥ 95 · SEO ≥ 95 · LCP ≤ 2,5 detik · CLS ≤ 0,1 · Total aset JS klien ≤ 55 KB gzip (GSAP + ScrollTrigger hanya di-load kondisional di desktop ≥ 1024px).
 - **Prasyarat sebelum rilis publik:**
   1. Ekspor ulang aset logo V+orbit + wordmark di `Visco TUP/` ke format **SVG** bersih.
   2. Konfirmasi akses DNS/hosting untuk domain target `https://bif-visco.pwt.ac.id/` dan token Cloudflare CI (`Galang`).

@@ -21,9 +21,9 @@ describe('App shell navigation, 2026 footer, and 100svh hero view models', () =>
     PATH_SLUGS.map((slug) => readJson(`paths/${slug}.json`)),
   );
 
-  it('AC-CP-NAV-01: builds navbar links and switches primary CTA between fallback and Masuk LMS', () => {
+  it('AC-CP-NAV-01: builds navbar links and switches member CTA between closed fallback and Google Form', () => {
     const closedHeader = buildHeaderModel(
-      { ...site, registrationOpen: false },
+      { ...site, memberRecruitmentOpen: false },
       'https://lms.visco.id',
     );
     expect(closedHeader.brandHref).toBe('/');
@@ -38,18 +38,22 @@ describe('App shell navigation, 2026 footer, and 100svh hero view models', () =>
       closedHeader.navLinks.find((item) => item.label === 'Pengurus')?.href,
     ).toBe('/pengurus');
     expect(closedHeader.primaryCta).toEqual({
-      label: site.fallbackCtaLabel,
+      label: site.memberClosedLabel,
       href: site.fallbackCtaUrl,
       isExternal: true,
     });
 
     const openHeader = buildHeaderModel(
-      { ...site, registrationOpen: true },
+      {
+        ...site,
+        memberRecruitmentOpen: true,
+        memberFormUrl: 'https://forms.gle/visco-oprec-2026',
+      },
       'https://lms.visco.id',
     );
     expect(openHeader.primaryCta).toEqual({
-      label: 'Masuk LMS',
-      href: 'https://lms.visco.id/?utm_source=visco-compro',
+      label: site.memberFormLabel,
+      href: 'https://forms.gle/visco-oprec-2026',
       isExternal: true,
     });
   });
@@ -95,10 +99,11 @@ describe('App shell navigation, 2026 footer, and 100svh hero view models', () =>
     );
   });
 
-  it('AC-CP-HOME-01: builds hero view model with campus pill, two-tone titles, and dynamic secondary CTA', () => {
+  it('AC-CP-HOME-01: builds tactile hero view model with campus pill, quick paths, and member recruitment CTA', () => {
     const closedHero = buildHeroModel(
-      { ...site, registrationOpen: false },
+      { ...site, memberRecruitmentOpen: false },
       'https://lms.visco.id',
+      paths,
     );
     expect(closedHero.badge).toBe(
       'S1 TEKNIK INFORMATIKA · TELKOM UNIVERSITY PURWOKERTO',
@@ -110,17 +115,46 @@ describe('App shell navigation, 2026 footer, and 100svh hero view models', () =>
       href: '/#path',
       external: false,
     });
-    expect(closedHero.secondaryCta.label).toBe(site.fallbackCtaLabel);
+    expect(closedHero.primaryCta.label).toBe(site.memberClosedLabel);
+    expect(closedHero.pathQuickLinks).toHaveLength(4);
 
     const openHero = buildHeroModel(
-      { ...site, registrationOpen: true },
+      {
+        ...site,
+        memberRecruitmentOpen: true,
+        memberFormUrl: 'https://forms.gle/visco-oprec-2026',
+      },
       'https://lms.visco.id/masuk',
+      paths,
     );
-    expect(openHero.secondaryCta).toEqual({
-      label: 'Masuk LMS',
-      href: 'https://lms.visco.id/masuk?utm_source=visco-compro',
+    expect(openHero.primaryCta).toEqual({
+      label: site.memberFormLabel,
+      href: 'https://forms.gle/visco-oprec-2026',
       isExternal: true,
     });
+
+    const pengurusHero = buildHeroModel(
+      { ...site, recruitmentMode: 'pengurus' },
+      'https://lms.visco.id/masuk',
+      paths,
+    );
+    expect(pengurusHero.primaryCta).toEqual({
+      label: 'Daftar Pengurus',
+      href: '/daftar',
+      isExternal: false,
+    });
+    expect(pengurusHero.statusChip).toEqual({
+      open: true,
+      label: 'Oprec Pengurus Dibuka',
+    });
+
+    const pagesYml = readFileSync(
+      resolve(process.cwd(), '.pages.yml'),
+      'utf-8',
+    );
+    expect(pagesYml).toContain('recruitmentMode');
+    expect(pagesYml).toContain('peserta');
+    expect(pagesYml).toContain('pengurus');
   });
 
   it('AC-CP-A11Y-03 & AC-CP-UI-01: enforces 100svh hero, hover media guard, and transitions.dev reveal CSS', () => {

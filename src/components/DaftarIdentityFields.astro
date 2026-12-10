@@ -1,0 +1,116 @@
+---
+import { COHORT_YEARS } from '@/lib/registration';
+
+const inputCls =
+  'mt-1.5 w-full min-h-[44px] rounded-md border border-ink-300 bg-surface px-3.5 py-2 text-base text-ink-900 placeholder:text-ink-500';
+const errCls = 'mt-1 text-small font-medium text-danger-700';
+---
+
+<div class="grid gap-4 sm:grid-cols-2">
+  <div class="sm:col-span-2">
+    <label for="fullName" class="block text-small font-semibold text-ink-900">
+      Nama Lengkap
+    </label>
+    <input
+      id="fullName"
+      name="fullName"
+      type="text"
+      required
+      autocomplete="name"
+      placeholder="Nama lengkap sesuai KTM"
+      class={inputCls}
+    />
+    <p data-field-error="fullName" hidden class={errCls}></p>
+  </div>
+  <div>
+    <label for="nim" class="block text-small font-semibold text-ink-900">
+      NIM (8–15 digit)
+    </label>
+    <input
+      id="nim"
+      name="nim"
+      type="text"
+      inputmode="numeric"
+      pattern="\d{8,15}"
+      required
+      placeholder="2311102001"
+      class={inputCls}
+    />
+    <p data-field-error="nim" hidden class={errCls}></p>
+  </div>
+  <div>
+    <label for="cohort" class="block text-small font-semibold text-ink-900">
+      Angkatan
+    </label>
+    <select id="cohort" name="cohort" required class={inputCls}>
+      <option value="">Pilih angkatan</option>
+      {COHORT_YEARS.map((y) => (
+        <option value={y}>{y}</option>
+      ))}
+    </select>
+    <p data-field-error="cohort" hidden class={errCls}></p>
+  </div>
+  <div class="sm:col-span-2">
+    <label for="email" class="block text-small font-semibold text-ink-900">
+      Email Mahasiswa TUP
+    </label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      placeholder="nama@student.telkomuniversity.ac.id"
+      class={inputCls}
+    />
+    <p data-field-error="email" hidden class={errCls}></p>
+  </div>
+  <div class="sm:col-span-2">
+    <label
+      for="instagramHandle"
+      class="block text-small font-semibold text-ink-900"
+    >
+      Username Instagram
+    </label>
+    <input
+      id="instagramHandle"
+      name="instagramHandle"
+      type="text"
+      required
+      placeholder="@username"
+      class={inputCls}
+    />
+    <p data-field-error="instagramHandle" hidden class={errCls}></p>
+  </div>
+  <div>
+    <label for="ktmFile" class="block text-small font-semibold text-ink-900">
+      Upload Foto KTM (maks 2 MB)
+    </label>
+    <input
+      id="ktmFile"
+      name="ktmFile"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      required
+      class="mt-1.5 block w-full text-small text-ink-600 file:mr-3 file:min-h-[44px] file:rounded-md file:border file:border-ink-300 file:bg-surface-alt file:px-3 file:text-small file:font-semibold file:text-ink-900"
+    />
+    <p data-field-error="ktmFile" hidden class={errCls}></p>
+  </div>
+  <div>
+    <label
+      for="igProofFile"
+      class="block text-small font-semibold text-ink-900"
+    >
+      Bukti Follow @visco.tup (maks 2 MB)
+    </label>
+    <input
+      id="igProofFile"
+      name="igProofFile"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      required
+      class="mt-1.5 block w-full text-small text-ink-600 file:mr-3 file:min-h-[44px] file:rounded-md file:border file:border-ink-300 file:bg-surface-alt file:px-3 file:text-small file:font-semibold file:text-ink-900"
+    />
+    <p data-field-error="igProofFile" hidden class={errCls}></p>
+  </div>
+</div>

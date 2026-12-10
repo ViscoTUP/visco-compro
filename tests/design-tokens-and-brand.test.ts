@@ -20,7 +20,7 @@ describe('AC-CP-UI-01 & AC-CP-PERF-01: Design tokens, motion guard, and SVG bran
     expect(tokens).toContain('@media (prefers-reduced-motion: reduce)');
   });
 
-  it('AC-CP-PERF-01: keeps self-hosted latin fonts without GSAP or Lenis dependencies', async () => {
+  it('AC-CP-PERF-01: keeps self-hosted latin fonts and pinned GSAP without Lenis dependencies', async () => {
     const pkgRaw = await readFile(resolve('package.json'), 'utf8');
     const pkg = JSON.parse(pkgRaw) as {
       dependencies?: Record<string, string>;
@@ -33,7 +33,7 @@ describe('AC-CP-UI-01 & AC-CP-PERF-01: Design tokens, motion guard, and SVG bran
     expect(deps['@fontsource/jetbrains-mono']).toBe('5.3.0');
     expect(deps['tailwindcss']).toBe('4.3.5');
     expect(deps['@tailwindcss/vite']).toBe('4.3.5');
-    expect(deps['gsap']).toBeUndefined();
+    expect(deps['gsap']).toBe('3.15.1');
     expect(deps['lenis']).toBeUndefined();
   });
 

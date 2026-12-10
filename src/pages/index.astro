@@ -25,28 +25,37 @@ import {
   buildHeaderModel,
   buildHeroModel,
 } from '@/lib/shell-navigation';
-import { loadSiteContent } from '@/lib/site-content';
+import { loadSiteContent, resolvePrimaryCta } from '@/lib/site-content';
+import { loadTeamMembers } from '@/lib/team-content';
 
 const site = loadSiteContent(await getCollection('site'));
 const paths = loadPaths(await getCollection('paths'));
 const projects = loadVerifiedProjects(await getCollection('projects'));
+const team = loadTeamMembers(await getCollection('team'));
 const faq = loadFaqItems(await getCollection('faq'));
 const lms = import.meta.env.LMS_URL ?? '';
 const showcase = buildShowcaseModel(projects, paths);
+const lmsCta =
+  site.registrationOpen && lms.trim().length > 0
+    ? resolvePrimaryCta(site, lms)
+    : null;
 ---
 
 <BaseLayout
-  title="Visco — Komunitas Belajar & Berkarya Mahasiswa Informatika TUP"
+  title="Visco TUP"
   description={site.heroSubtitle}
-  header={buildHeaderModel(site, lms)}
+  header={buildHeaderModel(site, lms, team)}
   footer={buildFooterModel(site, paths)}
   jsonLd={buildOrganizationJsonLd(site, import.meta.env.SITE_URL)}
 >
-  <HeroSection hero={buildHeroModel(site, lms)} />
+  <HeroSection hero={buildHeroModel(site, lms, paths, team)} />
   <LearningApproachSection approach={buildLearningModel(site)} />
-  <PathExplorerSection explorer={buildPathExplorerModel(paths)} />
+  <PathExplorerSection
+    explorer={buildPathExplorerModel(paths)}
+    lmsCta={lmsCta}
+  />
   {showcase && <ShowcaseSection showcase={showcase} />}
-  <JoinStepsSection join={buildJoinModel(site)} />
-  <FaqSection faq={buildFaqModel(faq)} />
+  <JoinStepsSection join={buildJoinModel(site, lms, Boolean(showcase))} />
+  <FaqSection faq={buildFaqModel(faq, Boolean(showcase))} />
   <FinalCtaSection cta={buildFinalCtaModel(site, lms)} />
 </BaseLayout>

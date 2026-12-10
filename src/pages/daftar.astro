@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import DaftarFormSection from '@/components/DaftarFormSection.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { loadPaths } from '@/lib/paths-content';
+import { buildFooterModel, buildHeaderModel } from '@/lib/shell-navigation';
+import { loadSiteContent } from '@/lib/site-content';
+
+const site = loadSiteContent(await getCollection('site'));
+const paths = loadPaths(await getCollection('paths'));
+const lms = import.meta.env.LMS_URL ?? '';
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+---
+
+<BaseLayout
+  title="Daftar — Visco TUP"
+  description="Formulir pendaftaran resmi Anggota/Peserta dan Pengurus Visco Telkom University Purwokerto."
+  header={buildHeaderModel(site, lms)}
+  footer={buildFooterModel(site, paths)}
+>
+  <DaftarFormSection
+    mode={site.recruitmentMode}
+    paths={paths}
+    instagramUrl={site.socials.instagram}
+    turnstileSiteKey={turnstileSiteKey}
+  />
+  {site.recruitmentMode !== 'closed' && turnstileSiteKey && (
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+      async
+      defer
+    />
+  )}
+</BaseLayout>

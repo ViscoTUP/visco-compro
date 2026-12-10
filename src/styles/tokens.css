@@ -102,7 +102,7 @@
   --z-dialog: 60;
   --z-toast: 70;
 
-  /* --- Motion tokens (transitions.dev Free scale; tanpa GSAP/Lenis) --- */
+  /* --- Motion tokens (UI CSS scale + GSAP selektif dengan prefers-reduced-motion; tanpa Lenis) --- */
   --duration-stagger: 40ms;
   --duration-micro: 80ms;
   --duration-quick: 150ms;

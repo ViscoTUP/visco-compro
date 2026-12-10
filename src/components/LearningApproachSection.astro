@@ -7,36 +7,115 @@ interface Props {
 const { approach } = Astro.props;
 ---
 
-<section id="cara-belajar" aria-labelledby="learning-h" class="landing-sec">
+<section
+  id="cara-belajar"
+  aria-labelledby="learning-h"
+  class="landing-sec"
+  data-approach-root
+>
   <div class="landing-wrap">
-    <p class="section-eyebrow">{approach.eyebrow}</p>
-    <h2 id="learning-h" class="section-h2 max-w-[28ch]">
+    <p class="section-eyebrow-mono">{approach.eyebrow}</p>
+    <h2 id="learning-h" class="section-h2 max-w-[30ch]">
       {approach.heading}
     </h2>
-    <div class="relative mt-10 grid gap-6 md:grid-cols-3 md:gap-8">
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute top-11 right-16 left-16 hidden h-px bg-primary-100 md:block"
-      />
-      {approach.steps.map((s) => (
-        <article class="relative rounded-lg border border-ink-200 bg-surface p-6">
-          <span class="inline-flex h-10 min-w-10 items-center justify-center rounded-md border border-primary-300/70 bg-primary-50 px-3 font-mono text-small font-semibold text-primary-700">
-            {s.stepNumber}
-          </span>
-          <h3 class="mt-4 text-h3 font-semibold">{s.title}</h3>
-          <p class="mt-2 max-w-[62ch] text-base text-ink-600">{s.text}</p>
-        </article>
-      ))}
-    </div>
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
-      {approach.statements.map(([label, text]) => (
-        <div class="rounded-lg border border-ink-200 bg-surface-alt p-6">
-          <h3 class="font-mono text-caption font-semibold tracking-[0.06em] text-primary-700 uppercase">
-            {label}
-          </h3>
-          <p class="mt-2 max-w-[62ch] text-base text-ink-900">{text}</p>
+    <div class="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+      <div class="divide-y divide-ink-200 border-y border-ink-200 lg:col-span-6">
+        {approach.steps.map((s, idx) => (
+          <div class="py-6 first:pt-5 last:pb-5" data-approach-step={idx}>
+            <button
+              type="button"
+              data-step-btn={idx}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class="group flex w-full items-start gap-4 text-left"
+            >
+              <span
+                data-step-num
+                class={`inline-flex h-8 min-w-10 shrink-0 items-center justify-center rounded-md border font-mono text-small font-semibold transition-colors ${idx === 0 ? 'border-primary-700 bg-primary-700 text-surface' : 'border-ink-200 bg-surface-alt text-primary-700'}`}
+              >
+                {s.stepNumber}
+              </span>
+              <div>
+                <h3 class="text-h3 font-semibold text-ink-900">{s.title}</h3>
+                <p class="mt-1.5 max-w-[62ch] text-base text-ink-600">
+                  {s.text}
+                </p>
+              </div>
+            </button>
+          </div>
+        ))}
+      </div>
+      <div class="lg:sticky lg:top-24 lg:col-span-6">
+        <div
+          data-approach-stage
+          class="rounded-xl border border-ink-200 bg-surface-alt p-5 sm:p-6"
+        >
+          <div class="flex items-center justify-between border-b border-ink-200 pb-3">
+            <span class="font-mono text-caption text-ink-600">
+              visco.tup / cara-belajar
+            </span>
+            <span
+              data-stage-badge
+              class="rounded-pill bg-primary-50 px-2.5 py-0.5 font-mono text-caption font-semibold text-primary-700"
+            >
+              {approach.stages[0].badge}
+            </span>
+          </div>
+          {approach.stages.map((panel, idx) => (
+            <div
+              data-approach-panel={idx}
+              hidden={idx !== 0}
+              class="mt-5 space-y-4"
+            >
+              <p class="mono-kicker">{panel.code}</p>
+              <div class="space-y-2.5">
+                {panel.items.map((item) => (
+                  <div class="rounded-lg border border-ink-200 bg-surface px-4 py-3 text-small font-medium text-ink-900">
+                    {item}
+                  </div>
+                ))}
+              </div>
+              <p class="rounded-md border border-primary-100 bg-primary-50/70 px-3.5 py-2.5 text-small text-navy-900">
+                {panel.note}
+              </p>
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  import { mountLandingMotion } from '@/lib/landing-motion';
+
+  const root = document.querySelector<HTMLElement>('[data-approach-root]');
+  if (root) {
+    const btns = [
+      ...root.querySelectorAll<HTMLButtonElement>('[data-step-btn]'),
+    ];
+    const panels = [
+      ...root.querySelectorAll<HTMLElement>('[data-approach-panel]'),
+    ];
+    const badge = root.querySelector<HTMLElement>('[data-stage-badge]');
+    const labels = ['Konsep Inti', 'Review Mentor', 'Karya Nyata'];
+    const activateChapter = (idx: number): void => {
+      btns.forEach((b, i) => {
+        const on = i === idx;
+        b.setAttribute('aria-pressed', String(on));
+        const num = b.querySelector('[data-step-num]');
+        num?.classList.toggle('border-primary-700', on);
+        num?.classList.toggle('bg-primary-700', on);
+        num?.classList.toggle('text-surface', on);
+        num?.classList.toggle('border-ink-200', !on);
+        num?.classList.toggle('bg-surface-alt', !on);
+        num?.classList.toggle('text-primary-700', !on);
+      });
+      panels.forEach((p, i) => p.toggleAttribute('hidden', i !== idx));
+      if (badge && labels[idx]) badge.textContent = labels[idx];
+    };
+    btns.forEach((b, i) =>
+      b.addEventListener('click', () => activateChapter(i)),
+    );
+    void mountLandingMotion(root, { activateChapter });
+  }
+</script>

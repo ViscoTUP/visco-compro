@@ -91,6 +91,7 @@ describe('Privacy policy, /404, SEO metadata, JSON-LD, and sitemap', () => {
     const routes = getPublicRoutes(paths);
     expect(routes).toEqual([
       '/',
+      '/daftar',
       '/pengurus',
       '/kebijakan-privasi',
       '/path/ui-ux',

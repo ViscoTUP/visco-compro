@@ -10,6 +10,8 @@ import {
 } from '@/lib/paths-content';
 import {
   loadSiteContent,
+  RECRUITMENT_MODES,
+  resolveMemberJoinCta,
   resolvePrimaryCta,
   siteSchema,
 } from '@/lib/site-content';
@@ -27,6 +29,7 @@ describe('Content schemas and pure loaders: site & paths', () => {
     const site = loadSiteContent([{ id: 'site', data: rawSite }]);
 
     expect(site.heroBadge).toContain('TELKOM UNIVERSITY PURWOKERTO');
+    expect(RECRUITMENT_MODES).toEqual(['closed', 'peserta', 'pengurus']);
     expect(site.learningSteps).toHaveLength(3);
     expect(site.joinSteps).toHaveLength(3);
   });
@@ -57,11 +60,61 @@ describe('Content schemas and pure loaders: site & paths', () => {
       }),
     ).toThrow();
 
+    expect(() =>
+      siteSchema.parse({
+        ...rawSite,
+        memberRecruitmentOpen: true,
+        memberFormUrl: undefined,
+      }),
+    ).toThrow();
+
     expect(() => loadSiteContent([])).toThrow();
   });
 
-  it('AC-CP-NAV-01 & AC-CP-ANL-01: resolves LMS CTA with utm_source when open and fallback CTA when closed', () => {
+  it('AC-CP-NAV-01 & AC-CP-ANL-01: resolves member recruitment CTA separately from LMS Batch CTA', () => {
     const site = loadSiteContent(readJsonFile('site.json'));
+
+    const closedMember = resolveMemberJoinCta({
+      ...site,
+      memberRecruitmentOpen: false,
+    });
+    expect(closedMember).toEqual({
+      label: site.memberClosedLabel,
+      href: site.fallbackCtaUrl,
+      isExternal: true,
+    });
+
+    const pesertaCta = resolveMemberJoinCta({
+      ...site,
+      recruitmentMode: 'peserta',
+    });
+    expect(pesertaCta).toEqual({
+      label: site.memberFormLabel,
+      href: '/daftar',
+      isExternal: false,
+    });
+
+    const pengurusCta = resolveMemberJoinCta({
+      ...site,
+      recruitmentMode: 'pengurus',
+    });
+    expect(pengurusCta).toEqual({
+      label: 'Daftar Pengurus',
+      href: '/daftar',
+      isExternal: false,
+    });
+
+    const openMember = resolveMemberJoinCta({
+      ...site,
+      recruitmentMode: 'closed',
+      memberRecruitmentOpen: true,
+      memberFormUrl: 'https://forms.gle/visco-oprec-test',
+    });
+    expect(openMember).toEqual({
+      label: site.memberFormLabel,
+      href: 'https://forms.gle/visco-oprec-test',
+      isExternal: true,
+    });
 
     const closedCta = resolvePrimaryCta(site, 'https://lms.visco.id');
     expect(closedCta).toEqual({
