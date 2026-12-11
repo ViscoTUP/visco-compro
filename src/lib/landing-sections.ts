@@ -82,12 +82,11 @@ export const buildJoinModel = (
   hasShowcase = true,
 ) => ({
   eyebrow: hasShowcase ? '04 · CARA GABUNG' : '03 · CARA GABUNG',
-  heading: 'Gabung komunitas dan ikuti Batch belajarmu',
+  heading: 'Siap gabung? Begini alurnya',
   steps: site.joinSteps,
   note: site.joinNote,
   requirements: [
     'Mahasiswa aktif S1 Teknik Informatika TUP',
-    'Gratis tanpa biaya keanggotaan',
     'Fokus 1 Path saat Bootcamp, akses materi > 1 Path di LMS',
   ] as const,
   memberCta: resolveMemberJoinCta(site),
