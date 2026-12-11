@@ -30,15 +30,27 @@ export const buildHeaderModel = (
 });
 export const buildFooterModel = (s: SiteContent, p: readonly PathEntry[]) => ({
   blurb:
-    'Komunitas belajar & berkarya mahasiswa S1 Teknik Informatika—dari fondasi engineering hingga akselerasi AI.',
+    'Vibe Coding Informatics Student Community. Ruang belajar terstruktur mahasiswa S1 Teknik Informatika Telkom University Purwokerto.',
   navigationLinks: NAV_LINKS,
   pathLinks: toLinks(p.map((item) => [item.name, `/path/${item.slug}`])),
   communityLinks: toLinks([
-    ['@visco.tup', s.socials.instagram, true],
-    [s.contactEmail, `mailto:${s.contactEmail}`],
-    ['bif-visco.pwt.ac.id', 'https://bif-visco.pwt.ac.id', true],
+    ['Pendaftaran', '/daftar'],
     ['Kebijakan Privasi', '/kebijakan-privasi'],
   ]),
+  contactIcons: [
+    {
+      kind: 'instagram' as const,
+      ariaLabel: 'Instagram Visco (@visco.tup)',
+      href: s.socials.instagram,
+      external: true,
+    },
+    {
+      kind: 'whatsapp' as const,
+      ariaLabel: 'WhatsApp Contact Person Visco (Kahfi)',
+      href: 'https://wa.me/6285724064271',
+      external: true,
+    },
+  ],
   copyright: '© 2026 Visco TUP. All rights reserved.',
   affiliation: 'S1 Teknik Informatika · Telkom University Purwokerto',
 });
@@ -76,7 +88,7 @@ export const buildHeroModel = (
 export const buildFinalCtaModel = (site: SiteContent, lmsUrl: string) => ({
   heading: 'Siap bangun karya bareng di Visco?',
   subtitle:
-    'Mulai dari mendaftar sebagai anggota lewat jalur resmi komunitas, lalu pilih Path yang ingin kamu dalami saat Batch dibuka.',
+    'Pantau jadwal open recruitment di @visco.tup, lalu pilih satu Path untuk kamu dalami bareng mentor dan teman seangkatan.',
   cta: resolveMemberJoinCta(site),
   lmsCta:
     site.registrationOpen && lmsUrl.trim().length > 0
