@@ -12,30 +12,83 @@ const { cta } = Astro.props;
   class="bg-surface pt-14 pb-[56px] lg:pt-16 lg:pb-[88px]"
 >
   <div class="landing-wrap">
-    <div class="bg-brand-dark rounded-xl px-6 py-12 text-center text-surface shadow-md sm:px-10 lg:py-16">
-      <h2 id="cta-h" class="section-h2 mt-0 text-surface">
-        {cta.heading}
-      </h2>
-      <p class="mx-auto mt-3 max-w-[62ch] text-base text-primary-50">
-        {cta.subtitle}
-      </p>
-      <div class="mt-7 flex flex-wrap items-center justify-center gap-4">
-        <a
-          href={cta.cta.href}
-          {...extAttrs(cta.cta.isExternal)}
-          class="ui-btn cta-inverse"
-        >
-          {cta.cta.label}
-        </a>
-        {cta.lmsCta && (
+    <div class="bg-brand-dark relative overflow-hidden rounded-2xl border border-primary-500/40 px-6 py-14 text-center text-surface shadow-lg sm:px-10 lg:py-20">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(119,174,253,0.28),transparent_55%),radial-gradient(circle_at_15%_90%,rgba(15,23,42,0.28),transparent_55%)]"
+      />
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.22)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_82%)] [background-size:22px_22px]"
+      />
+      <svg
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full"
+        viewBox="0 0 1200 420"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <ellipse
+          cx="600"
+          cy="210"
+          rx="490"
+          ry="155"
+          transform="rotate(-8 600 210)"
+          stroke="rgba(255,255,255,0.22)"
+          stroke-width="1.2"
+        />
+        <path
+          d="M178 112L181 119L188 122L181 125L178 132L175 125L168 122L175 119Z"
+          fill="#FFFFFF"
+          fill-opacity="0.85"
+        />
+        <path
+          d="M1018 278L1021 285L1028 288L1021 291L1018 298L1015 291L1008 288L1015 285Z"
+          fill="#77AEFD"
+          fill-opacity="0.9"
+        />
+      </svg>
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 -bottom-4 select-none text-center font-heading text-[5.5rem] leading-none font-bold tracking-[0.18em] text-surface/[0.11] sm:text-[8rem]"
+      >
+        VISCO
+      </span>
+      <div class="relative z-10">
+        <span class="inline-flex items-center rounded-pill border border-surface/30 bg-surface/15 px-3.5 py-1 font-mono text-caption font-semibold tracking-[0.06em] text-surface uppercase">
+          KOMUNITAS INFORMATIKA · TUP
+        </span>
+        <h2 id="cta-h" class="section-h2 mt-4 text-surface">
+          {cta.heading}
+        </h2>
+        <p class="mx-auto mt-3 max-w-[58ch] text-balance text-base text-surface/90">
+          {cta.subtitle}
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
           <a
-            href={cta.lmsCta.href}
-            {...extAttrs(cta.lmsCta.isExternal)}
-            class="ui-btn rounded-md border border-surface/35 px-5 text-base font-semibold text-surface transition hover:bg-surface/10"
+            href={cta.cta.href}
+            {...extAttrs(cta.cta.isExternal)}
+            class="ui-btn justify-center rounded-md bg-surface px-6 text-base font-semibold text-navy-900 shadow-sm transition hover:bg-primary-50"
           >
-            {cta.lmsCta.label}
+            {cta.cta.label}
           </a>
-        )}
+          {cta.lmsCta ? (
+            <a
+              href={cta.lmsCta.href}
+              {...extAttrs(cta.lmsCta.isExternal)}
+              class="ui-btn rounded-md border border-surface/45 bg-navy-900/35 px-5 text-base font-semibold text-surface transition hover:bg-navy-900/55"
+            >
+              {cta.lmsCta.label}
+            </a>
+          ) : (
+            <a
+              href="/#path"
+              class="ui-btn rounded-md border border-surface/45 bg-navy-900/35 px-5 text-base font-semibold text-surface transition hover:bg-navy-900/55"
+            >
+              Jelajahi 4 Path
+            </a>
+          )}
+        </div>
       </div>
     </div>
   </div>
