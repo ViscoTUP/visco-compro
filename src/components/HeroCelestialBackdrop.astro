@@ -1,0 +1,66 @@
+---
+const METEORS = [
+  { top: '12%', left: '72%', dur: '7.2s', delay: '0.4s', color: '#77AEFD' },
+  { top: '20%', left: '88%', dur: '8.6s', delay: '2.1s', color: '#EDB3FD' },
+  { top: '8%', left: '48%', dur: '6.8s', delay: '3.6s', color: '#3874FF' },
+  { top: '28%', left: '94%', dur: '7.8s', delay: '5.2s', color: '#77AEFD' },
+  { top: '16%', left: '26%', dur: '9.0s', delay: '1.3s', color: '#EDB3FD' },
+  { top: '6%', left: '62%', dur: '8.2s', delay: '4.4s', color: '#77AEFD' },
+] as const;
+---
+
+<div
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-0 overflow-hidden"
+>
+  <svg
+    class="h-full w-full opacity-75"
+    viewBox="0 0 1200 720"
+    fill="none"
+    preserveAspectRatio="xMidYMid slice"
+  >
+    <defs>
+      <linearGradient id="visco-orbit-fade" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#77AEFD" stop-opacity="0" />
+        <stop offset="50%" stop-color="#77AEFD" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#EDB3FD" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <ellipse
+      cx="600"
+      cy="360"
+      rx="490"
+      ry="210"
+      transform="rotate(-11 600 360)"
+      stroke="url(#visco-orbit-fade)"
+      stroke-width="1"
+    />
+    <ellipse
+      cx="600"
+      cy="360"
+      rx="360"
+      ry="145"
+      transform="rotate(8 600 360)"
+      stroke="#CBD5E1"
+      stroke-opacity="0.45"
+      stroke-width="1"
+      stroke-dasharray="4 6"
+    />
+    <path
+      d="M214 234L217 241L224 244L217 247L214 254L211 247L204 244L211 241Z"
+      fill="#77AEFD"
+      fill-opacity="0.6"
+    />
+    <path
+      d="M982 478L985 485L992 488L985 491L982 498L979 491L972 488L979 485Z"
+      fill="#EDB3FD"
+      fill-opacity="0.75"
+    />
+  </svg>
+  {METEORS.map((m) => (
+    <span
+      class="hero-meteor"
+      style={`top:${m.top};left:${m.left};--meteor-dur:${m.dur};--meteor-delay:${m.delay};--meteor-color:${m.color};`}
+    />
+  ))}
+</div>
