@@ -6,77 +6,73 @@ interface Props {
   readonly join: JoinModel;
 }
 const { join } = Astro.props;
+
+const statusNote =
+  join.recruitmentMode === 'pengurus'
+    ? 'Pendaftaran Pengurus dibuka lewat halaman /daftar (lengkapi KTM, bukti follow IG, dan CV).'
+    : join.memberRecruitmentOpen
+      ? 'Pendaftaran anggota dibuka lewat halaman /daftar resmi Visco.'
+      : 'Saat periode oprec tutup, jadwal pembukaan berikutnya diumumkan di @visco.tup.';
 ---
 
-<section id="cara-gabung" aria-labelledby="gabung-h" class="landing-sec">
+<section
+  id="cara-gabung"
+  aria-labelledby="gabung-h"
+  class="landing-sec py-24 lg:py-36"
+>
   <div class="landing-wrap">
     <p class="section-eyebrow-mono">{join.eyebrow}</p>
     <h2 id="gabung-h" class="section-h2">
       {join.heading}
     </h2>
-    <div class="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
-      <div class="lg:col-span-7">
-        <div class="divide-y divide-ink-200 border-y border-ink-200">
-          {join.steps.map((step) => (
-            <article class="flex items-start gap-4 py-5">
-              <span class="mt-0.5 inline-flex h-8 min-w-10 shrink-0 items-center justify-center rounded-md border border-ink-200 bg-surface-alt font-mono text-small font-semibold text-primary-700">
-                {step.stepNumber}
-              </span>
-              <div>
-                <h3 class="text-h3 font-semibold text-ink-900">{step.title}</h3>
-                <p class="mt-1.5 max-w-[62ch] text-base text-ink-600">
-                  {step.text}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div class="mt-6 flex items-start gap-3 rounded-lg border border-primary-300/60 bg-primary-50 p-4">
-          <svg
-            class="svg-stroke mt-0.5 shrink-0 text-primary-700"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-6v-4m0-4h.01" />
-          </svg>
-          <p class="max-w-[62ch] text-small text-ink-900">
-            <strong class="font-semibold">Catatan:</strong> {join.note}
-          </p>
-        </div>
-      </div>
-      <aside class="rounded-xl border border-ink-200 bg-surface-alt p-6 lg:col-span-5">
-        <p class="mono-kicker">REKRUTMEN ANGGOTA</p>
-        <h3 class="mt-2 text-h3 font-semibold text-ink-900">
-          Prasyarat sebelum daftar
-        </h3>
-        <ul class="mt-4 space-y-2.5 text-small text-ink-700">
-          {join.requirements.map((req) => (
-            <li class="flex items-start gap-2.5">
+    <div class="mt-10 grid gap-8 md:grid-cols-3 lg:gap-12">
+      {join.steps.map((step, idx) => (
+        <article class="relative">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex h-9 min-w-10 shrink-0 items-center justify-center rounded-md border border-ink-200 bg-surface-alt font-mono text-small font-semibold text-primary-700">
+              {step.stepNumber}
+            </span>
+            {idx < join.steps.length - 1 && (
               <span
                 aria-hidden="true"
-                class="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary-50 text-xs font-bold text-primary-700"
-              >
-                ✓
-              </span>
-              <span class="text-ink-600">{req}</span>
-            </li>
-          ))}
-        </ul>
-        <div class="mt-6 space-y-3 border-t border-ink-200 pt-5">
+                class="hidden h-px flex-1 bg-ink-200 md:block"
+              />
+            )}
+          </div>
+          <h3 class="mt-4 text-h3 font-semibold text-ink-900">{step.title}</h3>
+          <p class="mt-2 text-small leading-relaxed text-ink-600">
+            {step.text}
+          </p>
+        </article>
+      ))}
+    </div>
+    <div class="mt-12 rounded-2xl border border-ink-200 bg-surface-alt p-6 sm:p-8">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+        <div class="space-y-3 lg:max-w-2xl">
+          <p class="mono-kicker">REKRUTMEN ANGGOTA · PRASYARAT</p>
+          <ul class="flex flex-wrap gap-x-6 gap-y-2 text-small text-ink-900">
+            {join.requirements.map((req) => (
+              <li class="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  class="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-primary-50 text-[11px] font-bold text-primary-700"
+                >
+                  ✓
+                </span>
+                <span>{req}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="text-caption leading-relaxed text-ink-600">{statusNote}</p>
+        </div>
+        <div class="flex shrink-0 flex-col gap-2.5 sm:flex-row lg:min-w-[240px] lg:flex-col">
           <a
             href={join.memberCta.href}
             {...extAttrs(join.memberCta.isExternal)}
-            class="btn-primary ui-btn w-full px-5 text-base"
+            class="btn-primary ui-btn w-full px-6 text-base"
           >
             {join.memberCta.label}
           </a>
-          <p class="text-caption text-ink-500">
-            {join.recruitmentMode === 'pengurus'
-              ? 'Pendaftaran Pengurus dibuka lewat halaman /daftar (lengkapi KTM, bukti follow IG, dan CV).'
-              : join.memberRecruitmentOpen
-                ? 'Pendaftaran anggota dibuka lewat halaman /daftar resmi Visco.'
-                : 'Saat periode oprec tutup, jadwal pembukaan berikutnya diumumkan di @visco.tup.'}
-          </p>
           {join.lmsCta && (
             <a
               href={join.lmsCta.href}
@@ -87,7 +83,7 @@ const { join } = Astro.props;
             </a>
           )}
         </div>
-      </aside>
+      </div>
     </div>
   </div>
 </section>

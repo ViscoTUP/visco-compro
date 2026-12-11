@@ -149,7 +149,7 @@ describe('Landing sections: approach, optional showcase, join steps, FAQ, and fi
       '02',
       '03',
     ]);
-    expect(join.requirements).toHaveLength(3);
+    expect(join.requirements).toHaveLength(2);
     expect(join.memberCta).toEqual({
       label: site.memberFormLabel,
       href: 'https://forms.gle/visco-oprec-2026',

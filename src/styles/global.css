@@ -154,6 +154,69 @@ a,
     filter: blur(var(--blur-small));
   }
 }
+@keyframes hero-meteor {
+  0% {
+    transform: rotate(215deg) translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  75% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: rotate(215deg) translateX(-460px);
+    opacity: 0;
+  }
+}
+@keyframes hero-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.08) rotate(8deg);
+  }
+}
+.hero-meteor {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  opacity: 0;
+  background-color: var(--meteor-color, var(--color-orbit-300));
+  animation: hero-meteor var(--meteor-dur, 7.5s) linear var(--meteor-delay, 0s)
+    infinite;
+}
+.hero-meteor::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 72px;
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    var(--meteor-color, var(--color-orbit-300)),
+    transparent
+  );
+}
+.hero-sparkle {
+  animation: hero-twinkle 4.5s ease-in-out var(--sparkle-delay, 0s) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-meteor {
+    animation: none;
+    opacity: 0;
+  }
+  .hero-sparkle {
+    animation: none;
+  }
+}
 .t-text-reveal {
   animation: t-text-reveal var(--duration-medium) var(--ease-smooth-out) both;
 }

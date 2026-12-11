@@ -1,0 +1,64 @@
+---
+const CURVE_PATH =
+  'M 420 82 C 585 95, 600 175, 580 245 C 555 315, 245 315, 220 448';
+const CURVE_NODES = [
+  { cx: 420, cy: 82, fill: '#77AEFD' },
+  { cx: 580, cy: 245, fill: '#1B4EF5' },
+  { cx: 220, cy: 448, fill: '#EDB3FD' },
+] as const;
+---
+
+<div
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-0 z-0 hidden lg:block"
+>
+  <div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_85%)] [background-size:20px_20px] opacity-65" />
+  <svg
+    class="relative h-full w-full"
+    viewBox="0 0 800 560"
+    fill="none"
+    preserveAspectRatio="none"
+  >
+    <defs>
+      <linearGradient id="visco-curve-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#77AEFD" />
+        <stop offset="55%" stop-color="#1B4EF5" />
+        <stop offset="100%" stop-color="#EDB3FD" />
+      </linearGradient>
+    </defs>
+    <path
+      d={CURVE_PATH}
+      stroke="#CBD5E1"
+      stroke-opacity="0.7"
+      stroke-width="1.5"
+      stroke-dasharray="5 6"
+    />
+    <path
+      data-approach-trail
+      d={CURVE_PATH}
+      stroke="url(#visco-curve-grad)"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    />
+    {CURVE_NODES.map((node) => (
+      <g>
+        <circle
+          cx={node.cx}
+          cy={node.cy}
+          r="9"
+          fill={node.fill}
+          fill-opacity="0.16"
+        />
+        <circle cx={node.cx} cy={node.cy} r="4" fill={node.fill} />
+      </g>
+    ))}
+  </svg>
+  <span
+    data-approach-star
+    class="absolute top-0 left-0 inline-flex items-center justify-center rounded-full bg-primary-50/90 p-1 text-primary-700 opacity-0 ring-4 ring-primary-100/70 drop-shadow-sm will-change-transform"
+  >
+    <svg viewBox="0 0 24 24" class="size-4" fill="currentColor">
+      <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4Z" />
+    </svg>
+  </span>
+</div>

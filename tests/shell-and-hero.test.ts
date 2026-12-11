@@ -62,7 +62,7 @@ describe('App shell navigation, 2026 footer, and 100svh hero view models', () =>
     const footer = buildFooterModel(site, paths);
 
     expect(footer.blurb).toBe(
-      'Komunitas belajar & berkarya mahasiswa S1 Teknik Informatika—dari fondasi engineering hingga akselerasi AI.',
+      'Vibe Coding Informatics Student Community. Ruang belajar terstruktur mahasiswa S1 Teknik Informatika Telkom University Purwokerto.',
     );
     expect(footer.navigationLinks).toHaveLength(5);
     expect(footer.pathLinks.map((item) => item.href)).toEqual([
@@ -73,24 +73,28 @@ describe('App shell navigation, 2026 footer, and 100svh hero view models', () =>
     ]);
     expect(footer.communityLinks).toEqual([
       {
-        label: '@visco.tup',
-        href: 'https://instagram.com/visco.tup',
-        external: true,
-      },
-      {
-        label: site.contactEmail,
-        href: `mailto:${site.contactEmail}`,
+        label: 'Pendaftaran',
+        href: '/daftar',
         external: false,
-      },
-      {
-        label: 'bif-visco.pwt.ac.id',
-        href: 'https://bif-visco.pwt.ac.id',
-        external: true,
       },
       {
         label: 'Kebijakan Privasi',
         href: '/kebijakan-privasi',
         external: false,
+      },
+    ]);
+    expect(footer.contactIcons).toEqual([
+      {
+        kind: 'instagram',
+        ariaLabel: 'Instagram Visco (@visco.tup)',
+        href: 'https://instagram.com/visco.tup',
+        external: true,
+      },
+      {
+        kind: 'whatsapp',
+        ariaLabel: 'WhatsApp Contact Person Visco (Kahfi)',
+        href: 'https://wa.me/6285724064271',
+        external: true,
       },
     ]);
     expect(footer.copyright).toBe('© 2026 Visco TUP. All rights reserved.');
